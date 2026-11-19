@@ -30,23 +30,28 @@ Constraints of the endpoint that shaped the extractor (all discovered empiricall
 - In legislature XVIII the ddl query returned 6,515 rows for 6,479 distinct ddl (multiple state rows); duplicates removed.
 - Licence: Senato open data are released under **CC BY 3.0 (Italy)** – verify the wording at https://dati.senato.it before publishing the report.
 
-## 3. Integration (`scripts/build_unified_log.py`)
+## 3. Integration and translation (`analysis/01_build_logs.py`)
 
-- **Case = iter.** The Senato `idDdl` is shared by all readings of the same law in both chambers (checked: 18,337 groups; 1,280 with ≥2 readings, all involving both chambers; 1,263 alternate strictly Camera/Senato).
-- **Join Camera ↔ Senato** on (legislature, number): Camera `ac17_1248` ↔ Senato `fase = C.1248`; second readings `ac17_1248-B` ↔ `C.1248-B`. First-reading match is practically perfect (XVII 4822/4822, XVIII 3705/3706, XIX 3172/3172). See `docs/join_check_output.txt`.
-- **No double counting**: Senato rows with `ramo = C` describe Camera readings already in the Camera dump, so only readings with `ramo = S` contribute Senato events (presentation / takeover, committee assignments, last known state).
-- Event names are prefixed `C:` / `S:`. Ordering: date, then reading number, then a logical rank (the data has day precision only).
-- Output: `unified_log.csv` (case_id, legislatura, timestamp, activity, chamber, reading, resource, source, fase) and `cases.csv` (one row per case: readings, number of navette, bill type, decree-law flag, last Senato state, duration…).
+The first integration (`scripts/build_unified_log.py`, output `data/processed/unified_log.csv`) is kept for reference.
+The log used in the report is built by `analysis/01_build_logs.py` and written to `data/processed/en/`.
 
-Result: 18,269 cases, 100,048 events (C 42,147 / S 57,901).
+- **Case = iter.** The Senate `idDdl` is shared by all readings of the same text in both chambers (18,337 iters; 1,280 with ≥2 readings).
+- **Join Chamber ↔ Senate** on (legislature, number): Chamber `ac17_1248` ↔ Senate reading `fase = C.1248`, also for second readings (`ac17_1248-B` ↔ `C.1248-B`). 11,766 Chamber bills attached, 93 not attachable (composite numbers).
+- **Reading order** recomputed from presentation dates (the Senate `progressivoIter` is unreliable).
+- **Events**: Chamber states (`statoIter`), Chamber assignments (with committee parsed from the title), Senate presentation/reception, Senate assignments (primary = committee referral; consultative = side log, flag `is_consultative`), Senate latest state of each reading, law promulgation and Gazette publication parsed from the Chamber `description` field.
+- **Translation**: every event keeps `activity_it` (original label) and gets `activity_en` (literal English) and `activity` (stage-level mining activity with chamber prefix `C:`/`S:`/none). Mapping in `activity_mapping.csv`; committees mapped to English policy areas in `committees_en.csv`.
+- **Same-day ordering**: by reading number and stage rank (presentation < referral < examination < report < floor < approval < final approval < promulgation < publication). In `disco_log.csv` and the XES the reconstructed order is encoded as minutes after midnight.
+- **Cleaning** (counts in `results/cleaning_steps.csv`): duplicate reception/transmission records, exact duplicates, referral status merged into the assignment record, status-based law events replaced by promulgation/Gazette dates, one promulgation date with a year typo repaired, merged bills (unified texts) detected and labelled *Absorbed*.
+- **Outcome** per case: Law (final approval / promulgation) > terminal state of the last reading > *Lapsed at end of legislature* (XVII, XVIII) / *Pending* (XIX). The 2016 constitutional reform, approved by Parliament and rejected by referendum, is relabelled by hand.
+
+Validation against the official statistics of the XVIII legislature (Camera dei deputati, *La produzione normativa nella XVIII legislatura*): 316 laws (official 315), 104 decree-law conversions (104), 41 lapsed decree-laws (41), 4 constitutional laws (4).
 
 ## 4. Known limits (please read before analysing)
 
-1. **Day-level timestamps** → events on the same day are ordered by a heuristic, not by true order.
-2. **Camera states are coarse** (36 labels) and 57% of Camera bills stop at "Assegnato" (never examined). Most analyses should be filtered to cases with enough events (e.g. ≥ 6 events: 7,103 cases) and the filter must be reported.
-3. **Senato internal detail is thin**: only presentation date, assignments and the *latest* state (`statoDdl`, with its date). Floor/committee votes are not linked to bills in the open data.
-4. **Outcome fields disagree across chambers** (e.g. Camera ends in "Legge" while Senato `statoDdl` is not, and vice versa). We do not trust a single field: define the outcome explicitly in the report.
-5. `numeroLegge` (Senato) is unreliable; 53 ddl have composite `fase` strings (combined bills, e.g. `S.859-1357-1378-B`) and `progressivoIter` is non-unique in ~1,072 iter rows.
-6. ~72 Camera bills (0.6%, mostly composite readings) could not be attached to a Senato iter and are **not** in the unified log (484 events); they remain in `iter_camera.csv`.
-7. **Legislative seat** (*sede legislativa*, art. 72 c.3) is almost absent in the Camera data (1 assignment) but present in the Senato (`deliberante` 110, `legislativa` 119 assignments) → conformance on the legislative-seat procedure can only be tested on the Senate side.
-8. Decree-laws are identifiable in the Senato (`natura = di conversione di decreto-legge`: 416 cases, 312 converted); only 1 of the 312 converted cases exceeds 60 days from presentation to last event (median 56 days) – to be verified, it may be a data artefact.
+1. **Day-level timestamps** → the order of same-day events is reconstructed, durations below one day are meaningless.
+2. **Senate internal detail is thin**: only presentation date, assignments and the latest state of each reading. Senate examinations and floor debates are mostly invisible.
+3. **Most bills never move**: the median case has 2 events (presented, referred). Analyses of the process use sub-logs (enacted laws, examined bills) and say so.
+4. **Convergence**: bills merged into a unified text carried by another iter end with an approval and no reception (482 iters flagged `merged`).
+5. **Initiative** is known only for bills that have a Chamber reading; Senate-only bills have initiative *Unknown*.
+6. **Decree-laws**: the publication date of the decree is not in the data; the decree date (from the title) and the presentation date are used as bounds.
+7. Bill **titles** are kept in Italian (`title_it`).

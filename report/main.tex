@@ -1,0 +1,372 @@
+\documentclass[10pt,a4paper]{article}
+% ---------------------------------------------------------------- packages
+\usepackage[a4paper,top=1.8cm,bottom=1.9cm,left=1.9cm,right=1.9cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage[table]{xcolor}
+\usepackage{caption}
+\usepackage{subcaption}
+\usepackage{enumitem}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric,fit,calc,backgrounds}
+\usepackage[hidelinks]{hyperref}
+\usepackage{cleveref}
+
+\captionsetup{font=small,labelfont=bf,skip=3pt}
+\setlength{\parskip}{2pt}
+\setlength{\textfloatsep}{8pt plus 2pt minus 2pt}
+\setlength{\floatsep}{6pt plus 2pt minus 2pt}
+\setlength{\intextsep}{6pt plus 2pt minus 2pt}
+% let floats stay closer to the text that cites them
+\renewcommand{\topfraction}{0.85}
+\renewcommand{\bottomfraction}{0.5}
+\renewcommand{\textfraction}{0.12}
+\renewcommand{\floatpagefraction}{0.8}
+\setcounter{topnumber}{3}
+\setcounter{totalnumber}{4}
+\setlist{itemsep=1pt,topsep=2pt,parsep=0pt,leftmargin=*}
+\graphicspath{{figures/}}
+
+% course references: [L7, s.51-77] = PODS lecture 7, slides 51-77 (see the footnote in Section 1)
+\newcommand{\lec}[2]{[L#1,~s.\,#2]}
+\newcommand{\C}{\textsf{C}}   % Chamber of Deputies
+\newcommand{\Sn}{\textsf{S}}  % Senate
+\input{numbers.tex}
+
+\definecolor{camera}{HTML}{1F5FA8}
+\definecolor{senato}{HTML}{B5432F}
+\definecolor{lawgreen}{HTML}{2E7D32}
+
+\title{\vspace{-1.2cm}\textbf{How a Bill Becomes Law in Italy:\\ Process Mining of the Bicameral Legislative Process (2013--2026)}}
+\author{Lorenzo Diana \and Member B \and Member C\\[2pt]
+\small Process-Oriented Data Science (PODS), MSc Data Science, UPC Barcelona -- FIB, Fall 2026}
+\date{\vspace{-0.6cm}}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent
+We treat the Italian legislative process as a business process and analyse it end to end with process mining. From the open data of the Chamber of Deputies (RDF dumps) and of the Senate (SPARQL) we build a single English event log of \NNCases{} legislative iters and \NNEventsMain{} events covering the XVII, XVIII and XIX legislatures (March 2013 -- November 2026), in which every case follows a bill through all its readings in both chambers. The log reproduces the official statistics of the XVIII legislature (\NValLawsOurs{} laws against \NValLawsOff{}, \NValDlOurs{} decree-law conversions, \NValLapsedOurs{} lapsed decrees). We discover the de facto process, check it against a de jure model and ten rules taken from the Constitution, and study performance, the shuttle between the chambers (\emph{navetta}) and the determinants of enactment. The constitutional rules are almost never broken: \NDejureFittingTraces\% of the traces fit the de jure model, and most of the deviations come from bills merged into other bills. Delays and failures happen before the formal procedure even starts: of the bills first presented in the Chamber, only \NFunnelParliamentIsLaw\% of those introduced by members of Parliament become law, against \NFunnelGovernmentIsLaw\% of government bills. \NLawsTwoReadingsPct\% of the laws go through each chamber only once, and \NDlDaySixZeroPct\% of the decree-law conversions are published on the 60th day, the last one allowed.
+\end{abstract}
+
+% =====================================================================
+\section{Introduction}\label{sec:intro}
+Every Italian law follows a path set by the Constitution: a bill is presented, examined by a committee and by the floor of one chamber, transmitted to the other chamber, and enacted only when both chambers have approved the same text. The path is short on paper. In practice it can take years, most bills never complete it, and a large share of the laws are conversions of decree-laws adopted by the Government, which Parliament must approve within 60 days. Official reports describe it with statistics on single stages~\cite{camera18}; we wanted to see it as a process, from the first event of a bill to the last.
+
+The project follows the PM\textsuperscript{2} methodology~\cite{pm2} seen in class \lec{8}{4--21}: we frame the problem, collect and prepare the data, analyse it with discovery, conformance and enhancement techniques, and interpret the results against official sources. Our contributions are:
+\begin{enumerate}
+\item an open, translated and validated event log of both chambers that includes failed bills, not only laws (\Cref{sec:data});
+\item a de jure model and ten rules derived from the Constitution, checked with alignments and rule checking, including temporal rules (\Cref{sec:conf});
+\item an analysis of performance, of the bicameral shuttle and of the 60-day deadline for decree-laws (\Cref{sec:perf,sec:bicam,sec:dl});
+\item an explanation of which bills become law, with an outcome-prediction model built on early information (\Cref{sec:outcome}).
+\end{enumerate}
+Throughout the report, references such as \lec{7}{51--77} point to the slides of the PODS lectures (lecture 7, slides 51--77); \Cref{tab:method} lists the techniques and where they were taught. All code, data and the course mapping are in the project repository.\footnote{\texttt{github.com/lorenzodianawork/pods-italian-legislative-process-mining}. Every number in this report is generated by the scripts in \texttt{analysis/} and imported as a LaTeX macro, so text and data cannot drift apart.}
+
+% =====================================================================
+\section{Context: domain and data}\label{sec:data}
+\subsection{The legislative process de jure}
+Italy has a \emph{perfectly symmetric} bicameral Parliament: the Chamber of Deputies (\C) and the Senate (\Sn) have the same powers and a law needs the approval of the identical text by both (art.~70). A bill may be presented by the Government, by members of Parliament, by the regional councils, by the National Council for Economics and Labour (CNEL) or by 50{,}000 voters (art.~71). In each chamber it is first examined by a committee and then by the floor (art.~72(1)); a committee can also approve it directly in a \emph{deliberating seat}, except for constitutional, electoral, delegation, ratification and budget bills (art.~72(3--4)). If the second chamber amends the text, it goes back to the first one, and so on (the \emph{navetta}). The President promulgates the law within one month and it is then published in the Official Gazette (art.~73). Decree-laws adopted by the Government must be presented for conversion on the day they are published and lapse if they are not converted within 60 days (art.~77). Constitutional laws need two deliberations per chamber at least three months apart (art.~138)~\cite{const}. \Cref{fig:dejure} summarises these rules; it is the reference model of our conformance analysis.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[
+  font=\scriptsize, node distance=3mm and 3.6mm,
+  act/.style={draw, rounded corners=2pt, align=center, minimum height=6.5mm, text width=15.5mm, inner sep=1.2pt},
+  ca/.style={act, fill=camera!12, draw=camera},
+  se/.style={act, fill=senato!12, draw=senato},
+  pr/.style={act, fill=lawgreen!12, draw=lawgreen},
+  xo/.style={draw, diamond, aspect=1, inner sep=0.5pt, minimum size=4.6mm, fill=white},
+  ar/.style={-{Stealth[length=1.5mm]}, semithick},
+  lab/.style={font=\tiny, fill=white, inner sep=0.6pt}]
+\node[ca] (a1) {Bill presented\\(art. 71)};
+\node[ca, right=of a1] (a2) {Committee\\referral};
+\node[ca, right=of a2] (a3) {Committee\\examination};
+\node[ca, right=of a3] (a4) {Floor debate\\and vote};
+\node[xo, right=of a4] (ax) {$\times$};
+\node[se, below=10mm of a1] (b1) {Received by the\\other chamber};
+\node[se, right=of b1] (b2) {Committee\\referral};
+\node[se, right=of b2] (b3) {Committee\\examination};
+\node[se, right=of b3] (b4) {Floor debate\\and vote};
+\node[xo, right=of b4] (bx) {$\times$};
+\node[pr, right=7mm of bx] (f1) {Final\\approval};
+\node[pr, right=of f1, text width=16.5mm] (f2) {Promulgation\\($\le$1 month)};
+\node[pr, right=of f2] (f3) {Published in\\the Gazette};
+\node[act, dashed, text width=27mm] (ex) at (f2 |- ax) {withdrawn, absorbed, rejected,\\lapsed (end of legislature)};
+\draw[ar] (a1)--(a2); \draw[ar] (a2)--(a3); \draw[ar] (a3)--(a4); \draw[ar] (a4)--(ax);
+\draw[ar] (b1)--(b2); \draw[ar] (b2)--(b3); \draw[ar] (b3)--(b4); \draw[ar] (b4)--(bx);
+\draw[ar] (ax.south) -- ++(0,-3.5mm) -| node[pos=0.22, lab, below=0.3mm]{approved: transmitted to the other chamber} (b1.north);
+\draw[ar] (bx) -- node[lab, above=0.3mm]{same text} (f1);
+\draw[ar] (bx.south) -- ++(0,-3.2mm) -| node[pos=0.22, lab, below=0.3mm]{amended: shuttle back (the two chambers swap roles)} (b1.south);
+\draw[ar] (f1)--(f2); \draw[ar] (f2)--(f3);
+\draw[ar, dashed] (ax)--(ex);
+\draw[ar, dashed] (bx.north) -- ++(0,3mm) -| ([xshift=-6mm]ex.south);
+\draw[ar, dashed] (a2.north) to[bend left=12] node[lab, above]{deliberating seat: no floor vote (art.\ 72(3)), never for reserved bills (art.\ 72(4))} (ax.north);
+\end{tikzpicture}
+\caption{The legislative process prescribed by the Constitution (our de jure model, simplified). Chamber A (blue) is the chamber where the bill is presented, the Chamber or the Senate; chamber B (red) is the other one. Any reading may also end the case (dashed): this is allowed, not a deviation. Not drawn: decree-laws are presented the day they are published and must be converted within 60 days (art.~77); constitutional laws need two deliberations per chamber at least three months apart (art.~138).}
+\label{fig:dejure}
+\end{figure}
+
+\subsection{Data collection and event-log construction}
+\paragraph{Sources.} Both chambers publish open data as linked data. For the Chamber we downloaded the official RDF dumps of bills (\texttt{atto}), states of the procedure (\texttt{statoIter}), committee assignments and transmissions (CC BY-SA 4.0), because the SPARQL endpoint was down during the whole data-collection week. For the Senate we wrote an extractor for its SPARQL endpoint (bills, readings, assignments); the endpoint silently caps results at 10{,}000 rows and blocks long queries, so we queried by monthly windows and checked every result against a \texttt{COUNT}. The raw files, queries, checksums and retrieval dates are in the repository. The scope is legislatures XVII (2013--2018), XVIII (2018--2022) and XIX (from October 2022, data retrieved on 3 November 2026).
+
+\paragraph{Case notion.} Choosing the case is the first modelling decision \lec{8}{8,\,11}. A bill changes identifier at every passage: the Senate bill \texttt{S.813} of 2013 became \texttt{C.1359} in the Chamber and, after the Chamber amended it, \texttt{S.813-B} back in the Senate. We take as case the \emph{iter}, i.e. all the readings of the same text in both chambers, using the Senate identifier \texttt{idDdl} that groups them. The Chamber records are attached through the pair (legislature, bill number): \NCleanCameraAttiMatched{} of the \NNCameraAtti{} Chamber bills found their iter, and the \NNCameraUnmatched{} that did not are bills with composite numbers. The resulting log has \NNCases{} cases. A case starts with the presentation of the bill and ends with the publication of the law, a terminal state (withdrawn, absorbed, rejected, lapsed decree) or the end of the legislature.
+
+\paragraph{Activities and translation.} The sources use \NNLabelsCameraStates{} Chamber states and \NNLabelsSenateStates{} Senate states written in Italian administrative shorthand (e.g.\ \emph{``appr.\ in t.u.''}). Following the relabelling advice of \lec{8}{14}, we kept the original label in a column and added two English levels: a literal translation and a stage-level activity prefixed by the chamber (e.g.\ \textsf{C: Committee referral}, \textsf{S: Approved, sent to Chamber}), \NNActivitiesMain{} activities in total. For the conformance analysis we use a third, chamber-agnostic level with \NMacroActivities{} activities. The \NNEventsConsultative{} requests for consultative opinions of the Senate are kept in a separate side log: they have no Chamber counterpart in our data and would otherwise make up \NConsultativeShare\% of the events.
+
+\subsection{Data quality and preprocessing}
+Timestamps have day granularity, so events of the same case often share a date. We order them by the reading number and by a stage rank (presentation $<$ referral $<$ examination $<$ floor $<$ approval), the ``known ordering'' repair suggested in \lec{8}{12}. \Cref{tab:cleaning} lists the other preparation steps. Two problems deserve a comment. First, the Chamber records the approval of a \emph{unified text} (\emph{testo unificato}) on every bill merged into it, so \NNMerged{} iters show an approval or a final approval that belongs to another iter: this is the \emph{convergence} problem of a single case notion \lec{12}{38--39}, and we mark these cases as absorbed. Second, \NOutcomePendingxixinprogress{} XIX bills are still open: we treat them as censored observations instead of failures \lec{8}{15}.
+
+\begin{table}[t]
+\centering\small
+\caption{Main data-preparation steps (rows affected). Generated from \texttt{results/cleaning\_steps.csv}.}
+\label{tab:cleaning}
+\input{tables/cleaning.tex}
+\end{table}
+
+\paragraph{Validation.} Before any analysis we compared the log with the official statistics of the Chamber for the XVIII legislature~\cite{camera18}: we count \NValLawsOurs{} enacted laws (official: \NValLawsOff), \NValDlOurs{} decree-law conversions (\NValDlOff), \NValLapsedOurs{} lapsed decree-laws (\NValLapsedOff) and 4 constitutional laws (4). This sanity check \lec{8}{17} gives us confidence that the case notion and the outcome labels are right. \Cref{tab:stats} describes the final log and \Cref{fig:dotted} shows it over time.
+
+\begin{table}[t]
+\centering\small
+\caption{The event log per legislature (main log; consultative opinions excluded).}
+\label{tab:stats}
+\input{tables/log_stats.tex}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{fig_dotted.pdf}
+\caption{(a) Dotted chart \lec{10}{11} of the enacted laws: each row is a law, each dot an event. A law is always enacted in the legislature in which it starts, so each legislature forms a separate block, and few laws start in its last months. (b) Events per month: each legislature opens with a wave of new bills.}
+\label{fig:dotted}
+\end{figure}
+
+% =====================================================================
+\section{Problem description}\label{sec:problem}
+The process owners in our setting are the two chambers, and the stakeholders are the citizens who want to know how laws are made. Using the process-selection criteria of \lec{8}{6}, the process is \emph{important} (it produces the laws of the country), has known \emph{health} problems (slowness, heavy use of decree-laws), and the \emph{data} exist; what was missing is a process view. We address six research questions:
+\begin{description}[leftmargin=0pt,itemsep=1pt]
+\item[RQ1 Discovery.] What does the real process look like, and which discovery algorithm describes it best?
+\item[RQ2 Conformance.] How closely does the real process follow the constitutional rules, and where does it deviate?
+\item[RQ3 Performance.] How long does it take to make a law, and where is time lost?
+\item[RQ4 Bicameralism.] How often and at what cost does a bill shuttle between the chambers?
+\item[RQ5 Root causes.] Which bills become law, and can we predict it early?
+\item[RQ6 Decree-laws.] How is the 60-day conversion deadline used?
+\end{description}
+Following PM\textsuperscript{2} \lec{8}{5}, we fixed three hypotheses before the analysis: (H1) the formal rules are respected, while delays come from the agenda rather than from procedure; (H2) the second chamber mostly ratifies what the first one decided; (H3) government initiative dominates the outcome. The answers are in \Cref{sec:results}.
+
+% =====================================================================
+\section{Method and tools}\label{sec:method}
+\Cref{tab:method} maps each step of the analysis to the course material and to the tool we used.
+
+\begin{table}[t]
+\centering\small
+\caption{Techniques and the course material they come from. Everything is scripted in Python: PM4Py~\cite{pm4py} for process mining, lifelines~\cite{lifelines} for survival analysis, scikit-learn~\cite{sklearn} for prediction.}
+\label{tab:method}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright}p{2.5cm}X>{\raggedright\arraybackslash}p{2.6cm}@{}}
+\toprule
+PM\textsuperscript{2} stage / RQ & Technique & Course reference \\
+\midrule
+Data collection & Case notion (iter), case vs.\ event attributes, joining two sources, relabelling and translation, timestamp repair & \lec{8}{7--15} \\
+Exploration & Dotted chart, variants, frequency-filtered process map (Disco/Apromore style) & \lec{10}{11}, \lec{5}{23--38} \\
+RQ1 Discovery & Alpha, Heuristics Miner, Inductive Miner (IM, IMf); quality: fitness, precision (ETC), generalisation, simplicity & \lec{4}{6--84}, \lec{5}{11--22}, \lec{6}{13--25} \\
+RQ2 Conformance & De jure process tree $\rightarrow$ sound workflow net; optimal alignments and hot-spots; rule checking with cardinality, precedence, response, exclusiveness and temporal rules & \lec{3}{6,\,26}, \lec{7}{13--80}, \lec{11}{4--10} \\
+RQ3--RQ4 Performance & Waiting times between stages, reading durations, handovers between chambers; survival analysis for censored cases & \lec{9}{48--62}, \lec{9}{72--79}, \lec{8}{15} \\
+RQ5 Root causes & Attrition (variant) analysis; outcome-oriented predictive monitoring with a decision tree, logistic regression and gradient boosting on an early prefix & \lec{10}{6--7}, \lec{10}{13--22}, \lec{9}{27--47} \\
+RQ6 Decree-laws & Temporal compliance (60-day rule), time decomposition per chamber & \lec{8}{19}, \lec{11}{5--10} \\
+Reflection & Convergence/divergence of the case notion; OCEL export & \lec{12}{23--46} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\paragraph{Why these tools.} We used PM4Py~\cite{pm4py} as the main engine because the analysis needed scripted steps that a GUI cannot reproduce (joining two sources, alignments on a hand-written model, survival analysis) and because a script lets the three of us rerun everything from the raw data with one command. The log is small enough for every tool seen in class: \NNEventsMain{} events and 18 columns in the CSV export, well below the academic limits of Disco (5 million events) and of the Apromore cloud (500{,}000 events, 25 columns). We also exported a flat CSV, an XES file and the models in PNML and BPMN, so that every result can be explored and cross-checked in Disco, Apromore and ProM: process maps, performance and temporal-compliance filters \lec{8}{19}, alignments. Celonis, also seen in the labs, was unavailable during the project.
+
+\paragraph{Discovery set-up.} Most cases are short: the median trace has \NTraceLenMedian{} events, because \NShareCasesLeThreeEvents\% of the bills are presented, sometimes referred to a committee, and never examined. Mining the whole log would only rediscover this. We therefore mine two sub-logs: the \NDiscLawsCases{} enacted laws (the process of making a law) and the \NDiscExaminedCases{} bills that reached at least the committee examination. We compare four miners. Alpha is included as a baseline, knowing that it is not robust to noise and short loops \lec{4}{41,\,73}; the Heuristics Miner~\cite{hm} handles noise through frequencies but may return unsound models \lec{5}{22}; the Inductive Miner~\cite{im} guarantees sound, fitting, block-structured models \lec{6}{17--26}, and its infrequent variant IMf filters noise (threshold 0.2).
+
+\paragraph{Conformance set-up.} The de jure model of \Cref{fig:dejure} was written by us as a process tree over the chamber-agnostic activities: a law needs at least two complete readings separated by a transmission, a reading consists of a committee referral followed by optional examination and floor stages (repeatable when the floor sends the bill back), and a bill may leave the process in any reading. In the process-tree notation of \lec{6}{13--16}, with $\rightarrow$ sequence, $\times$ exclusive choice and $\circlearrowleft$ loop:
+\begin{align*}
+M &= \rightarrow\!\big(\textsf{Presented},\ \times\big(\rightarrow(L,\ \times(\tau, R),\ X),\ \rightarrow(R,\ H,\ L,\ R,\ \rightarrow(\textsf{Final},\textsf{Promulgation},\textsf{Publication}))\big)\big)\\
+R &= \circlearrowleft\!\big(\rightarrow(\textsf{Referral},\ \times(\tau,\textsf{Committee}),\ \times(\tau,\textsf{Floor})),\ \tau\big), \quad H = \rightarrow(\textsf{Approved},\ \textsf{Received}), \quad L = \circlearrowleft\!\big(\tau,\ \rightarrow(R, H)\big),
+\end{align*}
+where $R$ is a reading, $H$ a transmission, $L$ any number of further readings and $X$ the choice among the exits (withdrawn, absorbed, rejected, lapsed decree, \dots, or $\tau$ for bills still pending or lapsed with the legislature). The tree converts into a sound workflow net with \NDejurePlaces{} places and \NDejureTransitions{} transitions \lec{3}{6}. Alignments with the standard cost function~\cite{alignments} \lec{7}{52--77} give fitness and the aggregated deviations; precision is computed with escaping edges~\cite{etc} \lec{7}{79--80}. Since a process model cannot express every constitutional constraint efficiently \lec{7}{27--28}, we also check ten rules directly on the log \lec{7}{14--21}, including temporal rules on deadlines, which belong to the time perspective of multi-perspective conformance \lec{11}{5--10}.
+
+\paragraph{Performance, shuttle and outcome.} Waiting times are measured between consecutive stages of a reading; these are the same quantities that timed replay projects onto a model \lec{9}{49--61}. For the shuttle we build a reading-level table (one row per passage of a bill in a chamber). Because many bills were still open when the data were extracted, or lapsed at the end of a legislature, time-to-enactment is estimated with the Kaplan--Meier estimator, which treats them as censored observations instead of dropping them~\cite{lifelines}. For RQ5 we follow outcome-oriented predictive monitoring~\cite{ppm} \lec{10}{13--22}: a classifier predicts whether a case will become law from information available right after the first committee referral (initiative, bill type, ratification and delegation flags from the title, co-sponsors, timing in the legislature, delay of the referral, committee). We evaluate with 5-fold cross-validation on XVII--XVIII and with a temporal split (train XVII, test XVIII) to check for concept drift \lec{10}{8}. A depth-limited decision tree gives readable rules, which is decision mining applied to the outcome \lec{9}{32--35}.
+
+% =====================================================================
+\section{Results}\label{sec:results}
+\subsection{RQ1 -- The discovered process}\label{sec:disc}
+\Cref{fig:dfg} shows the frequency-filtered process map of the enacted laws (arcs followed by at least 3\% of the laws, \NDfgKeptArcs{} of \NDfgAllArcs{} arcs). Two entry points of almost equal weight lead to a Chamber reading and a Senate reading, which follow each other through a transmission and end in a final approval, the promulgation and the publication. The map makes the asymmetry of the data visible: the Chamber records the committee examination, the report and the floor debate, while the Senate data have only the referral and the final state of each reading. The \NDiscLawsCases{} laws follow \NDiscLawsVariants{} variants; the most frequent one covers \NLawsTopOneShare\% of them and the top five \NLawsTopFiveShare\%.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.66\textwidth]{fig_dfg_laws.pdf}
+\caption{Process map of the \NDiscLawsCases{} enacted laws (directly-follows graph, absolute frequencies, arcs with $\ge$3\% of the cases). Blue boxes in the Chamber column are richer than the Senate ones because the Senate data only expose referrals and final states.}
+\label{fig:dfg}
+\end{figure}
+
+\Cref{tab:disc} reports the four quality dimensions~\cite{aalst2016,carmona2018} \lec{4}{6--8}. The results follow the theory closely. Alpha produces unsound nets with fitness close to 0.5: the shuttle creates short loops and the day-level timestamps create spurious orderings, two things the algorithm cannot handle \lec{4}{71--79}. The Inductive Miner reaches perfect fitness but a precision of about 0.2: when the directly-follows graph contains the chamber loop and many optional stages, the recursive cuts end in loop and flower-like constructs that allow almost any order \lec{6}{25}. This is the representational bias of block-structured models \lec{6}{7}. IMf trades a little fitness for some precision. On the laws, the Heuristics Miner gives the best balance (alignment fitness \NQLawsHeuristicsFital, precision \NQLawsHeuristicsPrec) and its net is sound; on the broader sub-log its net is unsound, as the lecture warned \lec{5}{22}. We keep the heuristics model as the descriptive model of law-making and use the hand-made de jure model for conformance.
+
+\begin{table}[t]
+\centering\small
+\caption{Quality of the discovered models (tok = token replay, al = alignments; alignments only for sound nets).}
+\label{tab:disc}
+\input{tables/discovery_quality.tex}
+\end{table}
+
+\subsection{RQ2 -- Conformance with the Constitution}\label{sec:conf}
+Aligning the \NNCases{} cases with the de jure model gives a log fitness of \NDejureLogFitness, with \NDejureFittingTraces\% of the traces fitting perfectly and a precision of \NDejurePrecision. The deviations are concentrated (\Cref{fig:dev}): the most frequent one is an approval followed by nothing (\NDevLmApprovedAndTransmitted{} cases), and \NDejureNonfitMergedShare\% of the non-fitting cases are bills merged into a unified text whose next reading is filed under another iter. These are not violations of the Constitution but an artefact of the case notion; once they are excluded, \NDejureFittingTracesNomerged\% of the cases fit. The other deviations are final approvals recorded where the model does not expect them (\NDevLmFinalApproval{} cases, for example a Chamber status ``finally approved'' on a text that the Senate then amended) and readings without a recorded committee referral (\NDevMmCommitteeReferral{}). We read them as recording errors rather than procedural violations, and we would not claim more without checking each case by hand.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.56\textwidth]{fig_deviations.pdf}
+\caption{Alignment hot-spots \lec{7}{36--37}: number of cases with each deviation against the de jure model. Optimal alignments are not unique \lec{7}{53}, so these counts can change by one or two cases between runs; fitness does not.}
+\label{fig:dev}
+\end{figure}
+
+\Cref{tab:rules} shows the rule-based check. The overall rule fitness \lec{7}{21} is \NRulesFitness. Every enacted law was approved by both chambers (R1); in the \NROneViol{} exceptions one reading is filed under another iter or not yet recorded. No reserved bill (constitutional, ratification, budget, and decree-law conversions, which the rules of procedure also reserve to the floor) was ever assigned to a committee in deliberating seat (R3), while \NNDeliberatingCases{} other bills were, and \NNDeliberatingLaws{} of them became law. Promulgation always happened within one month of the final approval, with a median of \NPromulgLagMedian{} days and a maximum of exactly \NPromulgLagMax{} days (R4); the only exception in the raw data was a typo in the year of a source record, which this check exposed. The three constitutional laws with both deliberations recorded in the Chamber respected the three-month interval (R8). R6 is inconclusive: \NDlPresWithinOne\% of the conversion bills were presented within one day of the decree's date, but the publication date of the decree, which the rule refers to, is not in our data. Overall the formal rules hold, which confirms H1.
+
+\begin{table}[t]
+\centering\small
+\caption{Rule checking on constitutional rules (activations = cases or readings the rule applies to).}
+\label{tab:rules}
+\input{tables/rules.tex}
+\end{table}
+
+\subsection{RQ3 -- Performance}\label{sec:perf}
+\Cref{fig:perf}(a) shows how long the \NNLaws{} laws took from presentation to final approval. Decree-law conversions need a median of \NEnactDecreelawconvMedian{} days and budget laws \NEnactBudgetMedian, because both have deadlines. Ordinary laws take much longer: \NEnactOrdinarygovernmentMedian{} days for government bills and \NEnactOrdinaryparliamentMedian{} for parliamentary ones. Our XVIII averages (\NXOneEightMeanGov{} and \NXOneEightMeanParl{} days) are higher than the official ones (333 and 489 days~\cite{camera18}). The difference probably comes from the starting point: we count from the presentation of the bill, waiting time included. The ranking is the same.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{fig_performance.pdf}
+\caption{(a) Time from presentation to final approval of the enacted laws. (b) Share of bills first presented in the Chamber that are enacted after a given time (Kaplan--Meier, censored at the end of the legislature or at the data extraction).}
+\label{fig:perf}
+\end{figure}
+
+Where is the time lost? In the Chamber, where the data show every stage, an enacted law waits a median of \NSegPresRefeLawMedian{} days for its committee referral, \NSegRefeExamLawMedian{} days before the examination starts and \NSegExamRepoLawMedian{} days of examination; floor and vote take a few days. For the bills that were not enacted the same waits are \NSegPresRefeAllMedian, \NSegRefeExamAllMedian{} and \NSegExamRepoAllMedian{} days, and \NCameraReadingsReferredNeverExaminedPct\% of the referred readings are never examined at all. The bottleneck is therefore the committee agenda: committees choose which bills to examine, and the procedure itself is fast once a bill is chosen. We also looked at the committees as the resources of the process \lec{9}{64--67}, using the Senate data, which record the committee of every reading (the Chamber data name the committee almost only for bills that were examined). Among the \NCommNReadings{} bills first presented in the Senate in XVII--XVIII (\Cref{tab:committees}), the \NCommMaxBillsArea{} committee receives the most (\NCommMaxBills) and examines \NCommMaxBillsExamined\% of them; among committees with at least 100 bills the share examined goes from \NCommExamMin\% (\NCommExamMinArea) to \NCommExamMax\% (\NCommExamMaxArea). Foreign Affairs is the exception because it handles the ratification of international treaties, which the Government presents and Parliament almost always approves: \NCommBestEnacted\% of its bills are enacted. The survival curves in \Cref{fig:perf}(b) make the point: among bills first presented in the Chamber, \NKmGovernmentOneTwoM\% of the government bills are enacted within a year and \NKmGovernmentThreeSixM\% within three years, against \NKmParliamentOneTwoM\% and \NKmParliamentThreeSixM\% of the \NKmParliamentN{} parliamentary bills.
+
+\begin{table}[t]
+\centering\small
+\caption{Committees as resources: bills first presented in the Senate (XVII--XVIII) by primary committee (ten largest). Days to approval = median length of the readings that ended with an approval.}
+\label{tab:committees}
+\input{tables/committees.tex}
+\end{table}
+
+\subsection{RQ4 -- The bicameral shuttle}\label{sec:bicam}
+The \emph{navetta} is the best-known feature of Italian bicameralism, yet it is rare: \NLawsTwoReadingsPct\% of the laws were approved with exactly two readings, one per chamber, and the share grows from \NLawsTwoReadingsXvii\% in the XVII legislature to \NLawsTwoReadingsXviii\% and \NLawsTwoReadingsXix\% (\Cref{fig:bicam}a). Handovers are not a source of delay: a bill approved by one chamber is received by the other after a median of \NHandoverMedian{} day (\NHandoverLeTwoPct\% within two days). The time goes into the first reading (\Cref{fig:bicam}b). For government bills the first reading takes a median of \NRdOrdinarygovernmentOneSt{} days and the second \NRdOrdinarygovernmentTwoNd; for decree-laws \NRdDecreelawconvOneSt{} and \NRdDecreelawconvTwoNd{} days. So in most laws the second chamber approves the text of the first without changes; for decree-laws and budget laws it does so in a few days. The Italian debate has a name for this, \emph{alternating monocameralism}, and our data support it, which confirms H2: on paper the two chambers are equal, in practice one decides and the other ratifies. The two chambers share the first readings almost equally (decree-laws: \NFirstCDecreelawconv{} start in the Chamber and \NFirstSDecreelawconv{} in the Senate), so the role of ``deciding chamber'' rotates.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{fig_bicameral.pdf}
+\caption{(a) Number of readings per enacted law and legislature. (b) Median days spent in each reading, by type of law.}
+\label{fig:bicam}
+\end{figure}
+
+\subsection{RQ6 -- The 60-day deadline of decree-laws}\label{sec:dl}
+Of the \NDlTotal{} decree-laws in the log, \NDlConverted{} were converted (\NDlConversionRate\%) and \NDlLapsed{} lapsed, with a peak in the XVIII legislature (\NDlXviiiLapsed{} of \NDlXviiiN). No conversion law was published later than 60 days after the presentation of the bill (R7). \Cref{fig:decree}(a) shows how the deadline is used: \NDlGeFiveFivePct\% of the conversion laws are published in the last six days and \NDlDaySixZeroPct\% on the 60th day itself. \Cref{fig:decree}(b) shows why: the first chamber takes a median of \NDlFirstChMedian{} days, about \NDlFirstSharePct\% of the available time, and leaves \NDlRestMedian{} days to the second chamber and \NDlPromMedian{} days to promulgation and publication. The deadline is always met, but the second chamber pays for it: with about a week left, an amendment would send the text back to the first chamber and risk the lapse of the decree. It happened in only \NDlThreePlusReadings{} of the \NDlConverted{} conversions. We did not expect the 60th day to be the most frequent publication day; it is the clearest sign in our data that deadlines, not the procedure, set the pace.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{fig_decree.pdf}
+\caption{(a) Days from presentation to publication of the \NDlConverted{} conversion laws. (b) How the 60 days are split between the chambers (medians).}
+\label{fig:decree}
+\end{figure}
+
+\subsection{RQ5 -- Which bills become law}\label{sec:outcome}
+\Cref{fig:outcome}(a) follows the \NFunnelParliamentN{} parliamentary and \NFunnelGovernmentN{} government bills first presented in the Chamber in XVII--XVIII through the stages of their first reading. Almost all are referred to a committee, but only \NFunnelParliamentExamined\% of the parliamentary bills are ever examined, against \NFunnelGovernmentExamined\% of the government ones; in the end \NFunnelParliamentIsLaw\% of the parliamentary bills become law against \NFunnelGovernmentIsLaw\%. The figure for parliamentary bills is a lower bound, because a bill merged into a unified text may still see its content enacted under another identifier (the convergence problem above).
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{fig_outcome.pdf}
+\caption{(a) Attrition of the bills first presented in the Chamber, by initiative. (b) Permutation importance of the features of the gradient-boosting model.}
+\label{fig:outcome}
+\end{figure}
+
+The outcome is highly predictable from information available at the first referral (\Cref{tab:models}). With a base rate of \NBaseRate\% of enacted bills, the logistic regression reaches a cross-validated ROC AUC of \NAucLogistic{} and keeps \NAuctLogistic{} when trained on XVII and tested on XVIII, so the drivers did not change between the two legislatures. Initiative is by far the most important feature (\Cref{fig:outcome}b), followed by the timing in the legislature, the delay of the referral and the committee. Simple segments tell the same story: \NRateGovOneRatOne\% of the government ratifications of international treaties and \NRateGovOneRatZero\% of the other government bills became law, against \NRateGovZeroRatZero\% of the other bills. Timing matters too: bills presented after the fourth year of a legislature are enacted in \NRateLastYear\% of the cases, against \NRateYearTwo\% for those presented in the second year, because all pending bills lapse when the legislature ends. These results confirm H3. The Government sets the agenda, and most bills are filtered out when a committee decides not to examine them, long before any vote.
+
+\begin{table}[t]
+\centering\small
+\caption{Outcome prediction at the first committee referral (\NOutcomeTrainN{} bills first presented in the Chamber in XVII--XVIII, \NOutcomeTrainPositive{} of them enacted).}
+\label{tab:models}
+\input{tables/outcome_models.tex}
+\end{table}
+
+% =====================================================================
+\section{Reflections, comparison with the state of the art and future work}\label{sec:discussion}
+\paragraph{State of the art.} Only a handful of studies apply process mining to parliaments, all of them recent. \Cref{tab:sota} compares our work with the closest studies. Hillmann et al.~\cite{hillmann2025} analyse three German state parliaments: they build one log per parliament from document exports, compare cycle times with a Mann--Whitney test, correlate them with the Squire index of professionalism and explain delays with rule induction. Their parliaments are unicameral, and they do not discover models or check conformance. ProLiFIC~\cite{prolific2025} is the closest work on Italy: it extracts events of 4{,}395 laws (1987--2022) from the text of the preparatory works with a large language model and shows Disco maps and median durations; an extended release with 5{,}346 laws (1985--2026) appeared in October 2026~\cite{prolific2026}, again built from enacted laws. De Oliveira~\cite{oliveira2019} predicts the approval of bills in the Brazilian Chamber of Deputies with machine learning, without a process view.
+
+\begin{table}[t]
+\centering\small
+\caption{Comparison with related work.}
+\label{tab:sota}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright}p{2.5cm}>{\raggedright}X>{\raggedright}X>{\raggedright}X>{\raggedright\arraybackslash}X@{}}
+\toprule
+ & Hillmann et al.\ 2025~\cite{hillmann2025} & ProLiFIC 2025~\cite{prolific2025} & De Oliveira 2019~\cite{oliveira2019} & This work \\
+\midrule
+Parliament & 3 German state parliaments (unicameral) & Italy, both chambers & Brazil, Chamber of Deputies & Italy, both chambers \\
+Cases & 2,454 law-making cases (2006--2020) & 4,395 enacted laws only & Ordinary bills 2003--2016 & \NNCases{} iters, enacted \emph{and} failed \\
+Data & XML document exports & LLM extraction from text & Structured data & Official linked open data, validated \\
+Discovery & -- & Disco maps & -- & 4 miners + quality dimensions \\
+Conformance & -- & -- & -- & De jure alignments + 10 constitutional rules \\
+Performance & Cycle times, statistical tests & Median durations & -- & Stage waits, survival analysis \\
+Bicameral shuttle & n/a & Described & n/a & Readings, handovers, time split \\
+Root causes & Rule induction on delays & -- & ML on approval & Attrition + predictive monitoring \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Compared with these studies, our analysis adds three things. It keeps the bills that never became law, 94\% of the cases (72\% failed, 22\% are still pending): a log of laws only, like ProLiFIC, cannot explain why bills fail and makes the process look better than it is. It confronts the data with the norms that govern them, through a de jure model and constitutional rules, which none of these studies does. And it measures the bicameral shuttle and the decree-law deadline, the two features that make the Italian process unusual. In return, ProLiFIC has richer events for each law, in both chambers, because it reads the full text of the preparatory works, and the German study benchmarks parliaments against a political-science index, which we do not.
+
+\paragraph{Limitations.} The Senate data contain only the presentation, the assignments and the latest state of each reading, so Senate examinations and floor debates are mostly invisible, as \Cref{fig:dfg} shows; we compensated by measuring at the level of readings. Timestamps are days, so the order of same-day events is reconstructed. The initiative of bills that never left the Senate is unknown, which is why RQ5 uses bills first presented in the Chamber. The publication date of decree-laws is missing, so R6 remains open. Finally, our results are descriptive: we can say that government bills are enacted more often, not that changing the initiative would change the outcome \lec{12}{8}.
+
+\paragraph{The case notion.} The most interesting problem was the choice of the case. A legislative process involves several kinds of objects: the iter, the bill text in each chamber (with its own number), the committees and the merged bills. Flattening them on the iter caused all three problems seen in class \lec{12}{38--42}: \emph{deficiency} (\NNCameraUnmatched{} Chamber bills that cannot be attached), \emph{convergence} (\NNMerged{} merged bills that share the approval of a unified text) and \emph{divergence} (a Senate reading requests a median of \NOcOpinionsPerSenateReadingMedian{} consultative opinions from different committees). We exported an object-centric event log with three object types (iter, reading, committee; \NOcelObjects{} objects) as a first step towards an object-centric analysis~\cite{ocpm} \lec{12}{44--46}.
+
+\paragraph{Future work.} The natural next steps are: (i) object-centric discovery on the exported OCEL; (ii) enriching the log with votes, confidence votes and amendments, which the Chamber publishes as linked data, to explain the remaining delays; (iii) multi-perspective alignments that combine the control flow with the deadlines \lec{11}{11--22}; (iv) concept-drift analysis across governments \lec{10}{8--9}; and (v) what-if simulation \cite{pm_handbook}, for example of how much time a second reading of a decree-law would need to allow real amendments.
+
+% =====================================================================
+\section{Conclusions}\label{sec:conclusions}
+The procedure written in the Constitution is followed. Almost every deviation we found comes from the way the data identify a case, not from chambers ignoring the rules. What makes Italian law-making slow and selective happens around the procedure: committees choose which bills to examine, and they mostly choose government bills; the second chamber usually ratifies what the first one decided; decree-laws use their 60 days to the last one. For us the main lesson of the project is about data. The same bill has a different number in every reading, and the choice of the case notion shaped every result that followed. The event log, the de jure model and the scripts are in the project repository, so the analysis can be repeated when the XIX legislature ends.
+
+% =====================================================================
+\section*{Contribution of each member}
+\begin{center}\small
+\begin{tabularx}{\textwidth}{@{}p{2.6cm}Xp{4.3cm}@{}}
+\toprule
+Member & Work performed & Sections written \\
+\midrule
+Lorenzo Diana & Data collection (Chamber dumps, Senate extractor), case notion, event-log construction, translation and validation & \Cref{sec:intro,sec:data}, \Cref{sec:problem} \\
+Member B & Discovery, de jure model, alignments and rule checking & \Cref{sec:method}, \Cref{sec:disc,sec:conf} \\
+Member C & Performance, bicameral and decree-law analysis, outcome prediction, related work & \Cref{sec:perf,sec:bicam,sec:dl,sec:outcome}, \Cref{sec:discussion,sec:conclusions} \\
+\bottomrule
+\end{tabularx}
+\end{center}
+\noindent\small The three members reviewed every section and every result. An AI assistant (Claude) was used to draft code and text; all analyses were re-run and checked by the authors.
+
+\footnotesize
+\begin{thebibliography}{99}\setlength{\itemsep}{0pt}
+\bibitem{aalst2016} W.M.P.~van der Aalst. \emph{Process Mining: Data Science in Action}. Springer, 2nd ed., 2016.
+\bibitem{carmona2018} J.~Carmona, B.~van Dongen, A.~Solti, M.~Weidlich. \emph{Conformance Checking: Relating Processes and Models}. Springer, 2018.
+\bibitem{pm_handbook} W.M.P.~van der Aalst, J.~Carmona (eds.). \emph{Process Mining Handbook}. LNBIP 448, Springer, 2022.
+\bibitem{pm2} M.L.~van Eck, X.~Lu, S.J.J.~Leemans, W.M.P.~van der Aalst. PM$^2$: A process mining project methodology. \emph{CAiSE}, LNCS 9097, 2015.
+\bibitem{im} S.J.J.~Leemans, D.~Fahland, W.M.P.~van der Aalst. Discovering block-structured process models from event logs -- a constructive approach. \emph{Petri Nets}, LNCS 7927, 2013.
+\bibitem{hm} A.J.M.M.~Weijters, W.M.P.~van der Aalst. Rediscovering workflow models from event-based data using Little Thumb. \emph{Integrated Computer-Aided Engineering} 10(2), 2003.
+\bibitem{alignments} A.~Adriansyah, B.F.~van Dongen, W.M.P.~van der Aalst. Conformance checking using cost-based fitness analysis. \emph{EDOC}, 2011.
+\bibitem{etc} J.~Mu\~noz-Gama, J.~Carmona. A fresh look at precision in process conformance. \emph{BPM}, LNCS 6336, 2010.
+\bibitem{ppm} I.~Teinemaa, M.~Dumas, M.~La Rosa, F.M.~Maggi. Outcome-oriented predictive process monitoring: review and benchmark. \emph{ACM TKDD} 13(2), 2019.
+\bibitem{ocpm} W.M.P.~van der Aalst. Object-centric process mining: dealing with divergence and convergence in event data. \emph{SEFM}, LNCS 11724, 2019.
+\bibitem{pm4py} A.~Berti, S.~van Zelst, D.~Schuster. PM4Py: a process mining library for Python. \emph{Software Impacts} 17, 2023.
+\bibitem{lifelines} C.~Davidson-Pilon. lifelines: survival analysis in Python. \emph{Journal of Open Source Software} 4(40), 2019.
+\bibitem{sklearn} F.~Pedregosa et al. Scikit-learn: machine learning in Python. \emph{Journal of Machine Learning Research} 12, 2011.
+\bibitem{hillmann2025} P.-J.~Hillmann, S.A.~Fahrenkrog-Petersen, J.~Mendling. Cross-organizational analysis of parliamentary processes: a case study. \emph{ICPM 2025}, Montevideo. arXiv:2508.10381.
+\bibitem{prolific2025} M.~Contestabile, C.~Ferrara, A.~Giovannetti, G.~Parrillo, A.~Vandin. The ProLiFIC dataset: leveraging LLMs to unveil the Italian lawmaking process. arXiv:2509.03528, 2025 (conference version: From text to process, \emph{BPM 2025}, Springer, pp.~516--530).
+\bibitem{prolific2026} M.~Contestabile, C.~Ferrara, G.~Parrillo, L.~Emer, A.~Vandin. The Italian lawmaking process: a unified and structured dataset. arXiv:2610.23741, 2026.
+\bibitem{oliveira2019} D.A.~de Oliveira. \emph{Understanding and predicting the legislative process via data science}. MSc thesis, University of S\~ao Paulo, 2019.
+\bibitem{camera18} Camera dei deputati. \emph{La produzione normativa nella XVIII legislatura}. temi.camera.it, 2022.
+\bibitem{const} \emph{Constitution of the Italian Republic}, arts.~70--74, 77, 138. Senato della Repubblica (official English translation).
+\end{thebibliography}
+
+\end{document}

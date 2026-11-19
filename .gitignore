@@ -9,3 +9,13 @@ data/raw/camera/*.rdf
 
 # internal group notes
 docs/TEAM_GUIDE.md
+# sync archives
+_sync*.tgz
+# LaTeX build files (keep main.pdf)
+report/*.aux
+report/*.log
+report/*.out
+report/*.fls
+report/*.fdb_latexmk
+report/*.synctex.gz
+report/*.toc

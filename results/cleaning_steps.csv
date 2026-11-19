@@ -1,0 +1,24 @@
+step,description,rows
+senate_reading_order,reading order recomputed from presentation dates (progressivoIter is unreliable),237
+camera_atti_matched,"Camera bills attached to a Senate iter via (legislature, bill number)",11766
+camera_atti_unmatched,Camera bills that could not be attached to an iter (excluded),93
+camera_readings_without_dump,Chamber readings known only from Senate data (Senate fallback used),103
+camera_reception_records_dropped,Chamber transmission records duplicating the reception of a reading,930
+camera_sent_records_dropped,Chamber 'transmitted by the Chamber' records (same date as Senate reception),1556
+events_raw,events generated from the two sources before cleaning,110414
+merged_iters_detected,iters whose final approval belongs to a unified text carried by another iter,156
+borrowed_final_events_dropped,final-approval/law events dropped from merged iters,386
+law_date_repaired,promulgation dates later than the Gazette date (year typo in the source) repaired,1
+law_records_on_merged_bills,law records found on bills merged into another iter (moved to the carrier iter),159
+law_status_replaced,'...Legge' status events replaced by promulgation/publication dates of the law record,1390
+law_events_added,promulgation + Gazette publication events from law records,2046
+exact_duplicates_dropped,"duplicate events (same iter, reading, day, activity, resource)",12898
+referral_status_merged,referral status without committee merged into the same-day assignment record,7601
+start_duplicates_dropped,same-day duplicate start-of-reading events,0
+final_approval_duplicates,final approval recorded by both chambers on the same day,0
+merged_unified_text,bills approved inside a unified text carried by another iter: outcome 'Absorbed',446
+merged_bills_outcome,bills merged into a bill that became law: outcome set to 'Absorbed',156
+manual_outcome_referendum,constitutional reform approved by Parliament but rejected by referendum (2016),1
+cases_carried_over_flagged,cases whose first event precedes the legislature (old popular/regional bills),34
+events_final,events in the final English log (incl. consultative opinions),90185
+events_main,events in the main log (consultative opinions excluded),55857

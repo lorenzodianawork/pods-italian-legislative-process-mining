@@ -1,0 +1,19 @@
+|--- government <= 0.50
+|   |--- committee_culture <= 0.50
+|   |   |--- committee_justice <= 0.50
+|   |   |   |--- weights: [3838.60, 765.00] class: False
+|   |   |--- committee_justice >  0.50
+|   |   |   |--- weights: [132.91, 168.75] class: True
+|   |--- committee_culture >  0.50
+|   |   |--- months_into_leg <= 6.25
+|   |   |   |--- weights: [19.88, 112.50] class: True
+|   |   |--- months_into_leg >  6.25
+|   |   |   |--- weights: [55.47, 67.50] class: True
+|--- government >  0.50
+|   |--- months_into_leg <= 44.05
+|   |   |--- committee_foreign <= 0.50
+|   |   |   |--- weights: [30.87, 1395.00] class: True
+|   |   |--- committee_foreign >  0.50
+|   |   |   |--- weights: [2.09, 1327.50] class: True
+|   |--- months_into_leg >  44.05
+|   |   |--- weights: [15.17, 258.75] class: True

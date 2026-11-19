@@ -1,0 +1,5 @@
+bill_type,cases,mean_fit,fitting
+Budget,66,0.9751683501683502,90.9
+Constitutional,823,0.9935227614099935,96.7
+Decree-law conversion,416,0.9965548840849322,96.6
+Ordinary,17032,0.9935223286109507,96.4

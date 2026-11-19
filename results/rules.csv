@@ -1,0 +1,11 @@
+id,article,rule,kind,population,activations,violations,pct,note
+R1,Art. 70,Every law is approved by both chambers (bicameral approval),existence,enacted laws,1069,2,0.2,
+R2,Art. 72(1),A reading reaches the floor/approval only after a committee referral,precedence,readings with floor or approval,3915,50,1.3,
+R3,Art. 72(4),"No deliberating seat for constitutional, ratification, budget (and conversion) bills",exclusiveness,reserved bills,1893,1,0.1,conversion bills are reserved by the rules of procedure
+R4,Art. 73(1),Promulgation within one month of the final approval (non-constitutional laws),temporal,laws with both dates,1014,0,0.0,"median 6 days, max 30"
+R5,Art. 73(3),Publication in the Gazette shortly after promulgation (<= 30 days),temporal,laws with both dates,1023,14,1.4,median 11 days
+R6,Art. 77(2),Conversion bill presented the day the decree is published (upper bound: decree date + 1),temporal,decree-laws with decree date,415,26,6.3,94% within 1 day; max 20; publication date not in data
+R7,Art. 77(3),Conversion law published within 60 days of the decree's publication (proxy: presentation),temporal,converted decree-laws,312,0,0.0,median 59 days; 18 exceed 60 days from the decree date
+R8,Art. 138(1),Constitutional laws: second deliberation >= 3 months after the first (Chamber),temporal,constitutional bills with both deliberations,3,0,0.0,"intervals (days): 169, 245, 378"
+R9,Art. 70 / Rules,Consecutive readings alternate between the chambers,ordering,reading transitions,1464,0,0.0,
+R10,Art. 70,Every approval-and-transmission is followed by a reception,response,transmissions (merged iters excluded),1541,81,5.3,

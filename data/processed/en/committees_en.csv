@@ -1,0 +1,103 @@
+chamber,resource,resource_area,events
+C,C-?,Other,4
+C,C-I,Constitutional Affairs,588
+C,C-I+II,Joint Constitutional Affairs + Justice,29
+C,C-I+III,Joint Constitutional Affairs + Foreign Affairs,2
+C,C-I+IV,Joint Constitutional Affairs + Defence,11
+C,C-I+IX,Joint Constitutional Affairs + Transport & Communications,4
+C,C-I+V,Joint Constitutional Affairs + Budget,19
+C,C-I+VIII,Joint Constitutional Affairs + Environment & Public Works,3
+C,C-I+XI,Joint Constitutional Affairs + Labour,26
+C,C-I+XII,Joint Constitutional Affairs + Social Affairs & Health,1
+C,C-II,Justice,435
+C,C-II+III,Joint Justice + Foreign Affairs,23
+C,C-II+IV,Joint Justice + Defence,3
+C,C-II+IX,Joint Justice + Transport & Communications,14
+C,C-II+VI,Joint Justice + Finance,3
+C,C-II+VII,Joint Justice + Culture & Education,1
+C,C-II+VIII,Joint Justice + Environment & Public Works,1
+C,C-II+XI,Joint Justice + Labour,15
+C,C-II+XII,Joint Justice + Social Affairs & Health,73
+C,C-III,Foreign Affairs,417
+C,C-III+IV,Joint Foreign Affairs + Defence,12
+C,C-III+VI,Joint Foreign Affairs + Finance,2
+C,C-III+VIII,Joint Foreign Affairs + Environment & Public Works,2
+C,C-III+XI,Joint Foreign Affairs + Labour,1
+C,C-IV,Defence,58
+C,C-IV+III,Joint Defence + Foreign Affairs,7
+C,C-IV+XII,Joint Defence + Social Affairs & Health,1
+C,C-IX,Transport & Communications,150
+C,C-IX+VIII,Joint Transport & Communications + Environment & Public Works,5
+C,C-IX+X,Joint Transport & Communications + Productive Activities,4
+C,C-IX+XI,Joint Transport & Communications + Labour,1
+C,C-IX+XIII,Joint Transport & Communications + Agriculture,1
+C,C-V,Budget,93
+C,C-V+VI,Joint Budget + Finance,10
+C,C-V+VIII,Joint Budget + Environment & Public Works,5
+C,C-V+X,Joint Budget + Productive Activities,1
+C,C-V+XI,Joint Budget + Labour,1
+C,C-VI,Finance,159
+C,C-VI+III,Joint Finance + Foreign Affairs,2
+C,C-VI+X,Joint Finance + Productive Activities,23
+C,C-VI+XI,Joint Finance + Labour,9
+C,C-VII,Culture & Education,333
+C,C-VII+IX,Joint Culture & Education + Transport & Communications,19
+C,C-VII+X,Joint Culture & Education + Productive Activities,1
+C,C-VII+XI,Joint Culture & Education + Labour,21
+C,C-VII+XII,Joint Culture & Education + Social Affairs & Health,2
+C,C-VIII,Environment & Public Works,164
+C,C-VIII+IX,Joint Environment & Public Works + Transport & Communications,3
+C,C-VIII+X,Joint Environment & Public Works + Productive Activities,15
+C,C-VIII+XI,Joint Environment & Public Works + Labour,1
+C,C-VIII+XIII,Joint Environment & Public Works + Agriculture,5
+C,C-X,Productive Activities,87
+C,C-X+IX,Joint Productive Activities + Transport & Communications,8
+C,C-X+VI,Joint Productive Activities + Finance,1
+C,C-X+VII,Joint Productive Activities + Culture & Education,1
+C,C-X+VIII,Joint Productive Activities + Environment & Public Works,8
+C,C-X+XI,Joint Productive Activities + Labour,1
+C,C-X+XII,Joint Productive Activities + Social Affairs & Health,3
+C,C-XI,Labour,242
+C,C-XI+VI,Joint Labour + Finance,6
+C,C-XI+XII,Joint Labour + Social Affairs & Health,7
+C,C-XII,Social Affairs & Health,331
+C,C-XII+VI,Joint Social Affairs & Health + Finance,1
+C,C-XII+XI,Joint Social Affairs & Health + Labour,1
+C,C-XII+XIII,Joint Social Affairs & Health + Agriculture,4
+C,C-XIII,Agriculture,172
+C,C-XIV,EU Policies,23
+S,S-1,Constitutional Affairs,7211
+S,S-10,Productive Activities,1632
+S,S-10,"Social Affairs, Health & Labour",1115
+S,S-11,Labour,1656
+S,S-12,Social Affairs & Health,1507
+S,S-13,Environment & Public Works,1049
+S,S-14,EU Policies,1680
+S,S-2,Justice,4063
+S,S-3,Foreign Affairs,922
+S,S-3,Foreign Affairs & Defence,547
+S,S-4,Defence,526
+S,S-4,EU Policies,657
+S,S-5,Budget,6822
+S,S-6,Finance,2405
+S,S-7,Culture & Education,2605
+S,S-8,Environment & Public Works,2189
+S,S-9,Agriculture,635
+S,S-9,Industry & Agriculture,715
+S,S-Comitato legislazion,Legislation Committee,150
+S,S-Commissione speciale,Other,4
+S,S-Commissioni riunite ,Agriculture,3
+S,S-Commissioni riunite ,Budget,14
+S,S-Commissioni riunite ,Constitutional Affairs,224
+S,S-Commissioni riunite ,Culture & Education,66
+S,S-Commissioni riunite ,Defence,6
+S,S-Commissioni riunite ,Environment & Public Works,119
+S,S-Commissioni riunite ,Finance,65
+S,S-Commissioni riunite ,Foreign Affairs,28
+S,S-Commissioni riunite ,Foreign Affairs & Defence,10
+S,S-Commissioni riunite ,Industry & Agriculture,9
+S,S-Commissioni riunite ,Justice,205
+S,S-Commissioni riunite ,Labour,4
+S,S-Commissioni riunite ,Productive Activities,13
+S,S-Diritti umani,Other,7
+S,S-Questioni regionali,Regional Affairs (bicameral),3174

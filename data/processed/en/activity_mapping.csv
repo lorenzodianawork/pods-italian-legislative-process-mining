@@ -1,0 +1,311 @@
+activity_it,activity_en,stage,activity,source,events
+Assorbito dall'approvazione di pdl abbinato,Absorbed by the approval of a merged bill,ABSORBED,C: Absorbed into another bill,camera/statoIter,651
+Assorbito dalla reiezione di pdl abbinato,Absorbed by the rejection of a merged bill,ABSORBED,C: Absorbed into another bill,camera/statoIter,30
+Stato: assorbito,Absorbed by another bill,ABSORBED,C: Absorbed into another bill,senato/statoDdl (fallback for Chamber reading),9
+Stato: assorbito,Absorbed by another bill,ABSORBED,S: Absorbed into another bill,senato/statoDdl,395
+Approvato. Trasmesso al Senato,"Approved, transmitted to the Senate",APPROVED,"C: Approved, sent to Senate",camera/statoIter,652
+Approvato in testo unificato. Trasmesso al Senato,"Approved as a unified text, transmitted to the Senate",APPROVED,"C: Approved, sent to Senate",camera/statoIter,374
+Approvato con modificazioni. Trasmesso al Senato,"Approved with amendments, transmitted to the Senate",APPROVED,"C: Approved, sent to Senate",camera/statoIter,81
+"Approvato, segue Navette","Approved, shuttle to the other chamber follows",APPROVED,"C: Approved, sent to Senate",camera/statoIter,59
+Stato: approvato,"Approved, transmitted to the Chamber",APPROVED,"C: Approved, sent to Senate",senato/statoDdl (fallback for Chamber reading),12
+Approvato in prima deliberazione. Trasmesso al Senato,"Approved in first deliberation, transmitted to the Senate",APPROVED,"C: Approved, sent to Senate",camera/statoIter,8
+Stato: appr. con modificaz,"Approved with amendments, transmitted to the Chamber",APPROVED,"C: Approved, sent to Senate",senato/statoDdl (fallback for Chamber reading),4
+Approvato in testo unificato in prima deliberazione. Trasmesso al Senato,"Approved as a unified text in first deliberation, transmitted to the Senate",APPROVED,"C: Approved, sent to Senate",camera/statoIter,3
+Approvato in seconda deliberazione con la maggioranza assoluta dei componenti. Trasmesso al Senato,"Approved in second deliberation (absolute majority), transmitted to the Senate",APPROVED,"C: Approved, sent to Senate",camera/statoIter,2
+Approvato in seconda deliberazione con la maggioranza dei due terzi dei componenti. Trasmesso al Senato,"Approved in second deliberation (two-thirds majority), transmitted to the Senate",APPROVED,"C: Approved, sent to Senate",camera/statoIter,1
+Stato: appr. in t.u.,"Approved as a unified text, transmitted to the Chamber",APPROVED,"C: Approved, sent to Senate",senato/statoDdl (fallback for Chamber reading),1
+Stato: approvato,"Approved, transmitted to the Chamber",APPROVED,"S: Approved, sent to Chamber",senato/statoDdl,590
+Stato: appr. in t.u.,"Approved as a unified text, transmitted to the Chamber",APPROVED,"S: Approved, sent to Chamber",senato/statoDdl,163
+Stato: appr. con modificaz,"Approved with amendments, transmitted to the Chamber",APPROVED,"S: Approved, sent to Chamber",senato/statoDdl,75
+Assegnato,Assigned to a committee,ASSIGNED,C: Committee referral,camera/statoIter,7201
+Assegnazione in Commissione (sede Referente),Assigned to committee (referente seat),ASSIGNED,C: Committee referral,camera/assegnazione,3678
+Stato: assegnato (no esame),"Assigned, examination not started",ASSIGNED,C: Committee referral,senato/statoDdl (fallback for Chamber reading),51
+Assegnazione in Commissione (sede Legislativa),Assigned to committee (legislativa seat),ASSIGNED,C: Committee referral (deliberating seat),camera/assegnazione,1
+"Assegnazione (primaria, sede referente)",Assigned to committee (referente seat),ASSIGNED,S: Committee referral,senato/assegnazioni,4517
+"Assegnazione (primaria, sede redigente)",Assigned to committee (redigente seat),ASSIGNED,S: Committee referral,senato/assegnazioni,3084
+Stato: assegnato (no esame),"Assigned, examination not started",ASSIGNED,S: Committee referral,senato/statoDdl,28
+"Assegnazione (primaria, sede deliberante)",Assigned to committee (deliberante seat),ASSIGNED,S: Committee referral (deliberating seat),senato/assegnazioni,108
+In corso di esame in Commissione,Under examination in committee,COMMITTEE,C: Committee examination,camera/statoIter,3908
+Stato: esame in comm.,Under examination in committee,COMMITTEE,C: Committee examination,senato/statoDdl (fallback for Chamber reading),4
+Stato: esame in comm.,Under examination in committee,COMMITTEE,S: Committee examination,senato/statoDdl,1250
+Assegnazione (consultiva),Consultative opinion requested,CONSULTATIVE,S: Consultative opinion requested,senato/assegnazioni,34328
+Decreto-legge decaduto,Decree-law lapsed,DL_LAPSED,C: Decree-law lapsed,camera/statoIter,33
+Stato: D-L decaduto,Decree-law lapsed,DL_LAPSED,S: Decree-law lapsed,senato/statoDdl,38
+"Approvato definitivamente, non ancora pubblicato","Finally approved, not yet published",FINAL,C: Final approval,camera/statoIter,499
+Stato: appr. definit. Legge,Finally approved. Law,FINAL,C: Final approval,senato/statoDdl (fallback for Chamber reading),18
+"Approvato definitivamente in seconda deliberazione con la maggioranza assoluta dei componenti, non ancora promulgato","Finally approved in second deliberation (absolute majority), not yet promulgated",FINAL,C: Final approval,camera/statoIter,3
+"Approvato definitivamente in seconda deliberazione con la maggioranza dei due terzi dei componenti, non ancora pubblicato","Finally approved in second deliberation (two-thirds), not yet published",FINAL,C: Final approval,camera/statoIter,3
+"Approvato definitivamente dal Senato, non ancora pubblicato","Finally approved by the Senate, not yet published",FINAL,S: Final approval,camera/statoIter,528
+Stato: appr. definit. Legge,Finally approved. Law,FINAL,S: Final approval,senato/statoDdl,23
+Stato: appr. def. non pubbl,"Finally approved, not yet published",FINAL,S: Final approval,senato/statoDdl,3
+In discussione,Under debate on the floor,FLOOR,C: Floor debate,camera/statoIter,2507
+Stato: all'esame assemblea,Under debate on the floor,FLOOR,S: Floor debate,senato/statoDdl,13
+Stato: rimesso assemblea,Remitted from committee to the floor,FLOOR,S: Floor debate,senato/statoDdl,1
+Pubblicazione in Gazzetta Ufficiale,Published in the Official Gazette,GAZETTE,Published in Official Gazette,camera/atto.description,1023
+"Non raggiunto il quorum di firme ex art. 71, comma 2, della Costituzione",Signature quorum of art. 71(2) not reached,INADMISSIBLE,C: Inadmissible,camera/statoIter,11
+Promulgazione (descrizione atto),Law no. 11 promulgated,LAW,Law promulgated,camera/atto.description,9
+Promulgazione (descrizione atto),Law no. 6 promulgated,LAW,Law promulgated,camera/atto.description,9
+Promulgazione (descrizione atto),Law no. 64 promulgated,LAW,Law promulgated,camera/atto.description,9
+Promulgazione (descrizione atto),Law no. 79 promulgated,LAW,Law promulgated,camera/atto.description,9
+Promulgazione (descrizione atto),Law no. 113 promulgated,LAW,Law promulgated,camera/atto.description,8
+Promulgazione (descrizione atto),Law no. 117 promulgated,LAW,Law promulgated,camera/atto.description,8
+Promulgazione (descrizione atto),Law no. 119 promulgated,LAW,Law promulgated,camera/atto.description,8
+Promulgazione (descrizione atto),Law no. 12 promulgated,LAW,Law promulgated,camera/atto.description,8
+Promulgazione (descrizione atto),Law no. 15 promulgated,LAW,Law promulgated,camera/atto.description,8
+Promulgazione (descrizione atto),Law no. 87 promulgated,LAW,Law promulgated,camera/atto.description,8
+Promulgazione (descrizione atto),Law no. 93 promulgated,LAW,Law promulgated,camera/atto.description,8
+Promulgazione (descrizione atto),Law no. 96 promulgated,LAW,Law promulgated,camera/atto.description,8
+Promulgazione (descrizione atto),Law no. 1 promulgated,LAW,Law promulgated,camera/atto.description,7
+Promulgazione (descrizione atto),Law no. 106 promulgated,LAW,Law promulgated,camera/atto.description,7
+Promulgazione (descrizione atto),Law no. 107 promulgated,LAW,Law promulgated,camera/atto.description,7
+Promulgazione (descrizione atto),Law no. 110 promulgated,LAW,Law promulgated,camera/atto.description,7
+Promulgazione (descrizione atto),Law no. 164 promulgated,LAW,Law promulgated,camera/atto.description,7
+Promulgazione (descrizione atto),Law no. 199 promulgated,LAW,Law promulgated,camera/atto.description,7
+Promulgazione (descrizione atto),Law no. 2 promulgated,LAW,Law promulgated,camera/atto.description,7
+Promulgazione (descrizione atto),Law no. 21 promulgated,LAW,Law promulgated,camera/atto.description,7
+Promulgazione (descrizione atto),Law no. 35 promulgated,LAW,Law promulgated,camera/atto.description,7
+Promulgazione (descrizione atto),Law no. 49 promulgated,LAW,Law promulgated,camera/atto.description,7
+Promulgazione (descrizione atto),Law no. 53 promulgated,LAW,Law promulgated,camera/atto.description,7
+Promulgazione (descrizione atto),Law no. 56 promulgated,LAW,Law promulgated,camera/atto.description,7
+Promulgazione (descrizione atto),Law no. 63 promulgated,LAW,Law promulgated,camera/atto.description,7
+Promulgazione (descrizione atto),Law no. 7 promulgated,LAW,Law promulgated,camera/atto.description,7
+Promulgazione (descrizione atto),Law no. 71 promulgated,LAW,Law promulgated,camera/atto.description,7
+Promulgazione (descrizione atto),Law no. 77 promulgated,LAW,Law promulgated,camera/atto.description,7
+Promulgazione (descrizione atto),Law no. 89 promulgated,LAW,Law promulgated,camera/atto.description,7
+Promulgazione (descrizione atto),Law no. 90 promulgated,LAW,Law promulgated,camera/atto.description,7
+Promulgazione (descrizione atto),Law no. 10 promulgated,LAW,Law promulgated,camera/atto.description,6
+Promulgazione (descrizione atto),Law no. 111 promulgated,LAW,Law promulgated,camera/atto.description,6
+Promulgazione (descrizione atto),Law no. 112 promulgated,LAW,Law promulgated,camera/atto.description,6
+Promulgazione (descrizione atto),Law no. 118 promulgated,LAW,Law promulgated,camera/atto.description,6
+Promulgazione (descrizione atto),Law no. 120 promulgated,LAW,Law promulgated,camera/atto.description,6
+Promulgazione (descrizione atto),Law no. 125 promulgated,LAW,Law promulgated,camera/atto.description,6
+Promulgazione (descrizione atto),Law no. 128 promulgated,LAW,Law promulgated,camera/atto.description,6
+Promulgazione (descrizione atto),Law no. 147 promulgated,LAW,Law promulgated,camera/atto.description,6
+Promulgazione (descrizione atto),Law no. 152 promulgated,LAW,Law promulgated,camera/atto.description,6
+Promulgazione (descrizione atto),Law no. 155 promulgated,LAW,Law promulgated,camera/atto.description,6
+Promulgazione (descrizione atto),Law no. 157 promulgated,LAW,Law promulgated,camera/atto.description,6
+Promulgazione (descrizione atto),Law no. 162 promulgated,LAW,Law promulgated,camera/atto.description,6
+Promulgazione (descrizione atto),Law no. 163 promulgated,LAW,Law promulgated,camera/atto.description,6
+Promulgazione (descrizione atto),Law no. 165 promulgated,LAW,Law promulgated,camera/atto.description,6
+Promulgazione (descrizione atto),Law no. 166 promulgated,LAW,Law promulgated,camera/atto.description,6
+Promulgazione (descrizione atto),Law no. 167 promulgated,LAW,Law promulgated,camera/atto.description,6
+Promulgazione (descrizione atto),Law no. 170 promulgated,LAW,Law promulgated,camera/atto.description,6
+Promulgazione (descrizione atto),Law no. 182 promulgated,LAW,Law promulgated,camera/atto.description,6
+Promulgazione (descrizione atto),Law no. 187 promulgated,LAW,Law promulgated,camera/atto.description,6
+Promulgazione (descrizione atto),Law no. 20 promulgated,LAW,Law promulgated,camera/atto.description,6
+Promulgazione (descrizione atto),Law no. 41 promulgated,LAW,Law promulgated,camera/atto.description,6
+Promulgazione (descrizione atto),Law no. 46 promulgated,LAW,Law promulgated,camera/atto.description,6
+Promulgazione (descrizione atto),Law no. 50 promulgated,LAW,Law promulgated,camera/atto.description,6
+Promulgazione (descrizione atto),Law no. 60 promulgated,LAW,Law promulgated,camera/atto.description,6
+Promulgazione (descrizione atto),Law no. 65 promulgated,LAW,Law promulgated,camera/atto.description,6
+Promulgazione (descrizione atto),Law no. 78 promulgated,LAW,Law promulgated,camera/atto.description,6
+Promulgazione (descrizione atto),Law no. 8 promulgated,LAW,Law promulgated,camera/atto.description,6
+Promulgazione (descrizione atto),Law no. 85 promulgated,LAW,Law promulgated,camera/atto.description,6
+Promulgazione (descrizione atto),Law no. 9 promulgated,LAW,Law promulgated,camera/atto.description,6
+Promulgazione (descrizione atto),Law no. 91 promulgated,LAW,Law promulgated,camera/atto.description,6
+Promulgazione (descrizione atto),Law no. 94 promulgated,LAW,Law promulgated,camera/atto.description,6
+Promulgazione (descrizione atto),Law no. 95 promulgated,LAW,Law promulgated,camera/atto.description,6
+Promulgazione (descrizione atto),Law no. 100 promulgated,LAW,Law promulgated,camera/atto.description,5
+Promulgazione (descrizione atto),Law no. 101 promulgated,LAW,Law promulgated,camera/atto.description,5
+Promulgazione (descrizione atto),Law no. 114 promulgated,LAW,Law promulgated,camera/atto.description,5
+Promulgazione (descrizione atto),Law no. 115 promulgated,LAW,Law promulgated,camera/atto.description,5
+Promulgazione (descrizione atto),Law no. 122 promulgated,LAW,Law promulgated,camera/atto.description,5
+Promulgazione (descrizione atto),Law no. 13 promulgated,LAW,Law promulgated,camera/atto.description,5
+Promulgazione (descrizione atto),Law no. 130 promulgated,LAW,Law promulgated,camera/atto.description,5
+Promulgazione (descrizione atto),Law no. 132 promulgated,LAW,Law promulgated,camera/atto.description,5
+Promulgazione (descrizione atto),Law no. 133 promulgated,LAW,Law promulgated,camera/atto.description,5
+Promulgazione (descrizione atto),Law no. 136 promulgated,LAW,Law promulgated,camera/atto.description,5
+Promulgazione (descrizione atto),Law no. 137 promulgated,LAW,Law promulgated,camera/atto.description,5
+Promulgazione (descrizione atto),Law no. 141 promulgated,LAW,Law promulgated,camera/atto.description,5
+Promulgazione (descrizione atto),Law no. 142 promulgated,LAW,Law promulgated,camera/atto.description,5
+Promulgazione (descrizione atto),Law no. 143 promulgated,LAW,Law promulgated,camera/atto.description,5
+Promulgazione (descrizione atto),Law no. 145 promulgated,LAW,Law promulgated,camera/atto.description,5
+Promulgazione (descrizione atto),Law no. 149 promulgated,LAW,Law promulgated,camera/atto.description,5
+Promulgazione (descrizione atto),Law no. 150 promulgated,LAW,Law promulgated,camera/atto.description,5
+Promulgazione (descrizione atto),Law no. 151 promulgated,LAW,Law promulgated,camera/atto.description,5
+Promulgazione (descrizione atto),Law no. 158 promulgated,LAW,Law promulgated,camera/atto.description,5
+Promulgazione (descrizione atto),Law no. 159 promulgated,LAW,Law promulgated,camera/atto.description,5
+Promulgazione (descrizione atto),Law no. 16 promulgated,LAW,Law promulgated,camera/atto.description,5
+Promulgazione (descrizione atto),Law no. 160 promulgated,LAW,Law promulgated,camera/atto.description,5
+Promulgazione (descrizione atto),Law no. 168 promulgated,LAW,Law promulgated,camera/atto.description,5
+Promulgazione (descrizione atto),Law no. 169 promulgated,LAW,Law promulgated,camera/atto.description,5
+Promulgazione (descrizione atto),Law no. 17 promulgated,LAW,Law promulgated,camera/atto.description,5
+Promulgazione (descrizione atto),Law no. 171 promulgated,LAW,Law promulgated,camera/atto.description,5
+Promulgazione (descrizione atto),Law no. 173 promulgated,LAW,Law promulgated,camera/atto.description,5
+Promulgazione (descrizione atto),Law no. 175 promulgated,LAW,Law promulgated,camera/atto.description,5
+Promulgazione (descrizione atto),Law no. 18 promulgated,LAW,Law promulgated,camera/atto.description,5
+Promulgazione (descrizione atto),Law no. 191 promulgated,LAW,Law promulgated,camera/atto.description,5
+Promulgazione (descrizione atto),Law no. 28 promulgated,LAW,Law promulgated,camera/atto.description,5
+Promulgazione (descrizione atto),Law no. 31 promulgated,LAW,Law promulgated,camera/atto.description,5
+Promulgazione (descrizione atto),Law no. 33 promulgated,LAW,Law promulgated,camera/atto.description,5
+Promulgazione (descrizione atto),Law no. 37 promulgated,LAW,Law promulgated,camera/atto.description,5
+Promulgazione (descrizione atto),Law no. 4 promulgated,LAW,Law promulgated,camera/atto.description,5
+Promulgazione (descrizione atto),Law no. 40 promulgated,LAW,Law promulgated,camera/atto.description,5
+Promulgazione (descrizione atto),Law no. 44 promulgated,LAW,Law promulgated,camera/atto.description,5
+Promulgazione (descrizione atto),Law no. 5 promulgated,LAW,Law promulgated,camera/atto.description,5
+Promulgazione (descrizione atto),Law no. 55 promulgated,LAW,Law promulgated,camera/atto.description,5
+Promulgazione (descrizione atto),Law no. 58 promulgated,LAW,Law promulgated,camera/atto.description,5
+Promulgazione (descrizione atto),Law no. 59 promulgated,LAW,Law promulgated,camera/atto.description,5
+Promulgazione (descrizione atto),Law no. 62 promulgated,LAW,Law promulgated,camera/atto.description,5
+Promulgazione (descrizione atto),Law no. 66 promulgated,LAW,Law promulgated,camera/atto.description,5
+Promulgazione (descrizione atto),Law no. 69 promulgated,LAW,Law promulgated,camera/atto.description,5
+Promulgazione (descrizione atto),Law no. 76 promulgated,LAW,Law promulgated,camera/atto.description,5
+Promulgazione (descrizione atto),Law no. 80 promulgated,LAW,Law promulgated,camera/atto.description,5
+Promulgazione (descrizione atto),Law no. 84 promulgated,LAW,Law promulgated,camera/atto.description,5
+Promulgazione (descrizione atto),Law no. 86 promulgated,LAW,Law promulgated,camera/atto.description,5
+Promulgazione (descrizione atto),Law no. 88 promulgated,LAW,Law promulgated,camera/atto.description,5
+Promulgazione (descrizione atto),Law no. 92 promulgated,LAW,Law promulgated,camera/atto.description,5
+Promulgazione (descrizione atto),Law no. 97 promulgated,LAW,Law promulgated,camera/atto.description,5
+Promulgazione (descrizione atto),Law no. 98 promulgated,LAW,Law promulgated,camera/atto.description,5
+Promulgazione (descrizione atto),Law no. 105 promulgated,LAW,Law promulgated,camera/atto.description,4
+Promulgazione (descrizione atto),Law no. 108 promulgated,LAW,Law promulgated,camera/atto.description,4
+Promulgazione (descrizione atto),Law no. 109 promulgated,LAW,Law promulgated,camera/atto.description,4
+Promulgazione (descrizione atto),Law no. 116 promulgated,LAW,Law promulgated,camera/atto.description,4
+Promulgazione (descrizione atto),Law no. 121 promulgated,LAW,Law promulgated,camera/atto.description,4
+Promulgazione (descrizione atto),Law no. 124 promulgated,LAW,Law promulgated,camera/atto.description,4
+Promulgazione (descrizione atto),Law no. 126 promulgated,LAW,Law promulgated,camera/atto.description,4
+Promulgazione (descrizione atto),Law no. 129 promulgated,LAW,Law promulgated,camera/atto.description,4
+Promulgazione (descrizione atto),Law no. 131 promulgated,LAW,Law promulgated,camera/atto.description,4
+Promulgazione (descrizione atto),Law no. 134 promulgated,LAW,Law promulgated,camera/atto.description,4
+Promulgazione (descrizione atto),Law no. 135 promulgated,LAW,Law promulgated,camera/atto.description,4
+Promulgazione (descrizione atto),Law no. 139 promulgated,LAW,Law promulgated,camera/atto.description,4
+Promulgazione (descrizione atto),Law no. 14 promulgated,LAW,Law promulgated,camera/atto.description,4
+Promulgazione (descrizione atto),Law no. 140 promulgated,LAW,Law promulgated,camera/atto.description,4
+Promulgazione (descrizione atto),Law no. 144 promulgated,LAW,Law promulgated,camera/atto.description,4
+Promulgazione (descrizione atto),Law no. 148 promulgated,LAW,Law promulgated,camera/atto.description,4
+Promulgazione (descrizione atto),Law no. 153 promulgated,LAW,Law promulgated,camera/atto.description,4
+Promulgazione (descrizione atto),Law no. 156 promulgated,LAW,Law promulgated,camera/atto.description,4
+Promulgazione (descrizione atto),Law no. 161 promulgated,LAW,Law promulgated,camera/atto.description,4
+Promulgazione (descrizione atto),Law no. 188 promulgated,LAW,Law promulgated,camera/atto.description,4
+Promulgazione (descrizione atto),Law no. 189 promulgated,LAW,Law promulgated,camera/atto.description,4
+Promulgazione (descrizione atto),Law no. 196 promulgated,LAW,Law promulgated,camera/atto.description,4
+Promulgazione (descrizione atto),Law no. 197 promulgated,LAW,Law promulgated,camera/atto.description,4
+Promulgazione (descrizione atto),Law no. 213 promulgated,LAW,Law promulgated,camera/atto.description,4
+Promulgazione (descrizione atto),Law no. 217 promulgated,LAW,Law promulgated,camera/atto.description,4
+Promulgazione (descrizione atto),Law no. 29 promulgated,LAW,Law promulgated,camera/atto.description,4
+Promulgazione (descrizione atto),Law no. 34 promulgated,LAW,Law promulgated,camera/atto.description,4
+Promulgazione (descrizione atto),Law no. 38 promulgated,LAW,Law promulgated,camera/atto.description,4
+Promulgazione (descrizione atto),Law no. 42 promulgated,LAW,Law promulgated,camera/atto.description,4
+Promulgazione (descrizione atto),Law no. 43 promulgated,LAW,Law promulgated,camera/atto.description,4
+Promulgazione (descrizione atto),Law no. 45 promulgated,LAW,Law promulgated,camera/atto.description,4
+Promulgazione (descrizione atto),Law no. 47 promulgated,LAW,Law promulgated,camera/atto.description,4
+Promulgazione (descrizione atto),Law no. 51 promulgated,LAW,Law promulgated,camera/atto.description,4
+Promulgazione (descrizione atto),Law no. 52 promulgated,LAW,Law promulgated,camera/atto.description,4
+Promulgazione (descrizione atto),Law no. 57 promulgated,LAW,Law promulgated,camera/atto.description,4
+Promulgazione (descrizione atto),Law no. 68 promulgated,LAW,Law promulgated,camera/atto.description,4
+Promulgazione (descrizione atto),Law no. 74 promulgated,LAW,Law promulgated,camera/atto.description,4
+Promulgazione (descrizione atto),Law no. 75 promulgated,LAW,Law promulgated,camera/atto.description,4
+Promulgazione (descrizione atto),Law no. 81 promulgated,LAW,Law promulgated,camera/atto.description,4
+Promulgazione (descrizione atto),Law no. 99 promulgated,LAW,Law promulgated,camera/atto.description,4
+Promulgazione (descrizione atto),Law no. 103 promulgated,LAW,Law promulgated,camera/atto.description,3
+Promulgazione (descrizione atto),Law no. 127 promulgated,LAW,Law promulgated,camera/atto.description,3
+Promulgazione (descrizione atto),Law no. 138 promulgated,LAW,Law promulgated,camera/atto.description,3
+Promulgazione (descrizione atto),Law no. 146 promulgated,LAW,Law promulgated,camera/atto.description,3
+Promulgazione (descrizione atto),Law no. 154 promulgated,LAW,Law promulgated,camera/atto.description,3
+Promulgazione (descrizione atto),Law no. 176 promulgated,LAW,Law promulgated,camera/atto.description,3
+Promulgazione (descrizione atto),Law no. 177 promulgated,LAW,Law promulgated,camera/atto.description,3
+Promulgazione (descrizione atto),Law no. 179 promulgated,LAW,Law promulgated,camera/atto.description,3
+Promulgazione (descrizione atto),Law no. 180 promulgated,LAW,Law promulgated,camera/atto.description,3
+Promulgazione (descrizione atto),Law no. 181 promulgated,LAW,Law promulgated,camera/atto.description,3
+Promulgazione (descrizione atto),Law no. 183 promulgated,LAW,Law promulgated,camera/atto.description,3
+Promulgazione (descrizione atto),Law no. 190 promulgated,LAW,Law promulgated,camera/atto.description,3
+Promulgazione (descrizione atto),Law no. 193 promulgated,LAW,Law promulgated,camera/atto.description,3
+Promulgazione (descrizione atto),Law no. 198 promulgated,LAW,Law promulgated,camera/atto.description,3
+Promulgazione (descrizione atto),Law no. 205 promulgated,LAW,Law promulgated,camera/atto.description,3
+Promulgazione (descrizione atto),Law no. 210 promulgated,LAW,Law promulgated,camera/atto.description,3
+Promulgazione (descrizione atto),Law no. 214 promulgated,LAW,Law promulgated,camera/atto.description,3
+Promulgazione (descrizione atto),Law no. 215 promulgated,LAW,Law promulgated,camera/atto.description,3
+Promulgazione (descrizione atto),Law no. 216 promulgated,LAW,Law promulgated,camera/atto.description,3
+Promulgazione (descrizione atto),Law no. 22 promulgated,LAW,Law promulgated,camera/atto.description,3
+Promulgazione (descrizione atto),Law no. 220 promulgated,LAW,Law promulgated,camera/atto.description,3
+Promulgazione (descrizione atto),Law no. 225 promulgated,LAW,Law promulgated,camera/atto.description,3
+Promulgazione (descrizione atto),Law no. 26 promulgated,LAW,Law promulgated,camera/atto.description,3
+Promulgazione (descrizione atto),Law no. 27 promulgated,LAW,Law promulgated,camera/atto.description,3
+Promulgazione (descrizione atto),Law no. 3 promulgated,LAW,Law promulgated,camera/atto.description,3
+Promulgazione (descrizione atto),Law no. 36 promulgated,LAW,Law promulgated,camera/atto.description,3
+Promulgazione (descrizione atto),Law no. 48 promulgated,LAW,Law promulgated,camera/atto.description,3
+Promulgazione (descrizione atto),Law no. 54 promulgated,LAW,Law promulgated,camera/atto.description,3
+Promulgazione (descrizione atto),Law no. 61 promulgated,LAW,Law promulgated,camera/atto.description,3
+Promulgazione (descrizione atto),Law no. 67 promulgated,LAW,Law promulgated,camera/atto.description,3
+Promulgazione (descrizione atto),Law no. 70 promulgated,LAW,Law promulgated,camera/atto.description,3
+Promulgazione (descrizione atto),Law no. 72 promulgated,LAW,Law promulgated,camera/atto.description,3
+Promulgazione (descrizione atto),Law no. 82 promulgated,LAW,Law promulgated,camera/atto.description,3
+Promulgazione (descrizione atto),Law no. 83 promulgated,LAW,Law promulgated,camera/atto.description,3
+Promulgazione (descrizione atto),Law no. 102 promulgated,LAW,Law promulgated,camera/atto.description,2
+Promulgazione (descrizione atto),Law no. 104 promulgated,LAW,Law promulgated,camera/atto.description,2
+Promulgazione (descrizione atto),Law no. 172 promulgated,LAW,Law promulgated,camera/atto.description,2
+Promulgazione (descrizione atto),Law no. 174 promulgated,LAW,Law promulgated,camera/atto.description,2
+Promulgazione (descrizione atto),Law no. 178 promulgated,LAW,Law promulgated,camera/atto.description,2
+Promulgazione (descrizione atto),Law no. 186 promulgated,LAW,Law promulgated,camera/atto.description,2
+Promulgazione (descrizione atto),Law no. 19 promulgated,LAW,Law promulgated,camera/atto.description,2
+Promulgazione (descrizione atto),Law no. 192 promulgated,LAW,Law promulgated,camera/atto.description,2
+Promulgazione (descrizione atto),Law no. 194 promulgated,LAW,Law promulgated,camera/atto.description,2
+Promulgazione (descrizione atto),Law no. 195 promulgated,LAW,Law promulgated,camera/atto.description,2
+Promulgazione (descrizione atto),Law no. 200 promulgated,LAW,Law promulgated,camera/atto.description,2
+Promulgazione (descrizione atto),Law no. 202 promulgated,LAW,Law promulgated,camera/atto.description,2
+Promulgazione (descrizione atto),Law no. 204 promulgated,LAW,Law promulgated,camera/atto.description,2
+Promulgazione (descrizione atto),Law no. 206 promulgated,LAW,Law promulgated,camera/atto.description,2
+Promulgazione (descrizione atto),Law no. 208 promulgated,LAW,Law promulgated,camera/atto.description,2
+Promulgazione (descrizione atto),Law no. 209 promulgated,LAW,Law promulgated,camera/atto.description,2
+Promulgazione (descrizione atto),Law no. 211 promulgated,LAW,Law promulgated,camera/atto.description,2
+Promulgazione (descrizione atto),Law no. 212 promulgated,LAW,Law promulgated,camera/atto.description,2
+Promulgazione (descrizione atto),Law no. 218 promulgated,LAW,Law promulgated,camera/atto.description,2
+Promulgazione (descrizione atto),Law no. 219 promulgated,LAW,Law promulgated,camera/atto.description,2
+Promulgazione (descrizione atto),Law no. 226 promulgated,LAW,Law promulgated,camera/atto.description,2
+Promulgazione (descrizione atto),Law no. 227 promulgated,LAW,Law promulgated,camera/atto.description,2
+Promulgazione (descrizione atto),Law no. 233 promulgated,LAW,Law promulgated,camera/atto.description,2
+Promulgazione (descrizione atto),Law no. 24 promulgated,LAW,Law promulgated,camera/atto.description,2
+Promulgazione (descrizione atto),Law no. 25 promulgated,LAW,Law promulgated,camera/atto.description,2
+Promulgazione (descrizione atto),Law no. 30 promulgated,LAW,Law promulgated,camera/atto.description,2
+Promulgazione (descrizione atto),Law no. 32 promulgated,LAW,Law promulgated,camera/atto.description,2
+Promulgazione (descrizione atto),Law no. 39 promulgated,LAW,Law promulgated,camera/atto.description,2
+Approvato definitivamente. Legge,Finally approved. Law,LAW,Law promulgated,camera/statoIter,1
+Promulgazione (descrizione atto),Law no. 123 promulgated,LAW,Law promulgated,camera/atto.description,1
+Promulgazione (descrizione atto),Law no. 184 promulgated,LAW,Law promulgated,camera/atto.description,1
+Promulgazione (descrizione atto),Law no. 185 promulgated,LAW,Law promulgated,camera/atto.description,1
+Promulgazione (descrizione atto),Law no. 201 promulgated,LAW,Law promulgated,camera/atto.description,1
+Promulgazione (descrizione atto),Law no. 203 promulgated,LAW,Law promulgated,camera/atto.description,1
+Promulgazione (descrizione atto),Law no. 207 promulgated,LAW,Law promulgated,camera/atto.description,1
+Promulgazione (descrizione atto),Law no. 221 promulgated,LAW,Law promulgated,camera/atto.description,1
+Promulgazione (descrizione atto),Law no. 222 promulgated,LAW,Law promulgated,camera/atto.description,1
+Promulgazione (descrizione atto),Law no. 223 promulgated,LAW,Law promulgated,camera/atto.description,1
+Promulgazione (descrizione atto),Law no. 229 promulgated,LAW,Law promulgated,camera/atto.description,1
+Promulgazione (descrizione atto),Law no. 23 promulgated,LAW,Law promulgated,camera/atto.description,1
+Promulgazione (descrizione atto),Law no. 230 promulgated,LAW,Law promulgated,camera/atto.description,1
+Promulgazione (descrizione atto),Law no. 231 promulgated,LAW,Law promulgated,camera/atto.description,1
+Promulgazione (descrizione atto),Law no. 234 promulgated,LAW,Law promulgated,camera/atto.description,1
+Promulgazione (descrizione atto),Law no. 235 promulgated,LAW,Law promulgated,camera/atto.description,1
+Promulgazione (descrizione atto),Law no. 236 promulgated,LAW,Law promulgated,camera/atto.description,1
+Promulgazione (descrizione atto),Law no. 238 promulgated,LAW,Law promulgated,camera/atto.description,1
+Promulgazione (descrizione atto),Law no. 240 promulgated,LAW,Law promulgated,camera/atto.description,1
+Promulgazione (descrizione atto),Law no. 241 promulgated,LAW,Law promulgated,camera/atto.description,1
+Promulgazione (descrizione atto),Law no. 242 promulgated,LAW,Law promulgated,camera/atto.description,1
+Promulgazione (descrizione atto),Law no. 246 promulgated,LAW,Law promulgated,camera/atto.description,1
+Promulgazione (descrizione atto),Law no. 247 promulgated,LAW,Law promulgated,camera/atto.description,1
+Promulgazione (descrizione atto),Law no. 249 promulgated,LAW,Law promulgated,camera/atto.description,1
+Promulgazione (descrizione atto),Law no. 250 promulgated,LAW,Law promulgated,camera/atto.description,1
+Promulgazione (descrizione atto),Law no. 252 promulgated,LAW,Law promulgated,camera/atto.description,1
+Promulgazione (descrizione atto),Law no. 258 promulgated,LAW,Law promulgated,camera/atto.description,1
+Promulgazione (descrizione atto),Law no. 73 promulgated,LAW,Law promulgated,camera/atto.description,1
+Rinviato alle Camere dal Presidente della Repubblica,Sent back to Parliament by the President (art. 74),PRESIDENT_REFERRAL,C: Sent back by the President,camera/statoIter,1
+Rinviato dall'Assemblea in Commissione,Referred back by the floor to the committee,REFERRED_BACK,C: Referred back to committee,camera/statoIter,197
+Stato: rinviato ass.->comm.,Referred back by the floor to the committee,REFERRED_BACK,S: Referred back to committee,senato/statoDdl,4
+Respinto,Rejected,REJECTED,C: Rejected,camera/statoIter,17
+Stato: appr. non pass. art.,Rejected (vote not to pass to the articles),REJECTED,S: Rejected,senato/statoDdl,1
+Stato: respinto,Rejected,REJECTED,S: Rejected,senato/statoDdl,1
+Concluso l'esame da parte della Commissione. In stato di relazione,"Committee examination concluded, report stage",REPORT,C: Committee report,camera/statoIter,2615
+Stato: concluso l'esame,Committee examination concluded,REPORT,C: Committee report,senato/statoDdl (fallback for Chamber reading),2
+Stato: in relazione,Report stage,REPORT,C: Committee report,senato/statoDdl (fallback for Chamber reading),1
+Stato: in relazione,Report stage,REPORT,S: Committee report,senato/statoDdl,53
+Stato: concluso l'esame,Committee examination concluded,REPORT,S: Committee report,senato/statoDdl,39
+Restituito al Governo per essere ripresentato all'altro ramo,Returned to the Government to be re-presented in the other chamber,RETURNED,C: Returned to Government,camera/statoIter,14
+Stato: restit. al Governo,Returned to the Government,RETURNED,S: Returned to Government,senato/statoDdl,7
+Conclusione anomala per stralcio,Anomalous conclusion (split into another bill),SPLIT,C: Split off,camera/statoIter,39
+Da assegnare,Awaiting assignment to a committee,START,C: Bill presented,camera/statoIter,11098
+Presentazione,Bill presented,START,C: Bill presented,senato/ddl (fallback for Chamber reading),80
+Da assegnare,Awaiting assignment to a committee,START,C: Received from Senate,camera/statoIter,672
+Presa in carico (trasmesso),Received from the Senate,START,C: Received from Senate,senato/ddl (fallback for Chamber reading),23
+Presentazione,Bill presented,START,S: Bill presented,senato/ddl,7163
+Presa in carico (trasmesso),Received from the Chamber,START,S: Received from Chamber,senato/ddl,769
+Ritirato,Withdrawn,WITHDRAWN,C: Withdrawn,camera/statoIter,255
+Stato: ritirato,Withdrawn,WITHDRAWN,S: Withdrawn,senato/statoDdl,139
