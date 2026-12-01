@@ -73,8 +73,14 @@ print("de jure model sound:", sound, "| places", len(net.places), "transitions",
 record(dejure_sound=bool(sound), dejure_places=len(net.places), dejure_transitions=len(net.transitions),
        dejure_visible=sum(1 for t in net.transitions if t.label))
 
-log = pm4py.format_dataframe(M.rename(columns={"macro": "concept:name"}).assign(**{"case:concept:name": M.case_id,
-                             "time:timestamp": M.timestamp}), case_id="case:concept:name",
+# Conformance is computed on the cases that are closed: the XIX bills still pending are excluded (their trace is
+# incomplete, so a missing step would be a censoring artefact, not a deviation).
+pending = C.outcome.astype(str).str.startswith("Pending")
+done_ids = set(C.index[~pending])
+record(dejure_cases=len(done_ids), dejure_excluded_pending=int(pending.sum()))
+MA = M[M.case_id.isin(done_ids)]
+log = pm4py.format_dataframe(MA.rename(columns={"macro": "concept:name"}).assign(**{"case:concept:name": MA.case_id,
+                             "time:timestamp": MA.timestamp}), case_id="case:concept:name",
                              activity_key="concept:name", timestamp_key="time:timestamp")
 log = log.sort_values(["case:concept:name", "order"], kind="stable")
 
@@ -94,6 +100,9 @@ for cid, a in zip(case_ids, aligned):
 MV = pd.DataFrame(moves, columns=["case_id", "type", "activity"])
 C["dejure_fitness"] = fit
 C["dejure_fit"] = fit >= 0.9999
+C = C[C.index.isin(done_ids)].copy()   # from here on: closed cases only
+C["dejure_fit"] = C["dejure_fit"].astype(bool)
+E = E[E.case_id.isin(done_ids)]
 MV.to_csv(RESULTS / "dejure_moves.csv", index=False)
 log_fit = pm4py.fitness_alignments(log, net, im, fm)
 prec = pm4py.precision_alignments(log, net, im, fm)
@@ -109,10 +118,18 @@ by["fitting"] = (100 * by.fitting).round(1)
 by.to_csv(RESULTS / "dejure_by_type.csv")
 lawfit = C[C.is_law].groupby("bill_type").dejure_fit.mean().mul(100).round(1)
 print(by, "\nfitting share among laws by type:\n", lawfit)
-record(dejure_fit_laws=round(100 * C[C.is_law].dejure_fit.mean(), 1))
+record(dejure_fit_laws=round(100 * C[C.is_law].dejure_fit.mean(), 1),
+       dejure_nonfit_laws=int((C.is_law & ~C.dejure_fit).sum()))
+# the never-examined cases fit trivially (presented, maybe referred, then a silent exit): report the share that fits
+# among the cases that went through at least a committee examination, with and without the merged iters
+exam = set(E.loc[E.stage.isin(["COMMITTEE", "REPORT", "FLOOR", "APPROVED", "FINAL"]), "case_id"])
+CE = C[C.index.isin(exam)]
+record(dejure_examined_n=len(CE), dejure_fit_examined=round(100 * CE.dejure_fit.mean(), 1),
+       dejure_fit_examined_nomerged=round(100 * CE[~CE.merged.astype(bool)].dejure_fit.mean(), 1),
+       dejure_never_examined_share=round(100 * (1 - len(CE) / len(C)), 1))
 nm = C[~C.merged.astype(bool)]
 record(dejure_fitting_traces_nomerged=round(100 * nm.dejure_fit.mean(), 1),
-       dejure_mean_fit_nomerged=round(nm.dejure_fitness.mean(), 3), n_merged=int(C.merged.astype(bool).sum()),
+       dejure_mean_fit_nomerged=round(nm.dejure_fitness.mean(), 3), n_merged_closed=int(C.merged.astype(bool).sum()),
        dejure_nonfit_merged_share=round(100 * C[~C.dejure_fit].merged.astype(bool).mean(), 1))
 print("fitting traces excluding merged iters:", round(100 * nm.dejure_fit.mean(), 1), "% | merged among non-fitting:",
       round(100 * C[~C.dejure_fit].merged.astype(bool).mean(), 1), "%")
@@ -132,6 +149,13 @@ for _, r in top.head(8).iterrows():
 # deviation hot-spots by chamber of the reading where they happen (explanations for the report)
 mm_ref = MV[(MV.activity == "Committee referral")].case_id.unique()
 record(dev_missing_referral_cases=len(mm_ref))
+# the 'approved and transmitted' log moves: how many are merged iters, how many are not
+apm = MV[(MV.type.str.startswith("log")) & (MV.activity == "Approved and transmitted")].case_id.unique()
+apm_merged = C.loc[C.index.isin(apm), "merged"].astype(bool)
+record(dev_approved_merged=int(apm_merged.sum()), dev_approved_notmerged=int((~apm_merged).sum()))
+# the unexpected final approvals: how many happen in cases with more than two readings (shuttle)
+fa = MV[(MV.type.str.startswith("log")) & (MV.activity == "Final approval")].case_id.unique()
+record(dev_final_multi_reading=int((C.loc[C.index.isin(fa), "n_readings"] > 2).sum()), dev_final_n=len(fa))
 
 # ------------------------------------------------------------ figure: hot-spots
 fig, ax = plt.subplots(figsize=(3.5, 2.6))
@@ -166,7 +190,7 @@ laws = C[C.is_law]
 # R1 bicameral approval: an enacted law is approved by both chambers
 appr_ch = E[E.stage.isin(["APPROVED", "FINAL"])].groupby("case_id").chamber.agg(lambda s: set(s) & {"C", "S"})
 r1 = np.array([len(appr_ch.get(c, set())) == 2 for c in laws.index])
-add_rule("R1", "Art. 70", "Every law is approved by both chambers (bicameral approval)", "existence",
+add_rule("R1", "Art. 70", "Every law is approved by both chambers (bicameral approval)", "cardinality",
          "enacted laws", len(laws), (~r1).sum())
 # R2 committee before floor: within each reading, approval/floor preceded by a committee referral
 rd = E[E.chamber.isin(["C", "S"])].sort_values(["case_id", "order"])
@@ -181,7 +205,7 @@ r2_by_ch = j.assign(v=r2_viol).reset_index().merge(
 record(r2_viol_C=int(r2_by_ch[r2_by_ch.chamber == "C"].v.sum()), r2_viol_S=int(r2_by_ch[r2_by_ch.chamber == "S"].v.sum()))
 # R3 reserve of assembly: no deliberating/legislative seat for constitutional, decree-law conversion, budget bills
 delib = E[E.activity.str.contains("deliberating seat")].case_id.unique()
-ratif = C.title_it.str.contains(r"[Rr]atifica|[Aa]desione", na=False)
+ratif = C.title_it.str.contains(r"\b[Rr]atifica\b|\b[Aa]desione\b", na=False)   # word match: not 'ratificato'
 reserved = C[C.bill_type.isin(["Constitutional", "Decree-law conversion", "Budget"]) | ratif]
 add_rule("R3", "Art. 72(4)", "No deliberating seat for constitutional, ratification, budget (and conversion) bills",
          "exclusiveness", "reserved bills", len(reserved), reserved.index.isin(delib).sum(),
@@ -193,15 +217,17 @@ pr = laws[laws.bill_type != "Constitutional"].dropna(subset=["law_date", "final_
 lag = (pr.law_date - pr.final_approval).dt.days
 (RESULTS / "r4_outliers.csv").write_text(pr.assign(lag=lag)[lag > 31][["lag", "final_approval", "law_date",
                                                                          "title_it"]].to_csv())
-add_rule("R4", "Art. 73(1)", "Promulgation within one month of the final approval (non-constitutional laws)",
-         "temporal", "laws with both dates", len(pr), (lag > 31).sum(), f"median {lag.median():.0f} days, max {lag.max():.0f}")
+add_rule("R4", "Art. 73(1)", "Promulgation within one month after the final approval (non-constitutional laws)",
+         "temporal", "laws with both dates", len(pr), ((lag > 31) | (lag < 0)).sum(),
+         f"median {lag.median():.0f} days, max {lag.max():.0f}, {int((lag < 0).sum())} negative")
 record(promulg_lag_median=float(lag.median()), promulg_lag_p90=float(lag.quantile(.9)), promulg_lag_max=int(lag.max()),
-       promulg_viol=int((lag > 31).sum()))
+       promulg_viol=int((lag > 31).sum()), promulg_negative=int((lag < 0).sum()),
+       r4_constitutional_excluded=int((laws.bill_type == "Constitutional").sum()))
 # R5 publication right after promulgation (descriptive bound: 30 days)
 pub = (laws.gazette_date - laws.law_date).dt.days.dropna()
-add_rule("R5", "Art. 73(3)", "Publication in the Gazette shortly after promulgation (<= 30 days)", "temporal",
+add_rule("R5", "Art. 73(3)", "Publication in the Gazette shortly after promulgation ($\\leq$ 30 days)", "temporal",
          "laws with both dates", len(pub), (pub > 30).sum(), f"median {pub.median():.0f} days")
-record(pub_lag_median=float(pub.median()), pub_lag_max=int(pub.max()))
+record(pub_lag_median=float(pub.median()), pub_lag_max=int(pub.max()), pub_viol=int((pub > 30).sum()))
 # R6 decree-law presented to Parliament the same day (art. 77(2)); decree date from the bill title
 dl = C[C.bill_type == "Decree-law conversion"].copy()
 dl["pres_lag"] = (dl.presented - dl.dl_date).dt.days
@@ -232,29 +258,38 @@ first_d = cst[cst.activity_it.str.contains("prima")].groupby("case_id").timestam
 second_d = cst[cst.activity_it.str.contains("seconda")].groupby("case_id").timestamp.min()
 pair = pd.concat([first_d.rename("first"), second_d.rename("second")], axis=1).dropna()
 gap = (pair["second"] - pair["first"]).dt.days
-add_rule("R8", "Art. 138(1)", "Constitutional laws: second deliberation >= 3 months after the first (Chamber)",
+add_rule("R8", "Art. 138(1)", "Constitutional laws: second deliberation $\\geq$ 3 months after the first (Chamber)",
          "temporal", "constitutional bills with both deliberations", len(pair), (gap < 90).sum(),
          f"intervals (days): {', '.join(str(int(x)) for x in sorted(gap))}" if len(gap) else "")
 # R9 alternation of chambers between consecutive readings (shuttle integrity)
 rr = pd.read_csv(ROOT / "data/processed/en/readings_en.csv").sort_values(["case_id", "reading_no"])
+rr = rr[rr.case_id.isin(done_ids)]
 rr["prev"] = rr.groupby("case_id").chamber.shift()
 alt = rr.dropna(subset=["prev"])
 add_rule("R9", "Art. 70 / Rules", "Consecutive readings alternate between the chambers", "ordering",
          "reading transitions", len(alt), (alt.chamber == alt.prev).sum())
-# R10 every transmission is received by the other chamber
+# R10 every transmission is received by the other chamber (closed cases: a pending bill may be in transit)
 nomerged = C.index[~C.merged.astype(bool)]
 sent = E[(E.stage == "APPROVED") & E.case_id.isin(nomerged)].groupby("case_id").size()
 recv = E[(E.stage == "START") & E.activity.str.contains("Received")].groupby("case_id").size()
 both = pd.concat([sent.rename("s"), recv.rename("r")], axis=1).fillna(0)
+miss = (both.s - both.r).clip(lower=0)
 add_rule("R10", "Art. 70", "Every approval-and-transmission is followed by a reception", "response",
-         "transmissions (merged iters excluded)", int(both.s.sum()), int((both.s - both.r).clip(lower=0).sum()))
+         "transmissions (merged iters excluded)", int(both.s.sum()), int(miss.sum()))
+mc = miss[miss > 0].index
+record(r10_cases=len(mc), r10_xvii=int((C.loc[mc, "legislature"] == "XVII").sum()),
+       r10_lapsed=int((C.loc[mc, "outcome"] == "Lapsed at end of legislature").sum()),
+       r10_laws=int(C.loc[mc, "is_law"].sum()))
 
 R = pd.DataFrame(rules)
 R.to_csv(RESULTS / "rules.csv", index=False)
 print(R[["id", "article", "activations", "violations", "pct", "note"]].to_string(index=False))
+# rule fitness as in L7 s.21 = share of rules satisfied by every trace; we also report the share of respected
+# activations (each rule weighted by the number of cases/readings it applies to)
 sat = 1 - R.violations.sum() / R.activations.sum()
 record(rules_fitness=round(sat, 4), rules_total_activations=int(R.activations.sum()),
-       rules_total_violations=int(R.violations.sum()))
+       rules_total_violations=int(R.violations.sum()), rules_fitness_slide=round(float((R.violations == 0).mean()), 2),
+       rules_never_violated=int((R.violations == 0).sum()), rules_n=len(R))
 for _, r in R.iterrows():
     record(**{f"{r.id}_act": int(r.activations), f"{r.id}_viol": int(r.violations)})
 

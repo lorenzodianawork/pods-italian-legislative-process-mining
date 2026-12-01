@@ -1,62 +1,61 @@
 macro,cases
-Bill presented > Committee referral > Committee stage > Floor debate > Approved and transmitted,333
+Bill presented > Committee referral > Committee stage > Floor debate > Approved and transmitted,324
 Bill presented > Committee referral > Approved and transmitted,131
 Bill presented > Committee referral > Committee stage > Floor debate > Committee referral > Committee stage > Floor debate > Approved and transmitted,43
 Bill presented > Committee referral > Committee stage > Approved and transmitted,19
 Bill presented > Committee referral > Committee stage > Floor debate > Approved and transmitted > Received by other chamber > Committee referral > Approved and transmitted > Received by other chamber > Final approval,13
 Bill presented > Approved and transmitted > Received by other chamber > Committee referral > Final approval,8
-Bill presented > Committee stage,7
 Bill presented > Committee referral > Committee stage > Committee referral > Committee stage > Approved and transmitted,6
-Bill presented > Committee referral > Committee stage > Floor debate > Committee referral > Committee stage > Approved and transmitted,5
-Bill presented > Committee referral > Approved and transmitted > Received by other chamber > Committee referral > Committee stage > Floor debate > Approved and transmitted > Final approval > Promulgation > Publication,5
+Bill presented > Committee stage,5
 Bill presented > Approved and transmitted > Committee referral > Received by other chamber > Committee referral > Committee stage > Floor debate > Final approval > Promulgation > Publication,5
 Bill presented > Committee referral > Approved and transmitted > Received by other chamber > Committee referral > Committee stage > Floor debate > Final approval,5
+Bill presented > Committee referral > Approved and transmitted > Received by other chamber > Committee referral > Committee stage > Floor debate > Approved and transmitted > Final approval > Promulgation > Publication,5
+Bill presented > Committee referral > Committee stage > Floor debate > Committee referral > Committee stage > Approved and transmitted,5
 Bill presented > Committee referral > Committee stage > Floor debate > Approved and transmitted > Received by other chamber > Committee referral > Approved and transmitted > Received by other chamber > Approved and transmitted > Received by other chamber > Committee referral > Final approval,4
 Bill presented > Committee referral > Committee stage > Committee referral > Committee stage > Floor debate > Approved and transmitted,4
 Bill presented > Committee referral > Committee stage > Floor debate > Approved and transmitted > Received by other chamber > Committee referral > Final approval,4
-Bill presented > Committee referral > Committee stage > Committee referral > Committee stage > Floor debate > Committee stage > Floor debate > Absorbed,3
-Bill presented > Committee referral > Committee stage > Floor debate > Committee stage > Floor debate > Approved and transmitted > Received by other chamber > Committee referral > Final approval > Promulgation > Publication,3
 Bill presented > Withdrawn > Committee referral,3
-Bill presented > Approved and transmitted > Received by other chamber > Committee referral > Approved and transmitted > Received by other chamber > Final approval,2
+Bill presented > Committee referral > Committee stage > Floor debate > Committee stage > Floor debate > Approved and transmitted > Received by other chamber > Committee referral > Final approval > Promulgation > Publication,3
+Bill presented > Committee referral > Committee stage > Committee referral > Committee stage > Floor debate > Committee stage > Floor debate > Absorbed,3
 Bill presented > Committee referral > Committee stage > Floor debate > Approved and transmitted > Received by other chamber > Committee referral > Approved and transmitted,2
-Bill presented > Committee stage > Committee referral > Committee stage > Floor debate > Split off,2
-Committee stage > Bill presented > Committee referral > Committee stage > Floor debate > Approved and transmitted,2
-Bill presented > Committee stage > Committee referral,2
 Bill presented > Floor debate > Committee referral > Committee stage > Committee referral > Committee stage > Floor debate > Approved and transmitted,2
+Bill presented > Committee stage > Committee referral > Committee stage > Floor debate > Split off,2
+Bill presented > Approved and transmitted > Received by other chamber > Committee referral > Approved and transmitted > Received by other chamber > Final approval,2
+Bill presented > Committee stage > Committee referral,2
 Bill presented > Committee referral > Approved and transmitted > Received by other chamber > Committee referral > Committee stage > Floor debate > Final approval > Sent back by the President > Received by other chamber > Committee referral > Committee stage,1
-Floor debate > Committee referral > Committee stage > Bill presented > Committee referral > Committee stage > Floor debate > Approved and transmitted,1
-Bill presented > Committee referral > Approved and transmitted > Received by other chamber > Committee referral > Committee stage > Approved and transmitted > Final approval > Received by other chamber > Committee referral > Final approval > Promulgation > Publication,1
-Bill presented > Approved and transmitted > Committee referral > Received by other chamber > Committee referral > Committee stage > Floor debate > Approved and transmitted > Received by other chamber > Committee referral > Final approval > Promulgation > Publication,1
-Bill presented > Floor debate > Committee referral > Committee stage > Committee referral > Committee stage > Approved and transmitted,1
+Bill presented > Committee referral > Committee stage > Approved and transmitted > Received by other chamber > Committee referral > Approved and transmitted > Received by other chamber > Final approval,1
 Bill presented > Absorbed > Committee referral,1
 Bill presented > Committee referral > Committee stage > Floor debate > Approved and transmitted > Received by other chamber > Approved and transmitted > Committee referral > Received by other chamber > Final approval,1
-Bill presented > Committee referral > Committee stage > Approved and transmitted > Received by other chamber > Committee referral > Approved and transmitted > Received by other chamber > Final approval,1
-Bill presented > Committee stage > Committee referral > Committee stage > Floor debate > Approved and transmitted,1
+Committee stage > Bill presented > Committee referral > Committee stage > Floor debate > Approved and transmitted,1
+Floor debate > Committee referral > Committee stage > Bill presented > Committee referral > Committee stage > Floor debate > Approved and transmitted,1
+Bill presented > Committee referral > Approved and transmitted > Received by other chamber > Committee referral > Committee stage > Approved and transmitted > Final approval > Received by other chamber > Committee referral > Final approval > Promulgation > Publication,1
 Bill presented > Committee referral > Approved and transmitted > Received by other chamber > Committee referral > Committee stage > Floor debate > Approved and transmitted > Received by other chamber > Committee referral > Approved and transmitted > Received by other chamber > Committee referral > Committee stage > Floor debate > Approved and transmitted > Received by other chamber > Committee referral > Approved and transmitted > Received by other chamber > Committee referral > Committee stage > Floor debate > Final approval,1
 Bill presented > Committee referral > Committee stage > Floor debate > Committee stage > Approved and transmitted > Received by other chamber > Committee referral > Approved and transmitted > Received by other chamber > Committee referral > Committee stage > Floor debate > Final approval > Promulgation > Publication > Approved and transmitted,1
-Bill presented > Committee referral > Committee stage > Committee referral > Committee stage > Approved and transmitted > Received by other chamber > Committee referral > Final approval > Promulgation > Final approval > Publication,1
-Bill presented > Approved and transmitted > Received by other chamber > Committee referral > Committee stage,1
-Floor debate > Committee referral > Committee stage > Bill presented > Committee referral > Committee stage > Approved and transmitted,1
-Committee stage > Bill presented > Committee referral > Floor debate > Committee referral > Committee stage,1
-Bill presented > Committee referral > Committee stage > Floor debate > Approved and transmitted > Received by other chamber > Committee stage > Committee referral,1
+Bill presented > Committee stage > Committee referral > Committee stage > Floor debate > Approved and transmitted,1
 Bill presented > Committee referral > Committee stage > Floor debate > Committee stage > Approved and transmitted > Received by other chamber > Committee referral > Final approval > Promulgation > Publication,1
+Bill presented > Floor debate > Committee referral > Committee stage > Committee referral > Committee stage > Approved and transmitted,1
+Bill presented > Approved and transmitted > Committee referral > Received by other chamber > Committee referral > Committee stage > Floor debate > Approved and transmitted > Received by other chamber > Committee referral > Final approval > Promulgation > Publication,1
+Bill presented > Committee referral > Committee stage > Floor debate > Approved and transmitted > Received by other chamber > Committee stage > Committee referral,1
+Committee stage > Bill presented > Committee referral > Floor debate > Committee referral > Committee stage,1
+Floor debate > Committee referral > Committee stage > Bill presented > Committee referral > Committee stage > Approved and transmitted,1
+Bill presented > Approved and transmitted > Received by other chamber > Committee referral > Committee stage,1
+Bill presented > Committee referral > Committee stage > Committee referral > Committee stage > Approved and transmitted > Received by other chamber > Committee referral > Final approval > Promulgation > Final approval > Publication,1
+Committee referral > Bill presented > Committee referral > Committee stage > Floor debate > Final approval > Promulgation,1
+Bill presented > Committee referral > Committee stage > Floor debate > Approved and transmitted > Received by other chamber > Committee referral > Approved and transmitted > Received by other chamber > Approved and transmitted > Approved and transmitted > Received by other chamber > Committee referral > Final approval,1
 Bill presented > Approved and transmitted > Committee referral > Received by other chamber > Committee referral > Committee stage,1
 Bill presented > Committee stage > Floor debate > Committee referral > Committee stage > Floor debate > Absorbed,1
-Bill presented > Committee referral > Approved and transmitted > Received by other chamber > Committee referral > Committee stage > Floor debate > Approved and transmitted > Received by other chamber > Committee referral > Approved and transmitted > Received by other chamber > Committee referral > Committee stage > Floor debate > Final approval,1
 Committee referral,1
-Bill presented > Committee referral > Approved and transmitted > Received by other chamber > Committee referral > Committee stage > Floor debate > Committee stage > Floor debate > Approved and transmitted > Received by other chamber > Committee referral > Final approval > Promulgation > Publication,1
+Bill presented > Committee referral > Approved and transmitted > Received by other chamber > Committee referral > Committee stage > Floor debate > Approved and transmitted > Received by other chamber > Committee referral > Approved and transmitted > Received by other chamber > Committee referral > Committee stage > Floor debate > Final approval,1
 Bill presented > Committee referral > Committee stage > Floor debate > Committee stage > Floor debate > Approved and transmitted > Received by other chamber > Committee referral > Approved and transmitted > Received by other chamber > Committee referral > Committee stage > Floor debate > Final approval > Promulgation > Publication,1
+Bill presented > Committee referral > Approved and transmitted > Received by other chamber > Committee referral > Committee stage > Floor debate > Committee stage > Floor debate > Approved and transmitted > Received by other chamber > Committee referral > Final approval > Promulgation > Publication,1
 Bill presented > Approved and transmitted > Received by other chamber > Committee referral,1
 Bill presented > Committee referral > Committee stage > Committee referral > Committee stage > Floor debate > Committee stage > Floor debate > Approved and transmitted > Received by other chamber > Committee referral > Final approval > Promulgation > Publication,1
-Bill presented > Committee referral > Committee stage > Floor debate > Approved and transmitted > Received by other chamber > Committee referral > Approved and transmitted > Received by other chamber > Approved and transmitted > Approved and transmitted > Received by other chamber > Committee referral > Final approval,1
-Committee referral > Bill presented > Committee referral > Committee stage > Floor debate > Final approval > Promulgation,1
-Bill presented > Committee referral > Committee stage > Floor debate > Approved and transmitted > Received by other chamber > Committee referral > Approved and transmitted > Received by other chamber > Committee referral > Committee stage > Floor debate > Approved and transmitted > Final approval > Promulgation > Publication,1
 Bill presented > Committee referral > Approved and transmitted > Received by other chamber > Committee referral > Committee stage > Floor debate > Approved and transmitted > Received by other chamber > Committee referral > Approved and transmitted > Received by other chamber > Committee referral > Committee stage > Floor debate > Approved and transmitted > Final approval > Promulgation > Publication,1
+Bill presented > Committee referral > Committee stage > Floor debate > Approved and transmitted > Received by other chamber > Committee referral > Approved and transmitted > Received by other chamber > Committee referral > Committee stage > Floor debate > Approved and transmitted > Final approval > Promulgation > Publication,1
 Bill presented > Committee referral > Approved and transmitted > Received by other chamber > Committee referral > Committee stage > Approved and transmitted > Final approval > Received by other chamber > Committee referral > Committee stage,1
 Bill presented > Committee referral > Committee stage > Floor debate > Approved and transmitted > Received by other chamber > Committee referral > Approved and transmitted > Approved and transmitted > Received by other chamber > Final approval,1
 Bill presented > Committee referral > Committee stage > Approved and transmitted > Received by other chamber > Committee referral > Approved and transmitted > Received by other chamber > Committee referral > Committee stage > Final approval > Committee stage > Final approval > Promulgation > Publication,1
 Bill presented > Committee referral > Approved and transmitted > Received by other chamber > Committee referral > Committee stage > Promulgation > Publication,1
-Bill presented > Committee referral > Approved and transmitted > Received by other chamber > Committee referral > Committee stage > Floor debate > Approved and transmitted,1
 Bill presented > Floor debate > Committee referral > Committee stage > Floor debate > Absorbed,1
 Bill presented > Committee referral > Committee stage > Floor debate > Approved and transmitted > Received by other chamber > Committee referral > Approved and transmitted > Received by other chamber > Committee referral > Committee stage > Floor debate > Approved and transmitted > Received by other chamber > Committee referral > Final approval,1
 Bill presented > Committee referral > Committee stage > Committee referral > Committee stage > Floor debate > Committee stage > Floor debate > Rejected,1

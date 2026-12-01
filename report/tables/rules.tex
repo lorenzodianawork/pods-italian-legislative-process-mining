@@ -2,15 +2,15 @@
 \toprule
 ID & Source & Rule & Type & Activ. & Viol. \\
 \midrule
-R1 & Art. 70 & Every law is approved by both chambers (bicameral approval) & existence & 1,069 & 2 \\
-R2 & Art. 72(1) & A reading reaches the floor/approval only after a committee referral & precedence & 3,915 & 50 \\
-R3 & Art. 72(4) & No deliberating seat for constitutional, ratification, budget (and conversion) bills & exclusiveness & 1,893 & 1 \\
-R4 & Art. 73(1) & Promulgation within one month of the final approval (non-constitutional laws) & temporal & 1,014 & 0 \\
-R5 & Art. 73(3) & Publication in the Gazette shortly after promulgation (<= 30 days) & temporal & 1,023 & 14 \\
-R6 & Art. 77(2) & Conversion bill presented the day the decree is published (upper bound: decree date + 1) & temporal & 415 & 26 \\
+R1 & Art. 70 & Every law is approved by both chambers (bicameral approval) & cardinality & 1,069 & 2 \\
+R2 & Art. 72(1) & A reading reaches the floor/approval only after a committee referral & precedence & 3,809 & 50 \\
+R3 & Art. 72(4) & No deliberating seat for constitutional, ratification, budget (and conversion) bills & exclusiveness & 1,706 & 0 \\
+R4 & Art. 73(1) & Promulgation within one month after the final approval (non-constitutional laws) & temporal & 1,014 & 2 \\
+R5 & Art. 73(3) & Publication in the Gazette shortly after promulgation ($\leq$ 30 days) & temporal & 1,023 & 14 \\
+R6 & Art. 77(2) & Conversion bill presented the day the decree is published (upper bound: decree date + 1) & temporal & 403 & 25 \\
 R7 & Art. 77(3) & Conversion law published within 60 days of the decree's publication (proxy: presentation) & temporal & 312 & 0 \\
-R8 & Art. 138(1) & Constitutional laws: second deliberation >= 3 months after the first (Chamber) & temporal & 3 & 0 \\
-R9 & Art. 70 / Rules & Consecutive readings alternate between the chambers & ordering & 1,464 & 0 \\
-R10 & Art. 70 & Every approval-and-transmission is followed by a reception & response & 1,541 & 81 \\
+R8 & Art. 138(1) & Constitutional laws: second deliberation $\geq$ 3 months after the first (Chamber) & temporal & 3 & 0 \\
+R9 & Art. 70 / Rules & Consecutive readings alternate between the chambers & ordering & 1,392 & 0 \\
+R10 & Art. 70 & Every approval-and-transmission is followed by a reception & response & 1,458 & 70 \\
 \bottomrule
 \end{tabular}

@@ -1,11 +1,11 @@
 segment,enacted,n,median,mean,p75
-presented -> referral,False,9497,76.0,131.3,124.0
-presented -> referral,True,1118,5.0,18.1,20.0
-referral -> examination,False,2549,87.0,236.3,329.0
-referral -> examination,True,1110,12.0,51.2,43.8
-examination -> report,False,1378,114.0,219.9,336.0
-examination -> report,True,1074,30.0,70.3,76.0
-report -> floor,False,1315,4.0,13.1,6.0
-report -> floor,True,1063,5.0,32.0,28.0
-floor -> approval,False,515,8.0,45.1,38.0
-floor -> approval,True,592,2.5,11.9,8.0
+presented -> referral,False,7009,75.0,131.7,124.0
+presented -> referral,True,735,6.0,19.3,20.0
+referral -> examination,False,1872,92.5,249.3,362.0
+referral -> examination,True,729,14.0,57.4,55.0
+examination -> report,False,1053,98.0,213.0,336.0
+examination -> report,True,704,29.0,68.8,64.0
+report -> floor,False,1026,4.0,14.0,11.0
+report -> floor,True,700,5.0,23.7,33.0
+floor -> approval,False,434,8.0,42.0,38.0
+floor -> approval,True,392,2.0,11.5,7.0

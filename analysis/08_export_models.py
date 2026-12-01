@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Export the discovered models of the 'laws' sub-log for cross-checking in ProM / Apromore / Disco.
 
-Outputs: results/models/{heuristics,imf}_laws.pnml (ProM: 'Replay a Log on Petri Net for Conformance Analysis'),
-         results/models/imf_laws.bpmn (Apromore: import BPMN), data/processed/en/laws_log.csv (Disco/Apromore import)
+Outputs: results/models/{heuristics,im}_laws.pnml (ProM: 'Replay a Log on Petri Net for Conformance Analysis'),
+         results/models/im_laws.bpmn (Apromore: import BPMN), data/processed/en/laws_log.csv (Disco/Apromore import)
 Run:  python3 analysis/08_export_models.py
 """
 import sys
@@ -24,8 +24,8 @@ laws.to_csv(EN / "laws_log.csv", index=False)
 df = to_pm4py(laws)
 net, im, fm = pm4py.discover_petri_net_heuristics(df, dependency_threshold=0.9)
 pm4py.write_pnml(net, im, fm, str(out / "heuristics_laws.pnml"))
-net, im, fm = pm4py.discover_petri_net_inductive(df, noise_threshold=0.2)
-pm4py.write_pnml(net, im, fm, str(out / "imf_laws.pnml"))
-tree = pm4py.discover_process_tree_inductive(df, noise_threshold=0.2)
-pm4py.write_bpmn(pm4py.convert_to_bpmn(tree), str(out / "imf_laws.bpmn"))
+net, im, fm = pm4py.discover_petri_net_inductive(df, noise_threshold=0.0)
+pm4py.write_pnml(net, im, fm, str(out / "im_laws.pnml"))
+tree = pm4py.discover_process_tree_inductive(df, noise_threshold=0.0)
+pm4py.write_bpmn(pm4py.convert_to_bpmn(tree), str(out / "im_laws.bpmn"))
 print("models exported to", out)

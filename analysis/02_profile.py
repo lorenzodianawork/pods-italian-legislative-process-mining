@@ -46,15 +46,18 @@ print(S.to_string(index=False))
 lines = [r"\begin{tabular}{lrrrr}", r"\toprule",
          r" & XVII & XVIII & XIX & All \\", r"\midrule"]
 lab = [("cases", "Cases (legislative iters)"), ("events", "Events (main log)"),
-       ("consultative", "Consultative-opinion events (side log)"), ("activities", "Distinct activities"),
+       ("consultative", "Consultative-opinion events (excluded)"), ("activities", "Distinct activities"),
        ("variants", "Distinct variants"), ("ev_per_case", "Events per case"),
        ("multi_reading", "Cases with $\\geq$2 readings"), ("laws", "Enacted laws"), ("law_rate", "Enactment rate (\\%)"),
        ("dl", "Decree-law conversion bills"), ("gov", "Government-initiative cases")]
 for k, name in lab:
     vals = []
-    for v in S[k]:
-        vals.append(f"{v:,.2f}" if isinstance(v, float) and k == "ev_per_case" else
-                    (f"{v:.1f}" if isinstance(v, float) else f"{int(v):,}"))
+    for leg_, v in zip(S.legislature, S[k]):
+        cell = (f"{v:,.2f}" if isinstance(v, float) and k == "ev_per_case" else
+                (f"{v:.1f}" if isinstance(v, float) else f"{int(v):,}"))
+        if k == "law_rate" and leg_ in ("XIX", "All"):
+            cell += "$^{\\dagger}$"   # XIX still in progress: open bills are in the denominator
+        vals.append(cell)
     lines.append(f"{name} & " + " & ".join(vals) + r" \\")
 lines += [r"\bottomrule", r"\end{tabular}"]
 (TAB / "log_stats.tex").write_text("\n".join(lines))
@@ -66,6 +69,16 @@ record(n_cases=int(tot.cases), n_events_main=int(tot.events), n_events_consultat
        n_variants_singleton=int((vc == 1).sum()), top10_variant_share=round(100 * vc.head(10).sum() / len(C), 1),
        n_multi_reading=int(tot.multi_reading), n_laws=int(tot.laws), law_rate=float(tot.law_rate),
        n_dl_cases=int(tot.dl))
+# shares of the whole log quoted in the discussion (enacted / failed / still pending)
+pending = C.outcome.str.startswith("Pending")
+absorbed = C.outcome.isin(["Absorbed", "Split off"])
+record(n_merged=int(C.merged.astype(bool).sum()))
+record(laws_no_gazette=int((C.is_law & C.gazette_date.isna()).sum()))
+record(share_not_law=round(100 * (~C.is_law).mean()), share_failed=round(100 * (~C.is_law & ~pending).mean()),
+       share_pending=round(100 * pending.mean()), n_pending=int(pending.sum()),
+       share_failed_own_iter_noabsorbed=round(100 * (~C.is_law & ~pending & ~absorbed).mean(), 1),
+       law_rate_xix_closed=round(100 * C[(C.legislature == "XIX") & ~pending].is_law.mean(), 1),
+       share_initiative_unknown=round(100 * C.initiative.astype(str).str.startswith("Unknown").mean(), 1))
 # outcomes
 oc = C.groupby(["legislature", "outcome"]).size().unstack(fill_value=0)
 oc.to_csv(RESULTS / "outcomes_by_legislature.csv")
@@ -102,7 +115,7 @@ for leg, (s, e) in LEGISLATURES.items():
     ax.text(s + pd.Timedelta(days=60), len(laws) * 0.97, leg, fontsize=7, va="top")
 ax.set_ylabel("enacted laws (sorted by start)")
 ax.set_title("(a) Dotted chart of the %d enacted laws" % len(laws))
-ax.legend(loc="lower right", markerscale=8, fontsize=6.5)
+ax.legend(loc="center left", markerscale=8, fontsize=6.5)
 ax.set_ylim(-5, len(laws) + 5)
 
 ax = axes[1]
@@ -126,8 +139,13 @@ print("figure: fig_dotted.pdf")
 
 # trace length / variants summary for the text
 tl = E.groupby("case_id").size()
+exam_cases = set(E.loc[E.stage.isin(["COMMITTEE", "REPORT", "FLOOR", "APPROVED", "FINAL"]), "case_id"])
 record(trace_len_median=int(tl.median()), trace_len_max=int(tl.max()),
-       share_cases_le3_events=round(100 * (tl <= 3).mean(), 1))
+       share_cases_le3_events=round(100 * (tl <= 3).mean(), 1),
+       share_cases_never_examined=round(100 * (1 - C.case_id.isin(exam_cases).mean()), 1))
+# same-day ties (Section 2.3): share of cases with at least two events on the same day, whole log and laws
+tie = E.groupby("case_id").timestamp.apply(lambda s: s.duplicated().any())
+record(ties_cases_pct=round(100 * tie.mean(), 1), ties_laws_pct=round(100 * tie[C[C.is_law].case_id].mean(), 1))
 print("trace length median", tl.median(), "| <=3 events:", round(100 * (tl <= 3).mean(), 1), "%")
 
 # number of distinct source labels (for the text of section 2.2)

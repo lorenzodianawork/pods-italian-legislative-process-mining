@@ -637,15 +637,12 @@ L19_iter52745,log move (unexpected),Approved and transmitted
 L19_iter52749,model move (missing),Final approval
 L19_iter52771,log move (unexpected),Approved and transmitted
 L19_iter52776,log move (unexpected),Approved and transmitted
-L19_iter52793,log move (unexpected),Approved and transmitted
 L19_iter52838,log move (unexpected),Approved and transmitted
 L19_iter52896,log move (unexpected),Approved and transmitted
 L19_iter52899,log move (unexpected),Approved and transmitted
 L19_iter52904,log move (unexpected),Approved and transmitted
 L19_iter52936,log move (unexpected),Approved and transmitted
-L19_iter52954,log move (unexpected),Approved and transmitted
 L19_iter52956,log move (unexpected),Floor debate
-L19_iter52978,log move (unexpected),Approved and transmitted
 L19_iter53029,log move (unexpected),Approved and transmitted
 L19_iter53051,log move (unexpected),Approved and transmitted
 L19_iter53061,log move (unexpected),Approved and transmitted
@@ -663,30 +660,21 @@ L19_iter53307,model move (missing),Committee referral
 L19_iter53307,log move (unexpected),Final approval
 L19_iter53364,log move (unexpected),Final approval
 L19_iter53371,log move (unexpected),Approved and transmitted
-L19_iter53392,log move (unexpected),Approved and transmitted
 L19_iter53394,log move (unexpected),Approved and transmitted
 L19_iter53442,log move (unexpected),Approved and transmitted
-L19_iter53457,log move (unexpected),Approved and transmitted
-L19_iter53466,log move (unexpected),Approved and transmitted
 L19_iter53537,log move (unexpected),Approved and transmitted
-L19_iter53566,log move (unexpected),Approved and transmitted
 L19_iter53741,log move (unexpected),Approved and transmitted
 L19_iter53800,log move (unexpected),Approved and transmitted
 L19_iter53811,log move (unexpected),Final approval
 L19_iter54023,model move (missing),Committee referral
 L19_iter54048,log move (unexpected),Approved and transmitted
 L19_iter54056,log move (unexpected),Approved and transmitted
-L19_iter54064,log move (unexpected),Committee stage
-L19_iter54064,log move (unexpected),Approved and transmitted
 L19_iter54093,model move (missing),Committee referral
 L19_iter54093,log move (unexpected),Final approval
-L19_iter54095,log move (unexpected),Committee stage
-L19_iter54097,log move (unexpected),Committee stage
 L19_iter54150,log move (unexpected),Approved and transmitted
 L19_iter54162,log move (unexpected),Final approval
 L19_iter54212,log move (unexpected),Approved and transmitted
-L19_iter54232,log move (unexpected),Rejected
-L19_iter54257,log move (unexpected),Approved and transmitted
+L19_iter54232,log move (unexpected),Absorbed
 L19_iter54452,log move (unexpected),Final approval
 L19_iter54597,log move (unexpected),Approved and transmitted
 L19_iter54597,model move (missing),Final approval
@@ -694,8 +682,6 @@ L19_iter54667,log move (unexpected),Final approval
 L19_iter54667,log move (unexpected),Received by other chamber
 L19_iter54787,log move (unexpected),Received by other chamber
 L19_iter54787,model move (missing),Received by other chamber
-L19_iter54844,log move (unexpected),Approved and transmitted
-L19_iter55065,log move (unexpected),Approved and transmitted
 L19_iter55134,log move (unexpected),Final approval
 L19_iter55163,log move (unexpected),Approved and transmitted
 L19_iter55218,log move (unexpected),Final approval

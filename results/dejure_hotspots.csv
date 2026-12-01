@@ -1,14 +1,14 @@
 type,activity,cases
-log move (unexpected),Approved and transmitted,566
+log move (unexpected),Approved and transmitted,555
 log move (unexpected),Final approval,52
 model move (missing),Committee referral,33
-log move (unexpected),Committee stage,21
+log move (unexpected),Committee stage,18
 log move (unexpected),Committee referral,12
 log move (unexpected),Floor debate,6
 log move (unexpected),Received by other chamber,6
 model move (missing),Final approval,2
+log move (unexpected),Absorbed,1
 log move (unexpected),Promulgation,1
-log move (unexpected),Rejected,1
 log move (unexpected),Sent back by the President,1
 model move (missing),Bill presented,1
 model move (missing),Received by other chamber,1

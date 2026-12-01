@@ -1,0 +1,401 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<pnml>
+  <net id="" type="http://www.pnml.org/version-2009/grammar/pnmlcoremodel">
+    <name>
+      <text></text>
+    </name>
+    <page id="n0">
+      <place id="pre_S: Committee referral (deliberating seat)">
+        <name>
+          <text>pre_S: Committee referral (deliberating seat)</text>
+        </name>
+      </place>
+      <place id="pre_Law promulgated">
+        <name>
+          <text>pre_Law promulgated</text>
+        </name>
+      </place>
+      <place id="intplace_C: Final approval">
+        <name>
+          <text>intplace_C: Final approval</text>
+        </name>
+      </place>
+      <place id="intplace_Law promulgated">
+        <name>
+          <text>intplace_Law promulgated</text>
+        </name>
+      </place>
+      <place id="intplace_S: Committee referral (deliberating seat)">
+        <name>
+          <text>intplace_S: Committee referral (deliberating seat)</text>
+        </name>
+      </place>
+      <place id="pre_S: Approved, sent to Chamber">
+        <name>
+          <text>pre_S: Approved, sent to Chamber</text>
+        </name>
+      </place>
+      <place id="pre_C: Committee referral">
+        <name>
+          <text>pre_C: Committee referral</text>
+        </name>
+      </place>
+      <place id="intplace_C: Approved, sent to Senate">
+        <name>
+          <text>intplace_C: Approved, sent to Senate</text>
+        </name>
+      </place>
+      <place id="intplace_C: Committee report">
+        <name>
+          <text>intplace_C: Committee report</text>
+        </name>
+      </place>
+      <place id="intplace_C: Floor debate">
+        <name>
+          <text>intplace_C: Floor debate</text>
+        </name>
+      </place>
+      <place id="pre_C: Referred back to committee">
+        <name>
+          <text>pre_C: Referred back to committee</text>
+        </name>
+      </place>
+      <place id="source0">
+        <name>
+          <text>source0</text>
+        </name>
+        <initialMarking>
+          <text>1</text>
+        </initialMarking>
+      </place>
+      <place id="sink0">
+        <name>
+          <text>sink0</text>
+        </name>
+      </place>
+      <place id="pre_C: Floor debate">
+        <name>
+          <text>pre_C: Floor debate</text>
+        </name>
+      </place>
+      <place id="pre_C: Received from Senate">
+        <name>
+          <text>pre_C: Received from Senate</text>
+        </name>
+      </place>
+      <place id="intplace_S: Received from Chamber">
+        <name>
+          <text>intplace_S: Received from Chamber</text>
+        </name>
+      </place>
+      <place id="intplace_S: Committee referral">
+        <name>
+          <text>intplace_S: Committee referral</text>
+        </name>
+      </place>
+      <place id="intplace_S: Final approval">
+        <name>
+          <text>intplace_S: Final approval</text>
+        </name>
+      </place>
+      <place id="pre_S: Committee referral">
+        <name>
+          <text>pre_S: Committee referral</text>
+        </name>
+      </place>
+      <place id="intplace_C: Committee referral">
+        <name>
+          <text>intplace_C: Committee referral</text>
+        </name>
+      </place>
+      <place id="pre_C: Committee report">
+        <name>
+          <text>pre_C: Committee report</text>
+        </name>
+      </place>
+      <place id="pre_S: Final approval">
+        <name>
+          <text>pre_S: Final approval</text>
+        </name>
+      </place>
+      <transition id="S: Bill presented">
+        <name>
+          <text>S: Bill presented</text>
+        </name>
+      </transition>
+      <transition id="hid_23">
+        <name>
+          <text>hid_23</text>
+        </name>
+        <toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="14cada02-d588-4323-b145-3888d720f7b8"/>
+      </transition>
+      <transition id="hid_25">
+        <name>
+          <text>hid_25</text>
+        </name>
+        <toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="06bcb22d-b558-4152-b961-ee1f7b88d6e3"/>
+      </transition>
+      <transition id="hid_27">
+        <name>
+          <text>hid_27</text>
+        </name>
+        <toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="b42705c4-77db-436a-9beb-d709425074b4"/>
+      </transition>
+      <transition id="hid_42">
+        <name>
+          <text>hid_42</text>
+        </name>
+        <toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="6c4e839c-5ef8-4ad4-8c04-b905666a5304"/>
+      </transition>
+      <transition id="C: Approved, sent to Senate">
+        <name>
+          <text>C: Approved, sent to Senate</text>
+        </name>
+      </transition>
+      <transition id="C: Committee report">
+        <name>
+          <text>C: Committee report</text>
+        </name>
+      </transition>
+      <transition id="hid_31">
+        <name>
+          <text>hid_31</text>
+        </name>
+        <toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="34b734e6-30ee-4852-ae31-402abf295085"/>
+      </transition>
+      <transition id="C: Committee examination">
+        <name>
+          <text>C: Committee examination</text>
+        </name>
+      </transition>
+      <transition id="C: Referred back to committee">
+        <name>
+          <text>C: Referred back to committee</text>
+        </name>
+      </transition>
+      <transition id="S: Approved, sent to Chamber">
+        <name>
+          <text>S: Approved, sent to Chamber</text>
+        </name>
+      </transition>
+      <transition id="hid_29">
+        <name>
+          <text>hid_29</text>
+        </name>
+        <toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="e7873637-b880-4027-b840-c4d814c735d4"/>
+      </transition>
+      <transition id="hid_32">
+        <name>
+          <text>hid_32</text>
+        </name>
+        <toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="964ccdd0-71e6-40fe-a8f8-d2d1a0d1a39e"/>
+      </transition>
+      <transition id="C: Floor debate">
+        <name>
+          <text>C: Floor debate</text>
+        </name>
+      </transition>
+      <transition id="Law promulgated">
+        <name>
+          <text>Law promulgated</text>
+        </name>
+      </transition>
+      <transition id="hid_22">
+        <name>
+          <text>hid_22</text>
+        </name>
+        <toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="e0520f77-b267-4e8d-a289-31546f1f2e93"/>
+      </transition>
+      <transition id="hid_24">
+        <name>
+          <text>hid_24</text>
+        </name>
+        <toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="9769aa19-c4d2-404d-89fc-a130552c9a1e"/>
+      </transition>
+      <transition id="hid_41">
+        <name>
+          <text>hid_41</text>
+        </name>
+        <toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="af575eec-255f-4257-8962-8fe6e101c3d3"/>
+      </transition>
+      <transition id="C: Committee referral">
+        <name>
+          <text>C: Committee referral</text>
+        </name>
+      </transition>
+      <transition id="C: Received from Senate">
+        <name>
+          <text>C: Received from Senate</text>
+        </name>
+      </transition>
+      <transition id="hid_8">
+        <name>
+          <text>hid_8</text>
+        </name>
+        <toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="13ed215e-f59b-42d0-9599-4966e4dc6507"/>
+      </transition>
+      <transition id="hid_36">
+        <name>
+          <text>hid_36</text>
+        </name>
+        <toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="3f32ca17-9843-4e53-9f83-c0f95b22a2e5"/>
+      </transition>
+      <transition id="hid_38">
+        <name>
+          <text>hid_38</text>
+        </name>
+        <toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="0508b666-b8f8-4c3b-8212-c04895968e52"/>
+      </transition>
+      <transition id="hid_40">
+        <name>
+          <text>hid_40</text>
+        </name>
+        <toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="c02a4116-23ca-431a-a24a-5af8128f9375"/>
+      </transition>
+      <transition id="C: Bill presented">
+        <name>
+          <text>C: Bill presented</text>
+        </name>
+      </transition>
+      <transition id="S: Received from Chamber">
+        <name>
+          <text>S: Received from Chamber</text>
+        </name>
+      </transition>
+      <transition id="hid_26">
+        <name>
+          <text>hid_26</text>
+        </name>
+        <toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="cfd9ff0f-146b-4399-b233-3d1c70e79586"/>
+      </transition>
+      <transition id="hid_28">
+        <name>
+          <text>hid_28</text>
+        </name>
+        <toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="12c96020-9a0e-4888-8b6b-9b48284c1e60"/>
+      </transition>
+      <transition id="S: Committee referral">
+        <name>
+          <text>S: Committee referral</text>
+        </name>
+      </transition>
+      <transition id="C: Final approval">
+        <name>
+          <text>C: Final approval</text>
+        </name>
+      </transition>
+      <transition id="Published in Official Gazette">
+        <name>
+          <text>Published in Official Gazette</text>
+        </name>
+      </transition>
+      <transition id="S: Final approval">
+        <name>
+          <text>S: Final approval</text>
+        </name>
+      </transition>
+      <transition id="S: Committee referral (deliberating seat)">
+        <name>
+          <text>S: Committee referral (deliberating seat)</text>
+        </name>
+      </transition>
+      <transition id="hid_21">
+        <name>
+          <text>hid_21</text>
+        </name>
+        <toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="fa44e42a-a53a-4203-82c8-00d7c67c6ea9"/>
+      </transition>
+      <transition id="hid_33">
+        <name>
+          <text>hid_33</text>
+        </name>
+        <toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="315eaaaf-e0d0-48be-b9d8-afafbaea3483"/>
+      </transition>
+      <transition id="hid_37">
+        <name>
+          <text>hid_37</text>
+        </name>
+        <toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="52dc96f3-65bd-4f2c-a36e-536f8720de75"/>
+      </transition>
+      <arc id="139643339854848" source="pre_C: Committee referral" target="C: Committee referral"/>
+      <arc id="139643339911168" source="intplace_C: Floor debate" target="C: Final approval"/>
+      <arc id="139643339910160" source="hid_33" target="pre_C: Referred back to committee"/>
+      <arc id="139643339909152" source="hid_32" target="pre_C: Floor debate"/>
+      <arc id="139643339904560" source="C: Floor debate" target="intplace_C: Floor debate"/>
+      <arc id="139643339910720" source="hid_29" target="pre_S: Final approval"/>
+      <arc id="139643339899968" source="S: Committee referral" target="intplace_S: Committee referral"/>
+      <arc id="139643339909712" source="hid_26" target="pre_S: Final approval"/>
+      <arc id="139643339902544" source="C: Committee referral" target="intplace_C: Committee referral"/>
+      <arc id="139643339859552" source="pre_C: Committee report" target="C: Committee report"/>
+      <arc id="139643339908704" source="hid_42" target="sink0"/>
+      <arc id="139643339900528" source="intplace_S: Committee referral" target="hid_25"/>
+      <arc id="139643339907696" source="S: Approved, sent to Chamber" target="pre_C: Received from Senate"/>
+      <arc id="139643339911280" source="intplace_Law promulgated" target="Published in Official Gazette"/>
+      <arc id="139643339861120" source="pre_Law promulgated" target="Law promulgated"/>
+      <arc id="139643339903104" source="intplace_C: Committee referral" target="hid_31"/>
+      <arc id="139643339906688" source="Law promulgated" target="intplace_Law promulgated"/>
+      <arc id="139643339910272" source="C: Referred back to committee" target="pre_C: Floor debate"/>
+      <arc id="139643339852944" source="pre_S: Committee referral" target="S: Committee referral"/>
+      <arc id="139643339909264" source="hid_41" target="pre_Law promulgated"/>
+      <arc id="139643339902096" source="intplace_S: Committee referral (deliberating seat)" target="hid_29"/>
+      <arc id="139643339862688" source="pre_S: Approved, sent to Chamber" target="S: Approved, sent to Chamber"/>
+      <arc id="139643339908256" source="intplace_S: Final approval" target="hid_41"/>
+      <arc id="139643339910832" source="intplace_C: Approved, sent to Senate" target="S: Received from Chamber"/>
+      <arc id="139643339865264" source="C: Approved, sent to Senate" target="intplace_C: Approved, sent to Senate"/>
+      <arc id="139643339903664" source="C: Committee report" target="intplace_C: Committee report"/>
+      <arc id="139643339907248" source="intplace_Law promulgated" target="hid_40"/>
+      <arc id="139643339899072" source="S: Received from Chamber" target="intplace_S: Received from Chamber"/>
+      <arc id="139643339909824" source="S: Bill presented" target="pre_S: Committee referral"/>
+      <arc id="139643339908816" source="hid_28" target="pre_S: Committee referral"/>
+      <arc id="139643339855072" source="source0" target="C: Bill presented"/>
+      <arc id="139643339851488" source="pre_C: Referred back to committee" target="C: Referred back to committee"/>
+      <arc id="139643339865824" source="intplace_C: Approved, sent to Senate" target="hid_21"/>
+      <arc id="139643339904224" source="intplace_C: Committee report" target="hid_33"/>
+      <arc id="139643339854064" source="source0" target="hid_8"/>
+      <arc id="139643339899632" source="intplace_S: Received from Chamber" target="hid_23"/>
+      <arc id="139643339910384" source="hid_37" target="pre_Law promulgated"/>
+      <arc id="139643339909376" source="hid_22" target="pre_S: Committee referral"/>
+      <arc id="139643339863808" source="source0" target="S: Bill presented"/>
+      <arc id="139643339905792" source="C: Final approval" target="intplace_C: Final approval"/>
+      <arc id="139643339901200" source="S: Committee referral (deliberating seat)" target="intplace_S: Committee referral (deliberating seat)"/>
+      <arc id="139643339910944" source="intplace_C: Floor debate" target="C: Approved, sent to Senate"/>
+      <arc id="139643339900192" source="intplace_S: Committee referral" target="hid_24"/>
+      <arc id="139643339907360" source="hid_40" target="sink0"/>
+      <arc id="139643339909936" source="hid_23" target="pre_S: Committee referral (deliberating seat)"/>
+      <arc id="139643339906352" source="intplace_C: Final approval" target="hid_38"/>
+      <arc id="139643339859776" source="pre_C: Floor debate" target="C: Floor debate"/>
+      <arc id="139643339901760" source="intplace_S: Committee referral (deliberating seat)" target="hid_28"/>
+      <arc id="139643339908928" source="C: Received from Senate" target="pre_C: Committee referral"/>
+      <arc id="139643339865936" source="hid_21" target="sink0"/>
+      <arc id="139643339910496" source="hid_25" target="pre_S: Committee referral (deliberating seat)"/>
+      <arc id="139643339903328" source="C: Committee examination" target="pre_C: Committee report"/>
+      <arc id="139643339909488" source="hid_27" target="pre_S: Approved, sent to Chamber"/>
+      <arc id="139643339855744" source="pre_S: Committee referral (deliberating seat)" target="S: Committee referral (deliberating seat)"/>
+      <arc id="139643339911056" source="intplace_C: Committee referral" target="C: Committee examination"/>
+      <arc id="139643339903888" source="intplace_C: Committee report" target="hid_32"/>
+      <arc id="139643339907472" source="Published in Official Gazette" target="sink0"/>
+      <arc id="139643339910048" source="C: Bill presented" target="pre_C: Committee referral"/>
+      <arc id="139643339899296" source="intplace_S: Received from Chamber" target="hid_22"/>
+      <arc id="139643339906464" source="hid_38" target="sink0"/>
+      <arc id="139643339909040" source="hid_36" target="pre_C: Referred back to committee"/>
+      <arc id="139643339905456" source="intplace_C: Floor debate" target="hid_36"/>
+      <arc id="139643339851712" source="hid_8" target="pre_C: Committee referral"/>
+      <arc id="139643339862464" source="pre_C: Received from Senate" target="C: Received from Senate"/>
+      <arc id="139643339900864" source="intplace_S: Committee referral" target="hid_26"/>
+      <arc id="139643339908032" source="S: Final approval" target="intplace_S: Final approval"/>
+      <arc id="139643339910608" source="hid_24" target="pre_S: Approved, sent to Chamber"/>
+      <arc id="139643339864032" source="pre_S: Final approval" target="S: Final approval"/>
+      <arc id="139643339906016" source="intplace_C: Final approval" target="hid_37"/>
+      <arc id="139643339909600" source="hid_31" target="pre_C: Referred back to committee"/>
+      <arc id="139643339901424" source="intplace_S: Committee referral (deliberating seat)" target="hid_27"/>
+      <arc id="139643339908592" source="intplace_S: Final approval" target="hid_42"/>
+    </page>
+    <finalmarkings>
+      <marking>
+        <place idref="sink0">
+          <text>1</text>
+        </place>
+      </marking>
+    </finalmarkings>
+  </net>
+</pnml>

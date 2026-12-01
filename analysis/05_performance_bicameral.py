@@ -22,7 +22,11 @@ setup_mpl()
 E = load_events(main=True)
 C = load_cases()
 R = load_readings()
-laws = C[C.is_law].copy()
+# Times and the shuttle are measured on the two closed legislatures (XVII-XVIII): in the XIX the bills still pending
+# would bias every duration downwards. The decree-law analysis (RQ6) uses all three legislatures (closed cases).
+CLOSED = ["XVII", "XVIII"]
+laws = C[C.is_law & C.legislature.isin(CLOSED)].copy()
+record(n_laws_closed=len(laws))
 laws["enact_days"] = (laws.final_approval - laws.presented).dt.days
 laws["total_days"] = (laws.gazette_date - laws.presented).dt.days
 laws["group"] = np.select(
@@ -45,12 +49,13 @@ cmp = {"Parliament": x18[x18.group == "Ordinary, Parliament"].enact_days.mean(),
        "Government": x18[x18.group == "Ordinary, Government"].enact_days.mean(),
        "DL": x18[x18.group == "Decree-law conv."].enact_days.mean()}
 record(x18_mean_parl=int(round(cmp["Parliament"])), x18_mean_gov=int(round(cmp["Government"])),
-       x18_mean_dl=int(round(cmp["DL"])))
+       x18_mean_dl=int(round(cmp["DL"])), x18_official_parl=489, x18_official_gov=333)
 print("XVIII means (ours):", {k: round(v) for k, v in cmp.items()}, "| official: 489 / 333 / 43")
 
 # within-reading bottlenecks in the Chamber (rich data): median days between consecutive stages
 ST = ["START", "ASSIGNED", "COMMITTEE", "REPORT", "FLOOR", "APPROVED"]
-cam = E[(E.chamber == "C") & E.stage.isin(ST)].sort_values(["case_id", "order"])
+cam = E[(E.chamber == "C") & E.stage.isin(ST) & E.case_id.isin(C[C.legislature.isin(CLOSED)].case_id)] \
+    .sort_values(["case_id", "order"])
 first_ts = cam.groupby(["case_id", "reading_no", "stage"]).timestamp.min().unstack()
 lawset = set(laws.case_id)
 first_ts["is_law"] = [c in lawset for c in first_ts.index.get_level_values(0)]
@@ -75,33 +80,30 @@ nl = first_ts[~first_ts.is_law]
 never_exam = nl.COMMITTEE.isna() & nl.ASSIGNED.notna()
 record(camera_readings_referred_never_examined_pct=round(100 * never_exam.sum() / nl.ASSIGNED.notna().sum(), 1))
 
-# ------------------------------------------------------------ survival: time to enactment (Kaplan-Meier)
-from lifelines import KaplanMeierFitter
-
-S = C.copy()
-leg_end = S.legislature.map(lambda l: min(LEGISLATURES[l][1], RETRIEVAL_DATE))
-S["T"] = np.where(S.is_law, (S.final_approval - S.presented).dt.days, (leg_end - S.presented).dt.days)
-S = S[S["T"].notna() & (S["T"] >= 0) & ~S.carried_over]
-cam_first = S[S.first_chamber == "C"]
-km_groups = {"Government": cam_first[cam_first.initiative == "Government"],
-             "Parliament": cam_first[cam_first.initiative == "Parliament"],
-             "Regions / CNEL / popular": cam_first[cam_first.initiative.isin(["Regions", "CNEL", "Popular"])]}
-km_res = {}
-for name, d in km_groups.items():
-    kmf = KaplanMeierFitter().fit(d["T"] / 30.44, event_observed=d.is_law, label=name)
-    km_res[name] = kmf
-    p12 = 1 - kmf.predict(12)
-    p36 = 1 - kmf.predict(36)
-    key = name.split()[0].lower()
-    record(**{f"km_{key}_n": len(d), f"km_{key}_12m": round(100 * p12, 1), f"km_{key}_36m": round(100 * p36, 1)})
-    print(f"KM {name}: n={len(d)} enacted within 12 months {100 * p12:.1f}% | 36 months {100 * p36:.1f}%")
+# ------------------------------------------------------------ share of bills enacted (closed legislatures)
+# Bills first presented in the Chamber in XVII-XVIII (same population as the attrition funnel of RQ5): share enacted
+# within 12 months of the presentation and share enacted at all. Every case is closed, so no censoring is needed.
+S = C[(C.first_chamber == "C") & ~C.carried_over & C.legislature.isin(CLOSED)].copy()
+S["days"] = (S.final_approval - S.presented).dt.days
+grp = {"Government": S.initiative.eq("Government"), "Parliament": S.initiative.eq("Parliament"),
+       "Other": ~S.initiative.isin(["Government", "Parliament"])}
+share = {}
+for name, mask in grp.items():
+    d = S[mask]
+    w12 = 100 * (d.is_law & (d.days <= 365)).mean()
+    tot = 100 * d.is_law.mean()
+    share[name] = (w12, tot, len(d))
+    record(**{f"enacted_{name.lower()}_12m": round(w12, 1), f"enacted_{name.lower()}_total": round(tot, 1),
+              f"enacted_{name.lower()}_n": len(d)})
+    print(f"{name}: n={len(d)} enacted within 12 months {w12:.1f}% | in total {tot:.1f}%")
 
 # ------------------------------------------------------------ figure: performance
-fig, axes = plt.subplots(1, 2, figsize=(7.2, 2.7), gridspec_kw={"width_ratios": [1.15, 1]})
+fig, axes = plt.subplots(1, 2, figsize=(7.2, 2.6), gridspec_kw={"width_ratios": [1.5, 1]})
 ax = axes[0]
 order = ["Decree-law conv.", "Budget", "Ordinary, Government", "Ordinary, Parliament", "Ordinary, other initiative",
          "Constitutional"]
 data = [laws.loc[laws.group == o, "enact_days"].dropna().clip(lower=1) for o in order]
+record(n_laws_closed_with_dates=int(sum(len(d) for d in data)))
 bp = ax.boxplot(data, vert=False, widths=0.6, showfliers=True, patch_artist=True,
                 flierprops=dict(markersize=1.5, alpha=0.4), medianprops=dict(color="k"))
 cols = [TYPE_COLORS["Decree-law conversion"], TYPE_COLORS["Budget"], "#1f5fa8", "#6fa0d8", "#a9c5e8",
@@ -115,30 +117,38 @@ ax.set_yticklabels([f"{o} (n={len(d)})" for o, d in zip(order, data)])
 ax.axvline(60, color="k", ls=":", lw=0.8)
 ax.text(62, 0.55, "60 days", fontsize=6.5)
 ax.set_xlabel("days from presentation to final approval (log scale)")
-ax.set_title("(a) Enactment time of the %d laws" % len(laws))
+ax.set_title("(a) Enactment time of the %d laws of XVII-XVIII" % sum(len(d) for d in data))
 ax = axes[1]
-for (name, kmf), col in zip(km_res.items(), [C_CAMERA, C_SENATE, C_NEUTRAL]):
-    t = kmf.survival_function_.index.values
-    ax.step(t, 100 * (1 - kmf.survival_function_.values[:, 0]), where="post", color=col, label=name)
-ax.set_xlim(0, 60)
-ax.set_xlabel("months since presentation")
-ax.set_ylabel("% enacted (Kaplan-Meier)")
-ax.set_title("(b) Bills first presented in the Chamber")
-ax.legend(loc="center right")
+names = list(share)
+yy = np.arange(len(names))
+ax.barh(yy + 0.18, [share[n][1] for n in names], height=0.36, color=C_CAMERA, label="enacted (total)")
+ax.barh(yy - 0.18, [share[n][0] for n in names], height=0.36, color="#9fb7d4", label="within 12 months")
+for y_, n in zip(yy, names):
+    ax.text(share[n][1] + 1, y_ + 0.18, f"{share[n][1]:.1f}%", va="center", fontsize=6.5)
+    ax.text(share[n][0] + 1, y_ - 0.18, f"{share[n][0]:.1f}%", va="center", fontsize=6.5)
+ax.set_yticks(yy)
+ax.set_yticklabels([f"{n}\n(n={share[n][2]:,})" for n in names])
+ax.invert_yaxis()
+ax.set_xlim(0, 100)
+ax.set_xlabel("% of bills enacted")
+ax.set_title("(b) Chamber-first bills, XVII-XVIII")
+ax.legend(loc="lower right", fontsize=6.3)
 fig.tight_layout()
 fig.savefig(FIGURES / "fig_performance.pdf")
 
 # ------------------------------------------------------------ RQ4: bicameral shuttle among enacted laws
+# a law needs at least two readings; the few laws with one recorded reading are a data gap and are left out
+record(laws_one_reading=int((laws.n_readings < 2).sum()))
+lw2 = laws[laws.n_readings >= 2]
 laws["readings_cat"] = laws.n_readings.clip(upper=4).map({2: "2 (no shuttle back)", 3: "3", 4: "4+"})
 nr = laws.groupby(["legislature", "readings_cat"]).size().unstack(fill_value=0)
-nr = nr.reindex(["XVII", "XVIII", "XIX"])
+nr = nr.reindex(CLOSED)
 nr.to_csv(RESULTS / "bicameral_readings_by_leg.csv")
-share2 = (laws.n_readings == 2).mean()
-record(laws_two_readings_pct=round(100 * share2, 1), laws_three_plus=int((laws.n_readings >= 3).sum()),
-       laws_two_readings_by_leg=";".join(f"{l}:{100 * (laws[laws.legislature == l].n_readings == 2).mean():.1f}"
-                                         for l in ["XVII", "XVIII", "XIX"]))
-for l in ["XVII", "XVIII", "XIX"]:
-    record(**{f"laws_two_readings_{l}": round(100 * (laws[laws.legislature == l].n_readings == 2).mean(), 1)})
+share2 = (lw2.n_readings == 2).mean()
+record(laws_two_readings_pct=round(100 * share2, 1), laws_three_plus=int((lw2.n_readings >= 3).sum()),
+       laws_shuttle_n=len(lw2))
+for l in CLOSED:
+    record(**{f"laws_two_readings_{l}": round(100 * (lw2[lw2.legislature == l].n_readings == 2).mean(), 1)})
 print("share of laws with exactly two readings:", round(100 * share2, 1))
 # reading durations of enacted laws: first vs second vs later readings
 RL = R[R.case_id.isin(laws.case_id) & R.duration_days.notna() & (R.duration_days >= 0)].merge(
@@ -160,7 +170,7 @@ dl_sec = sec[sec.group == "Decree-law conv."]
 record(dl_second_reading_median=float(dl_sec.duration_days.median()),
        dl_second_reading_le7_pct=round(100 * (dl_sec.duration_days <= 7).mean(), 1))
 # handover (approval in one chamber -> reception in the other)
-ap = E[E.stage == "APPROVED"][["case_id", "reading_no", "timestamp"]]
+ap = E[(E.stage == "APPROVED") & E.case_id.isin(laws.case_id)][["case_id", "reading_no", "timestamp"]]
 rc = E[(E.stage == "START") & E.activity.str.contains("Received")][["case_id", "reading_no", "timestamp"]]
 rc = rc.assign(reading_no=rc.reading_no - 1)
 ho = ap.merge(rc, on=["case_id", "reading_no"], suffixes=("_ap", "_rc"))
@@ -199,7 +209,7 @@ for j, (pos, col_) in enumerate([("1st reading", C_CAMERA), ("2nd reading", C_SE
 ax.set_yticks(y)
 ax.set_yticklabels(groups)
 ax.set_xscale("symlog", linthresh=10)
-ax.set_xlabel("median days in the reading (symlog scale)")
+ax.set_xlabel("median days in the reading (log scale above 10 days, linear below)")
 ax.set_title("(b) Time spent in each reading (enacted laws)")
 ax.legend(loc="upper center", bbox_to_anchor=(0.5, -0.33), ncol=3, fontsize=6.3)
 fig.tight_layout()
@@ -215,6 +225,16 @@ conv["first_ch_days"] = (conv.set_index("case_id").index.map(first_end) - conv.p
 conv["first_ch_days"] = pd.to_timedelta(conv["first_ch_days"]).dt.days
 conv["rest_days"] = (conv.final_approval - conv.presented).dt.days - conv.first_ch_days
 conv["prom_days"] = (conv.gazette_date - conv.final_approval).dt.days
+# second reading of the conversions approved with two readings (all legislatures)
+r2c = R[R.case_id.isin(conv[conv.n_readings == 2].case_id) & (R.reading_no == 2) & (R.duration_days >= 0)]
+record(dl_second_reading_median_all=float(r2c.duration_days.median()),
+       dl_second_reading_le7_pct_all=round(100 * (r2c.duration_days <= 7).mean(), 1))
+dl_pending = int(dl.outcome.astype(str).str.startswith("Pending").sum())
+dl_lapsed_n = int((dl.outcome == "Decree-law lapsed").sum())
+record(dl_returned=int((dl.outcome == "Returned to Government").sum()), dl_pending=dl_pending,
+       dl_other=int(len(dl) - len(conv) - dl_lapsed_n - (dl.outcome == "Returned to Government").sum() - dl_pending),
+       dl_conv_rate_closed=round(100 * len(conv) / (len(dl) - dl_pending), 1),
+       dl_first_of60_pct=round(100 * conv.first_ch_days.median() / 60, 1))
 record(dl_total=len(dl), dl_converted=len(conv), dl_lapsed=int((dl.outcome == "Decree-law lapsed").sum()),
        dl_conversion_rate=round(100 * len(conv) / len(dl), 1),
        dl_first_ch_median=float(conv.first_ch_days.median()), dl_rest_median=float(conv.rest_days.median()),
@@ -251,7 +271,7 @@ for col_, c, lab_ in [("first_ch_days", C_CAMERA, "1st chamber"), ("rest_days", 
     left += med[col_].values
 ax.axvline(60, color="k", ls="--", lw=0.9)
 ax.set_xlabel("median days")
-ax.set_title("(b) Where the 60 days go")
+ax.set_title("(b) Median days per phase (medians do not add up)")
 ax.invert_yaxis()
 h, l_ = ax.get_legend_handles_labels()
 fig.legend(h, l_, loc="lower right", ncol=3, fontsize=6.3, bbox_to_anchor=(0.99, 0.0))
@@ -270,16 +290,19 @@ s1 = R[(R.chamber == "S") & (R.reading_no == 1) & (R.presented_or_received == "p
        & R.legislature.isin(["XVII", "XVIII"])][["case_id", "senate_state", "start", "end", "end_stage"]]
 ref = E[(E.chamber == "S") & (E.stage == "ASSIGNED") & (E.reading_no == 1) & E.resource.fillna("").str.match(r"^S-")] \
     .sort_values("order").groupby("case_id").first()[["resource", "resource_area"]]
-K = s1.merge(ref, left_on="case_id", right_index=True).merge(C[["case_id", "is_law"]], on="case_id")
-K["area"] = np.where(K.resource.str.contains("riunite", case=False), "Joint committees", K.resource_area)
+K = s1.merge(ref, left_on="case_id", right_index=True, how="left").merge(C[["case_id", "is_law"]], on="case_id")
+record(comm_unassigned=int(K.resource.isna().sum()), comm_unassigned_laws=int(K[K.resource.isna()].is_law.sum()))
+K["area"] = np.where(K.resource.fillna("").str.contains("riunite", case=False), "Joint committees", K.resource_area)
+K["area"] = K["area"].fillna("(no committee assigned)")
 K["examined"] = K.senate_state.isin(EXAMINED) | K.end_stage.isin(["APPROVED", "FINAL"])
 K["days_to_approval"] = np.where(K.end_stage.isin(["APPROVED", "FINAL"]), (K.end - K.start).dt.days, np.nan)
 T = K.groupby("area").agg(bills=("is_law", "size"), examined=("examined", lambda s: 100 * s.mean()),
-                          enacted=("is_law", lambda s: 100 * s.mean()),
+                          enacted=("is_law", lambda s: 100 * s.mean()), n_appr=("days_to_approval", "count"),
                           days=("days_to_approval", "median")).sort_values("bills", ascending=False)
+T.loc[T.n_appr < 10, "days"] = np.nan    # medians on fewer than 10 approved readings are not shown
 T.round(1).to_csv(RESULTS / "committees_senate.csv")
 print(T.round(1))
-top = T[T.bills >= 100].head(10)
+top = T[(T.bills >= 100) & (T.index != "(no committee assigned)")]
 esc = lambda x: str(x).replace("&", r"\&")
 lines = [r"\begin{tabular}{@{}lrrrr@{}}", r"\toprule",
          r"Senate committee (first reading) & Bills & Examined (\%) & Enacted (\%) & Days to approval \\",
@@ -289,8 +312,8 @@ for a, r in top.iterrows():
                  f"{'--' if pd.isna(r.days) else int(r.days)} \\\\")
 lines += [r"\bottomrule", r"\end{tabular}"]
 (TAB / "committees.tex").write_text("\n".join(lines))
-big = T[T.bills >= 100]
-record(comm_n_readings=int(len(K)), comm_max_bills_area=big.index[0], comm_max_bills=int(big.bills.iloc[0]),
+big = top
+record(comm_n_readings=int(len(K)), comm_n_rows=len(top), comm_n_assigned=int(K.resource.notna().sum()), comm_max_bills_area=big.index[0], comm_max_bills=int(big.bills.iloc[0]),
        comm_max_bills_examined=round(float(big.examined.iloc[0]), 1),
        comm_best_enacted_area=big.enacted.idxmax(), comm_best_enacted=round(float(big.enacted.max()), 1),
        comm_exam_min=round(float(big.examined.min()), 1), comm_exam_max=round(float(big.examined.max()), 1),
