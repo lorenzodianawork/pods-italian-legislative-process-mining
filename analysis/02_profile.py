@@ -56,7 +56,7 @@ for k, name in lab:
         cell = (f"{v:,.2f}" if isinstance(v, float) and k == "ev_per_case" else
                 (f"{v:.1f}" if isinstance(v, float) else f"{int(v):,}"))
         if k == "law_rate" and leg_ in ("XIX", "All"):
-            cell += "$^{\\dagger}$"   # XIX still in progress: open bills are in the denominator
+            cell += "$^{*}$"   # XIX still in progress: open bills are in the denominator
         vals.append(cell)
     lines.append(f"{name} & " + " & ".join(vals) + r" \\")
 lines += [r"\bottomrule", r"\end{tabular}"]
