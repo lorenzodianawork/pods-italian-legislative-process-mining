@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""RQ5 - Why do bills become law (or die)? Variant/attrition analysis and outcome prediction.
+"""RQ6 - Why do bills become law (or die)? Variant/attrition analysis and outcome prediction.
 
 * Attrition funnel per initiative (variant analysis of where cases leave the process, L8 s.17, L10 s.6-7).
 * Outcome-oriented predictive process monitoring (L10 s.13-22) with an interpretable decision tree, i.e. decision

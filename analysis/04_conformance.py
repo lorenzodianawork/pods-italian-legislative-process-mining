@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""RQ2/RQ6 - Conformance checking against the constitutional (de jure) model (M3: L7, L11).
+"""RQ2/RQ5 - Conformance checking against the constitutional (de jure) model (M3: L7, L11).
 
 (1) Macro log: chamber-agnostic activities (a reading = referral, committee, floor; handover between chambers).
 (2) De jure model: a process tree written by us from arts. 70-74 of the Constitution (sound, block-structured,
@@ -228,58 +228,61 @@ pub = (laws.gazette_date - laws.law_date).dt.days.dropna()
 add_rule("R5", "Art. 73(3)", "Publication in the Gazette shortly after promulgation ($\\leq$ 30 days)", "temporal",
          "laws with both dates", len(pub), (pub > 30).sum(), f"median {pub.median():.0f} days")
 record(pub_lag_median=float(pub.median()), pub_lag_max=int(pub.max()), pub_viol=int((pub > 30).sum()))
-# R6 decree-law presented to Parliament the same day (art. 77(2)); decree date from the bill title
+# decree-laws: decree date from the bill title
 dl = C[C.bill_type == "Decree-law conversion"].copy()
 dl["pres_lag"] = (dl.presented - dl.dl_date).dt.days
-d6 = dl.dropna(subset=["pres_lag"])
-add_rule("R6", "Art. 77(2)", "Conversion bill presented the day the decree is published (upper bound: decree date + 1)",
-         "temporal", "decree-laws with decree date", len(d6), (d6.pres_lag > 1).sum(),
-         f"{(d6.pres_lag <= 1).mean() * 100:.0f}% within 1 day; max {d6.pres_lag.max():.0f}; publication date not in data")
-record(dl_pres_within1=round(100 * (d6.pres_lag <= 1).mean(), 1), dl_pres_lag_max=int(d6.pres_lag.max()),
-       dl_with_date=len(d6))
-# R7 conversion within 60 days (art. 77(3)): Gazette publication of the conversion law vs decree date
+# presentation of the conversion bill vs the decree date (descriptive only: the publication date of the decree,
+# from which art. 77(2) counts, is not in the data, so this is not checked as a rule)
+dp = dl.dropna(subset=["pres_lag"])
+record(dl_pres_within1=round(100 * (dp.pres_lag <= 1).mean(), 1), dl_pres_lag_max=int(dp.pres_lag.max()),
+       dl_with_date=len(dp))
+# R6 conversion within 60 days (art. 77(3)): Gazette publication of the conversion law vs decree date
 conv = dl[dl.is_law].dropna(subset=["gazette_date"])
 conv["days_decree"] = (conv.gazette_date - conv.dl_date).dt.days
 conv["days_presented"] = (conv.gazette_date - conv.presented).dt.days
-c7 = conv.dropna(subset=["days_decree"])
-add_rule("R7", "Art. 77(3)", "Conversion law published within 60 days of the decree's publication (proxy: presentation)",
+c6 = conv.dropna(subset=["days_decree"])
+add_rule("R6", "Art. 77(3)", "Conversion law published within 60 days of the decree's publication (proxy: presentation)",
          "temporal", "converted decree-laws", len(conv), (conv.days_presented > 60).sum(),
-         f"median {conv.days_presented.median():.0f} days; {int((c7.days_decree > 60).sum())} exceed 60 days from the decree date")
+         f"median {conv.days_presented.median():.0f} days; {int((c6.days_decree > 60).sum())} exceed 60 days from the decree date")
 record(conv_days_pres_median=float(conv.days_presented.median()), conv_day60=int((conv.days_presented == 60).sum()),
        conv_ge55=int((conv.days_presented >= 55).sum()),
-       conv_days_median=float(c7.days_decree.median()), conv_days_viol=int((c7.days_decree > 60).sum()),
-       conv_last5=int((c7.days_decree >= 55).sum()), conv_n=len(c7),
+       conv_days_median=float(c6.days_decree.median()), conv_days_viol=int((c6.days_decree > 60).sum()),
+       conv_last5=int((c6.days_decree >= 55).sum()), conv_n=len(c6),
        conv_days_pres_viol=int((conv.days_presented > 60).sum()))
+# the conversions over 60 days from the decree date: by how much, and how many had the bill presented after that date
+late = c6[c6.days_decree > 60]
+record(conv_days_viol_excess_max=int((late.days_decree - 60).max()) if len(late) else 0,
+       conv_days_viol_pres_late=int((late.pres_lag > 0).sum()))
 conv[["dl_date", "presented", "final_approval", "law_date", "gazette_date", "days_decree", "days_presented",
       "first_chamber", "n_readings", "legislature"]].to_csv(RESULTS / "dl_conversions.csv")
-# R8 constitutional bills: two deliberations per chamber at >= 3 months (art. 138) - Chamber-side statuses
+# R7 constitutional bills: two deliberations per chamber at >= 3 months (art. 138) - Chamber-side statuses
 cst = E[E.activity_it.str.contains("prima deliberazione|seconda deliberazione", na=False) & E.chamber.eq("C")]
 first_d = cst[cst.activity_it.str.contains("prima")].groupby("case_id").timestamp.min()
 second_d = cst[cst.activity_it.str.contains("seconda")].groupby("case_id").timestamp.min()
 pair = pd.concat([first_d.rename("first"), second_d.rename("second")], axis=1).dropna()
 gap = (pair["second"] - pair["first"]).dt.days
-add_rule("R8", "Art. 138(1)", "Constitutional laws: second deliberation $\\geq$ 3 months after the first (Chamber)",
+add_rule("R7", "Art. 138(1)", "Constitutional laws: second deliberation $\\geq$ 3 months after the first (Chamber)",
          "temporal", "constitutional bills with both deliberations", len(pair), (gap < 90).sum(),
          f"intervals (days): {', '.join(str(int(x)) for x in sorted(gap))}" if len(gap) else "")
-# R9 alternation of chambers between consecutive readings (shuttle integrity)
+# R8 alternation of chambers between consecutive readings (shuttle integrity)
 rr = pd.read_csv(ROOT / "data/processed/en/readings_en.csv").sort_values(["case_id", "reading_no"])
 rr = rr[rr.case_id.isin(done_ids)]
 rr["prev"] = rr.groupby("case_id").chamber.shift()
 alt = rr.dropna(subset=["prev"])
-add_rule("R9", "Art. 70 / Rules", "Consecutive readings alternate between the chambers", "ordering",
+add_rule("R8", "Art. 70 / Rules", "Consecutive readings alternate between the chambers", "ordering",
          "reading transitions", len(alt), (alt.chamber == alt.prev).sum())
-# R10 every transmission is received by the other chamber (closed cases: a pending bill may be in transit)
+# R9 every transmission is received by the other chamber (closed cases: a pending bill may be in transit)
 nomerged = C.index[~C.merged.astype(bool)]
 sent = E[(E.stage == "APPROVED") & E.case_id.isin(nomerged)].groupby("case_id").size()
 recv = E[(E.stage == "START") & E.activity.str.contains("Received")].groupby("case_id").size()
 both = pd.concat([sent.rename("s"), recv.rename("r")], axis=1).fillna(0)
 miss = (both.s - both.r).clip(lower=0)
-add_rule("R10", "Art. 70", "Every approval-and-transmission is followed by a reception", "response",
+add_rule("R9", "Art. 70", "Every approval-and-transmission is followed by a reception", "response",
          "transmissions (merged iters excluded)", int(both.s.sum()), int(miss.sum()))
 mc = miss[miss > 0].index
-record(r10_cases=len(mc), r10_xvii=int((C.loc[mc, "legislature"] == "XVII").sum()),
-       r10_lapsed=int((C.loc[mc, "outcome"] == "Lapsed at end of legislature").sum()),
-       r10_laws=int(C.loc[mc, "is_law"].sum()))
+record(r9_cases=len(mc), r9_xvii=int((C.loc[mc, "legislature"] == "XVII").sum()),
+       r9_lapsed=int((C.loc[mc, "outcome"] == "Lapsed at end of legislature").sum()),
+       r9_laws=int(C.loc[mc, "is_law"].sum()))
 
 R = pd.DataFrame(rules)
 R.to_csv(RESULTS / "rules.csv", index=False)

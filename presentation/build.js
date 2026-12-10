@@ -133,7 +133,7 @@ text(s, "Problem", { x: 0.7, y: 4.17, w: 1.6, h: 0.3, fontSize: 14, bold: true, 
 text(s, "Official reports count laws stage by stage. Nobody follows a bill end to end, failed bills included.", { x: 0.7, y: 4.47, w: 3.6, h: 0.55, fontSize: 11, color: C.text1 });
 text(s, [
   { text: "Six questions: ", options: { bold: true } },
-  { text: "real process (RQ1) · compliance with the Constitution (RQ2) · where time is lost (RQ3) · the shuttle (RQ4) · which bills become law (RQ5) · the 60-day deadline (RQ6)" },
+  { text: "real process (RQ1) · compliance with the Constitution (RQ2) · where time is lost (RQ3) · the shuttle (RQ4) · the 60-day deadline (RQ5) · which bills become law (RQ6)" },
 ], { x: 4.6, y: 4.17, w: 4.75, h: 0.85, fontSize: 11, color: C.text1 });
 s.addNotes(
 `[LORENZO - 0:50] In Italy a law needs the same text approved by both chambers. A bill is presented in one chamber, examined by a committee and voted by the floor, then it moves to the other chamber. If the second chamber changes the text, it goes back: this is the navetta. Then the law is promulgated and published. The Government can also adopt decree-laws, which must be converted within 60 days.
@@ -197,7 +197,7 @@ text(s, "Method", { x: 6.25, y: 1.32, w: 3.1, h: 0.3, fontSize: 14, bold: true, 
 text(s, [
   { text: "PM2 methodology", options: { bullet: true, breakLine: true } },
   { text: "Discovery: Alpha, Heuristics, Inductive Miner", options: { bullet: true, breakLine: true } },
-  { text: "Conformance: hand-made de jure model, alignments, 10 constitutional rules", options: { bullet: true, breakLine: true } },
+  { text: "Conformance: hand-made de jure model, alignments, 9 constitutional rules", options: { bullet: true, breakLine: true } },
   { text: "Performance, shuttle, decision tree on the outcome", options: { bullet: true } },
 ], { x: 6.25, y: 1.68, w: 3.1, h: 1.75, fontSize: 11, paraSpaceAfter: 4 });
 text(s, "Tools", { x: 6.25, y: 3.45, w: 3.1, h: 0.3, fontSize: 14, bold: true, color: C.text2 });
@@ -249,7 +249,7 @@ text(s, [
   { text: "were never received by the other chamber: gaps in the Senate data." },
 ], { x: 3.65, y: 2.65, w: 2.55, h: 2.3, fontSize: 11, paraSpaceAfter: 6 });
 box(s, 6.6, 1.2, 2.9, 3.85, { fill: "EAF1FA" });
-text(s, "10 constitutional rules", { x: 6.8, y: 1.32, w: 2.6, h: 0.3, fontSize: 14, bold: true, color: C.text2 });
+text(s, "9 constitutional rules", { x: 6.8, y: 1.32, w: 2.6, h: 0.3, fontSize: 14, bold: true, color: C.text2 });
 text(s, [
   { text: "Approved by both chambers (art. 70)", options: { bullet: true, breakLine: true } },
   { text: "Committee before floor (art. 72)", options: { bullet: true, breakLine: true } },
@@ -257,11 +257,11 @@ text(s, [
   { text: "Promulgation within one month (art. 73)", options: { bullet: true, breakLine: true } },
   { text: "Decree-laws in 60 days (art. 77)", options: { bullet: true } },
 ], { x: 6.8, y: 1.7, w: 2.6, h: 2.0, fontSize: 11, paraSpaceAfter: 4 });
-text(s, "98.7% of the rule activations are respected; the few violations are recording errors.", { x: 6.8, y: 3.85, w: 2.6, h: 0.95, fontSize: 11, bold: true, color: C.accent3 });
+text(s, "98.8% of the rule activations are respected; the few violations are recording errors.", { x: 6.8, y: 3.85, w: 2.6, h: 0.95, fontSize: 11, bold: true, color: C.accent3 });
 s.addNotes(
 `[SARAH - 1:15] We aligned every closed case with our de jure model, and 95.5% fit. But 70% of the cases were never examined and fit trivially: among the bills that reached a committee, 85% fit, and almost 96% without the merged bills.
 The main deviation, an approval followed by nothing, covers 555 cases, and 482 are exactly the merged bills Lorenzo described: an artefact of the case notion, not a violation. The other 73 are transmissions missing from the Senate data.
-A model cannot express deadlines, so we also checked ten constitutional rules on the log: 98.7% of the activations are respected, and the few violations are recording errors. The rules hold. Mario will show where the time goes.`);
+A model cannot express deadlines, so we also checked nine constitutional rules on the log: 98.8% of the activations are respected, and the few violations are recording errors. The rules hold. Mario will show where the time goes.`);
 
 // ============================================================ 7. bottleneck (Mario)
 pres.addSection({ title: "Performance and outcomes (Mario)" });

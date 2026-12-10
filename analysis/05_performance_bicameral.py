@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""RQ3 performance, RQ4 bicameral shuttle (navetta), RQ6 decree-law deadline (M4: L9 s.48-62, L10 s.11).
+"""RQ3 performance, RQ4 bicameral shuttle (navetta), RQ5 decree-law deadline (M4: L9 s.48-62, L10 s.11).
 
 Outputs: results/perf_*.csv, results/bicameral_*.csv, report/figures/fig_performance.pdf,
          report/figures/fig_bicameral.pdf, report/figures/fig_decree.pdf, numbers.json entries.
@@ -23,7 +23,7 @@ E = load_events(main=True)
 C = load_cases()
 R = load_readings()
 # Times and the shuttle are measured on the two closed legislatures (XVII-XVIII): in the XIX the bills still pending
-# would bias every duration downwards. The decree-law analysis (RQ6) uses all three legislatures (closed cases).
+# would bias every duration downwards. The decree-law analysis (RQ5) uses all three legislatures (closed cases).
 CLOSED = ["XVII", "XVIII"]
 laws = C[C.is_law & C.legislature.isin(CLOSED)].copy()
 record(n_laws_closed=len(laws))
@@ -81,7 +81,7 @@ never_exam = nl.COMMITTEE.isna() & nl.ASSIGNED.notna()
 record(camera_readings_referred_never_examined_pct=round(100 * never_exam.sum() / nl.ASSIGNED.notna().sum(), 1))
 
 # ------------------------------------------------------------ share of bills enacted (closed legislatures)
-# Bills first presented in the Chamber in XVII-XVIII (same population as the attrition funnel of RQ5): share enacted
+# Bills first presented in the Chamber in XVII-XVIII (same population as the attrition funnel of RQ6): share enacted
 # within 12 months of the presentation and share enacted at all. Every case is closed, so no censoring is needed.
 S = C[(C.first_chamber == "C") & ~C.carried_over & C.legislature.isin(CLOSED)].copy()
 S["days"] = (S.final_approval - S.presented).dt.days
@@ -215,7 +215,7 @@ ax.legend(loc="upper center", bbox_to_anchor=(0.5, -0.33), ncol=3, fontsize=6.3)
 fig.tight_layout()
 fig.savefig(FIGURES / "fig_bicameral.pdf")
 
-# ------------------------------------------------------------ RQ6: decree-law conversion deadline
+# ------------------------------------------------------------ RQ5: decree-law conversion deadline
 dl = C[C.bill_type == "Decree-law conversion"].copy()
 conv = dl[dl.is_law].copy()
 conv["days"] = (conv.gazette_date - conv.presented).dt.days

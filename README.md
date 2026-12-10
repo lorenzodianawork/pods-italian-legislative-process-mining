@@ -11,8 +11,8 @@ We treat the Italian legislative process as a business process. From the open da
 2. **Conformance** – how closely does it follow the constitutional rules (arts. 70–74, 77, 138)?
 3. **Performance** – how long does it take to make a law, and where is time lost?
 4. **Bicameralism** – how often and at what cost does a bill shuttle between the chambers?
-5. **Root causes** – which bills become law, and can we predict it early?
-6. **Decree-laws** – how is the 60-day conversion deadline used?
+5. **Decree-laws** – how is the 60-day conversion deadline used?
+6. **Root causes** – which bills become law, and can we predict it early?
 
 ## Data
 | Source | What | Licence |
