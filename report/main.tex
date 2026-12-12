@@ -59,12 +59,12 @@
 
 \begin{abstract}
 \noindent
-We treat the Italian legislative process as a business process and analyse it end to end with process mining. From the open data of the Chamber of Deputies (RDF dumps) and of the Senate (SPARQL) we build a single English event log of \NNCases{} legislative iters and \NNEventsMain{} events covering the XVII, XVIII and XIX legislatures (March 2013 -- November 2026), in which every case follows a bill through all its readings in both chambers. We validated the log against the official report on the XVIII legislature, the last closed one: \NValLawsOurs{} laws against \NValLawsOff{}, \NValDlOurs{} decree-law conversions and \NValLapsedOurs{} lapsed decrees, as in the official figures. We discover the de facto process, check it against a de jure model and nine rules taken from the Constitution, and study performance, the shuttle between the chambers (\emph{navetta}) and the determinants of enactment. Since the XIX legislature is still running, outcomes, times and the shuttle are measured on the two closed legislatures. The constitutional rules are almost never broken: \NDejureFittingTraces\% of the closed cases fit the de jure model, and most of the deviations come from bills merged into other bills. Delays and failures happen before the formal procedure even starts: of the bills first presented in the Chamber, only \NFunnelParliamentIsLaw\% of those introduced by members of Parliament become law, against \NFunnelGovernmentIsLaw\% of government bills. \NLawsTwoReadingsPct\% of the laws go through each chamber only once, and \NDlDaySixZeroPct\% of the decree-law conversions are published on the 60th day after the presentation of the conversion bill, the last one allowed.
+We treat the Italian legislative process as a business process and analyse it end to end with process mining. From the open data of the Chamber of Deputies (RDF dumps) and of the Senate (SPARQL) we build a single English event log of \NNCases{} legislative iters and \NNEventsMain{} events covering the XVII, XVIII and XIX legislatures (March 2013 -- November 2026), in which every case follows a bill through all its readings (a reading is one passage of the bill in one chamber) in both chambers. We validated the log against the official report on the XVIII legislature, the last closed one: \NValLawsOurs{} laws against \NValLawsOff{}, \NValDlOurs{} decree-law conversions and \NValLapsedOurs{} lapsed decrees, as in the official figures. We discover the de facto process (how bills actually move, as recorded in the data), check it against a de jure model (the process as the Constitution prescribes it) and nine constitutional rules, and study performance, the shuttle between the chambers (\emph{navetta}) and the determinants of enactment. Since the XIX legislature is still running, outcomes, times and the shuttle are measured on the two closed legislatures. The constitutional rules are almost never broken: \NDejureFittingTraces\% of the closed cases fit the de jure model, and most of the deviations come from bills merged into other bills. Delays and failures happen before the formal procedure even starts: of the bills first presented in the Chamber, only \NFunnelParliamentIsLaw\% of those introduced by members of Parliament become law, against \NFunnelGovernmentIsLaw\% of government bills. \NLawsTwoReadingsPct\% of the laws go through each chamber only once, and \NDlDaySixZeroPct\% of the decree-law conversions are published on the 60th day after the presentation of the conversion bill, the last one allowed.
 \end{abstract}
 
 % =====================================================================
 \section{Introduction}\label{sec:intro}
-Every Italian law follows a path set by the Constitution: a bill is presented, examined by a committee and by the floor of one chamber, transmitted to the other chamber, and enacted only when both chambers have approved the same text. The path is short on paper. In practice it can take years, most bills never complete it, and a large share of the laws are conversions of decree-laws adopted by the Government, which Parliament must approve within 60 days. Official reports describe it with statistics on single stages~\cite{camera18}; we wanted to see it as a process, from the first event of a bill to the last.
+Every Italian law follows a path set by the Constitution: a bill is presented, examined by a committee and by the floor of one chamber, transmitted to the other chamber, and enacted only when both chambers have approved the same text. The path is short on paper. In practice it can take years, most bills never complete it, and a large share of the laws are conversions of decree-laws. A decree-law is a second way to make law: an urgent act adopted by the Government, which takes effect at once and lapses unless Parliament converts it into law within 60 days. Official reports describe it with statistics on single stages~\cite{camera18}; we wanted to see it as a process, from the first event of a bill to the last.
 
 The project follows the PM\textsuperscript{2} methodology seen in class \lec{8}{4}: we frame the problem, collect and prepare the data, analyse it with discovery, conformance and enhancement techniques, and interpret the results against official sources. Our contributions are:
 \begin{enumerate}
@@ -78,7 +78,7 @@ References such as \lec{7}{51} point to the slides of the PODS lectures (lecture
 % =====================================================================
 \section{Context: domain and data}\label{sec:data}
 \subsection{The legislative process de jure}
-Italy has a \emph{perfectly symmetric} bicameral Parliament: the Chamber of Deputies (\C) and the Senate (\Sn) have the same powers and a law needs the approval of the identical text by both (art.~70). A bill may be presented by the Government, by members of Parliament, by the regional councils, by the National Council for Economics and Labour (CNEL) or by 50{,}000 voters (art.~71). In each chamber it is first examined by a committee and then by the floor (art.~72(1)); a committee can also approve it directly in a \emph{deliberating seat}, except for constitutional, electoral, delegation, ratification and budget bills (art.~72(3--4)). If the second chamber amends the text, it goes back to the first one, and so on (the \emph{navetta}). The President promulgates the law within one month and it is then published in the Official Gazette (art.~73). Decree-laws adopted by the Government must be presented for conversion on the day they are published and lapse if they are not converted within 60 days (art.~77). Constitutional laws need two deliberations per chamber at least three months apart (art.~138)~\cite{const}. \Cref{fig:dejure} summarises these rules.
+Italy has a \emph{perfectly symmetric} bicameral Parliament: the Chamber of Deputies (\C) and the Senate (\Sn) have the same powers and a law needs the approval of the identical text by both (art.~70). A bill may be presented by the Government, by members of Parliament, by the regional councils, by the National Council for Economics and Labour (CNEL) or by 50{,}000 voters (art.~71). In each chamber it is first examined by a committee and then by the floor (art.~72(1)); each passage of a bill through one chamber is called a \emph{reading}. A committee can also approve it directly in a \emph{deliberating seat}, except for constitutional, electoral, delegation, ratification and budget bills (art.~72(3--4)). If the second chamber amends the text, it goes back to the first one, and so on (the \emph{navetta}). The President promulgates the law within one month and it is then published in the Official Gazette (art.~73). Decree-laws adopted by the Government must be presented for conversion on the day they are published and lapse if they are not converted within 60 days (art.~77). Constitutional laws need two deliberations per chamber at least three months apart (art.~138)~\cite{const}. \Cref{fig:dejure} summarises these rules.
 
 \begin{figure}[H]
 \centering
@@ -122,14 +122,14 @@ Italy has a \emph{perfectly symmetric} bicameral Parliament: the Chamber of Depu
 \subsection{Data collection and event-log construction}\label{sec:collection}
 To make each step concrete, we use a running example throughout this subsection and the next: Law 56/2014 on metropolitan cities and provinces (the ``Delrio law''), presented by the Government in the Chamber as \texttt{C.1542}, amended by the Senate as \texttt{S.1212} and finally approved by the Chamber as \texttt{C.1542-B}. Only the example on merged bills uses a different law.
 
-\paragraph{Sources.} Both chambers publish their data as linked data (RDF), where every fact is a triple \emph{subject -- predicate -- object}. The Chamber offers its data both through a SPARQL endpoint and as downloadable RDF dumps, released under the CC BY-SA 4.0 licence. We would have used the endpoint, as for the Senate, but it returned server errors on the day we retrieved the data, so we downloaded the four dumps: bills (\texttt{atto}), states of the procedure (\texttt{statoIter}), committee assignments (\texttt{assegnazione}) and transmissions between the chambers (\texttt{trasmissione}). For the Senate we wrote an extractor for its SPARQL endpoint. The endpoint returns at most 10{,}000 rows per query and gives no warning when it truncates a result. The bills stay below this cap (at most 8{,}004 per legislature), so we downloaded them with one query per legislature; the committee assignments exceed it (up to 44{,}819), so we downloaded them one month at a time. For both, a second query counts the rows that exist, and we checked that the counts match what we downloaded; the extractor also stops if any query returns exactly 10{,}000 rows. \Cref{tab:ex-sources} shows what the two sources say about our example. The Chamber gives one record per state of the procedure, with its date; the Senate gives one row per reading with only its latest state. The scope is legislatures XVII (2013--2018), XVIII (2018--2022) and XIX (from October 2022, data retrieved on 3 November 2026).
+\paragraph{Sources.} Both chambers publish their data as linked data (RDF), where every fact is a triple \emph{subject -- predicate -- object}. The Chamber offers its data both through a SPARQL endpoint and as downloadable RDF dumps, released under the CC BY-SA 4.0 licence. We would have used the endpoint, as for the Senate, but it returned server errors on the day we retrieved the data, so we downloaded the four dumps: bills (\texttt{atto}), states of the procedure (\texttt{statoIter}), committee assignments (\texttt{assegnazione}) and transmissions between the chambers (\texttt{trasmissione}). A state, an assignment or a transmission does not name its bill: the bill points to it through triples such as \texttt{ocd:rif\_statoIter}, and we follow these pointers to join the four dumps, like a join on keys (\Cref{tab:ex-sources}a). For the Senate we wrote an extractor for its SPARQL endpoint. The endpoint returns at most 10{,}000 rows per query and gives no warning when it truncates a result. The bills stay below this cap (at most 8{,}004 per legislature), so we downloaded them with one query per legislature; the committee assignments exceed it (up to 44{,}819), so we downloaded them one month at a time. For both, a second query counts the rows that exist, and we checked that the counts match what we downloaded; the extractor also stops if any query returns exactly 10{,}000 rows. In the rest of the report we name the sources after these files: \emph{Chamber bills} (\texttt{atto}), \emph{Chamber states} (\texttt{statoIter}), \emph{Chamber assignments} (\texttt{assegnazione}) and \emph{Chamber transmissions} (\texttt{trasmissione}); for the Senate, \emph{Senate readings} (\texttt{ddl.csv}, one row per reading) and \emph{Senate assignments} (\texttt{assegnazioni.csv}). \Cref{tab:ex-sources} shows what the two sources say about our example. The Chamber gives one record per state of the procedure, with its date; the Senate gives one row per reading with only its latest state. The scope is legislatures XVII (2013--2018), XVIII (2018--2022) and XIX (from October 2022, data retrieved on 3 November 2026).
 
 \begin{table}[H]
 \centering\scriptsize
-\caption{The raw data of Law 56/2014. (a) A few of the Chamber triples (prefixes shortened). (b) The Senate rows of the same iter.}
+\caption{The raw data of Law 56/2014. (a) A few of the Chamber triples (prefixes shortened); the \texttt{rif\_} triples of the bill point to records of the other dumps. (b) The Senate rows of the same iter.}
 \label{tab:ex-sources}
 \begin{subtable}{\textwidth}\centering
-\caption{Chamber of Deputies, RDF dump}
+\caption{Chamber of Deputies, RDF dumps: Chamber bills (\ex{ac17\_\dots}), Chamber states (\ex{si17\_\dots}) and Chamber assignments (\ex{a17\_\dots})}
 \begin{tabular}{@{}lll@{}}
 \toprule
 Subject & Predicate & Object \\
@@ -145,7 +145,7 @@ Subject & Predicate & Object \\
 \end{tabular}
 \end{subtable}\\[3pt]
 \begin{subtable}{\textwidth}\centering
-\caption{Senate, SPARQL extraction (\texttt{ddl.csv}, selected columns)}
+\caption{Senate readings, SPARQL extraction (\texttt{ddl.csv}, selected columns)}
 \begin{tabular}{@{}llllllll@{}}
 \toprule
 \ex{idDdl} & \ex{ramo} & \ex{fase} & \ex{presentatoTrasmesso} & \ex{dataPresentazione} & \ex{statoDdl} & \ex{dataStatoDdl} & \ex{progressivoIter} \\
@@ -158,26 +158,26 @@ Subject & Predicate & Object \\
 \end{subtable}
 \end{table}
 
-\paragraph{Case notion.} Choosing the case is the first modelling decision \lec{8}{11}. A bill changes identifier at every passage, as in \Cref{tab:ex-sources}(b). We take as case the \emph{iter}, i.e.\ all the readings of the same text in both chambers, using the Senate identifier \texttt{idDdl}, which groups them. The Senate file lists the Chamber readings too, so each Chamber bill is attached to its iter through the pair (legislature, bill number), as in \Cref{tab:ex-link}. \NCleanCameraAttiMatched{} of the \NNCameraAtti{} Chamber bills were attached. The other \NNCameraUnmatched{} (0.8\%) all have composite numbers (\texttt{-B}, \texttt{-bis}), but other bills with composite numbers were attached, so the number alone does not explain the failure: for these bills the Senate file has no reading with the matching number, and we leave them out. The resulting log has \NNCases{} cases. A case starts with the presentation of the bill and ends with its last event: the publication of the law, a terminal state (withdrawn, absorbed, rejected, lapsed decree, returned to the Government, \dots) or the end of the legislature. The XIX legislature, the current one, was still running when we retrieved the data, so \NNPending{} of its bills are still pending.
+\paragraph{Case notion.} Choosing the case is the first modelling decision \lec{8}{11}. A bill changes identifier at every passage, as in \Cref{tab:ex-sources}(b). We take as case the \emph{iter}, i.e.\ all the readings of the same text in both chambers, using the Senate identifier \texttt{idDdl}, which groups them. The Senate readings file lists the Chamber readings too, so each Chamber bill is attached to its iter through the pair (legislature, bill number), as in \Cref{tab:ex-link}. \NCleanCameraAttiMatched{} of the \NNCameraAtti{} Chamber bills were attached. The other \NNCameraUnmatched{} (0.8\%) all have composite numbers (\texttt{-B}, \texttt{-bis}), but other bills with composite numbers were attached, so the number alone does not explain the failure: for these bills the Senate readings file has no row with the matching number, and we leave them out. The resulting log has \NNCases{} cases. A case starts with the presentation of the bill and ends with its last event: the publication of the law, a terminal state (withdrawn, absorbed, rejected, lapsed decree, returned to the Government, \dots) or the end of the legislature. The XIX legislature, the current one, was still running when we retrieved the data, so \NNPending{} of its bills are still pending.
 
 \begin{table}[H]
 \centering\scriptsize
-\caption{Linkage of the example: each Chamber reading listed in the Senate file is matched to the Chamber bill with the same legislature and number; the Chamber events then join the iter.}
+\caption{Linkage of the example: each Chamber reading listed in the Senate readings file is matched to the Chamber bill with the same legislature and number; the Chamber events then join the iter.}
 \label{tab:ex-link}
-\begin{tabular}{@{}lllll@{}}
+\begin{tabularx}{\textwidth}{@{}llll>{\raggedright\arraybackslash}X@{}}
 \toprule
 Senate row (\texttt{idDdl}, \texttt{fase}) & Key (legislature, number) & Chamber bill & Reading & Events taken from \\
 \midrule
-\ex{38775, C.1542} & \ex{(17, 1542)} & \ex{ac17\_1542} & 1 (\C) & Chamber dump: states, assignment, transmission \\
-\ex{38775, S.1212} & -- & -- & 2 (\Sn) & Senate file: presentation, latest state, assignments \\
-\ex{38775, C.1542-B} & \ex{(17, 1542-B)} & \ex{ac17\_1542-B} & 3 (\C) & Chamber dump: states, assignment, law record \\
+\ex{38775, C.1542} & \ex{(17, 1542)} & \ex{ac17\_1542} & 1 (\C) & Chamber states and assignments \\
+\ex{38775, S.1212} & -- & -- & 2 (\Sn) & Senate readings (presentation, latest state), Senate assignments \\
+\ex{38775, C.1542-B} & \ex{(17, 1542-B)} & \ex{ac17\_1542-B} & 3 (\C) & Chamber states and assignments; law record (Chamber bills, description) \\
 \midrule
 \multicolumn{5}{@{}l}{Case \ex{L17\_iter38775}: 3 readings, \C$\rightarrow$\Sn$\rightarrow$\C, 17 events in the main log, from presentation (20 Aug 2013) to the Gazette (7 Apr 2014).}\\
 \bottomrule
-\end{tabular}
+\end{tabularx}
 \end{table}
 
-\paragraph{Activities and translation.} The sources use \NNLabelsCameraStates{} Chamber states and \NNLabelsSenateStates{} Senate states written in Italian administrative shorthand (e.g.\ \emph{``appr.\ con modificaz''}). Following the relabelling advice of \lec{8}{14}, we kept the original label in a column and added two English levels: a literal translation and a stage-level activity prefixed by the chamber, \NNActivitiesMain{} activities in the main log. For the conformance analysis we use a third, chamber-agnostic level with \NMacroActivities{} activities, which drops the prefix and merges examination, report and referral back to the committee into a single committee stage. \Cref{tab:ex-labels} shows the three levels on the example.
+\paragraph{Activities and translation.} The sources use \NNLabelsCameraStates{} Chamber states and \NNLabelsSenateStates{} Senate states written in Italian administrative shorthand (e.g.\ \emph{``appr.\ con modificaz''}). Following the relabelling advice of \lec{8}{14}, we kept the original label in a column and added two English levels: a literal translation and a stage-level activity prefixed by the chamber, \NNActivitiesMain{} activities in the main log. For the conformance analysis we use a third, chamber-agnostic level with \NMacroActivities{} activities, which drops the prefix and merges examination, report and referral back to the committee into a single committee stage. \Cref{tab:ex-labels} shows the three levels on the example. Each event also keeps, in the column \texttt{source}, the file it comes from (e.g.\ \texttt{camera/statoIter} for a Chamber state, \texttt{senato/statoDdl} for the latest state of a Senate reading).
 
 \begin{table}[H]
 \centering\scriptsize
@@ -187,14 +187,14 @@ Senate row (\texttt{idDdl}, \texttt{fase}) & Key (legislature, number) & Chamber
 \toprule
 Original label (source) & Literal translation & Activity (main log) & Chamber-agnostic activity \\
 \midrule
-\ex{Da assegnare} (\C\ states, 2013-08-20) & Awaiting assignment to a committee & \textsf{C: Bill presented} & Bill presented \\
-\ex{Assegnazione in Commissione (sede Referente)} & Assigned to committee (referente seat) & \textsf{C: Committee referral} & Committee referral \\
-\ex{In corso di esame in Commissione} & Under examination in committee & \textsf{C: Committee examination} & Committee stage \\
-\ex{Approvato, segue Navette} & Approved, shuttle to the other chamber follows & \textsf{C: Approved, sent to Senate} & Approved and transmitted \\
-\ex{Presa in carico (trasmesso)} (\Sn\ file) & Received from the Chamber & \textsf{S: Received from Chamber} & Received by other chamber \\
-\ex{Stato: appr. con modificaz} (\Sn\ file) & Approved with amendments, transmitted to the Chamber & \textsf{S: Approved, sent to Chamber} & Approved and transmitted \\
-\ex{Approvato definitivamente, non ancora pubblicato} & Finally approved, not yet published & \textsf{C: Final approval} & Final approval \\
-\ex{Legge 56 del 7 aprile 2014 \dots} (\C\ description) & Law no.\ 56 promulgated & \textsf{Law promulgated} & Promulgation \\
+\ex{Da assegnare} (Chamber states, 2013-08-20) & Awaiting assignment to a committee & \textsf{C: Bill presented} & Bill presented \\
+\ex{Assegnazione in Commissione (sede Referente)} (Chamber assignments) & Assigned to committee (referente seat) & \textsf{C: Committee referral} & Committee referral \\
+\ex{In corso di esame in Commissione} (Chamber states) & Under examination in committee & \textsf{C: Committee examination} & Committee stage \\
+\ex{Approvato, segue Navette} (Chamber states) & Approved, shuttle to the other chamber follows & \textsf{C: Approved, sent to Senate} & Approved and transmitted \\
+\ex{Presa in carico (trasmesso)} (Senate readings) & Received from the Chamber & \textsf{S: Received from Chamber} & Received by other chamber \\
+\ex{Stato: appr. con modificaz} (Senate readings) & Approved with amendments, transmitted to the Chamber & \textsf{S: Approved, sent to Chamber} & Approved and transmitted \\
+\ex{Approvato definitivamente, non ancora pubblicato} (Chamber states) & Finally approved, not yet published & \textsf{C: Final approval} & Final approval \\
+\ex{Legge 56 del 7 aprile 2014 \dots} (Chamber bills, description) & Law no.\ 56 promulgated & \textsf{Law promulgated} & Promulgation \\
 \bottomrule
 \end{tabularx}
 \end{table}
@@ -208,18 +208,18 @@ The raw events (\NCleanEventsRaw{}) needed several repairs before mining. For ea
 \centering\scriptsize
 \caption{The same referral in two Chamber records (Law 56/2014): before and after cleaning.}
 \label{tab:ex-dup}
-\begin{tabular}{@{}llllll@{}}
+\begin{tabularx}{\textwidth}{@{}ll>{\raggedright}X>{\raggedright}p{2.6cm}>{\raggedright}p{2.6cm}>{\raggedright\arraybackslash}p{2.7cm}@{}}
 \toprule
  & Date & Original label & Source & Committee & Activity \\
 \midrule
-\rowcolor{drop} before & 2013-09-05 & \ex{Assegnato} & \C\ states & -- & \textsf{C: Committee referral} \\
-\rowcolor{drop} before & 2013-09-05 & \ex{Assegnazione in Commissione (sede Referente)} & \C\ assignments & I (Constitutional Affairs) & \textsf{C: Committee referral} \\
-\rowcolor{keep} after & 2013-09-05 & \ex{Assegnazione in Commissione (sede Referente)} & \C\ assignments & I (Constitutional Affairs) & \textsf{C: Committee referral} \\
+\rowcolor{drop} before & 2013-09-05 & \ex{Assegnato} & Chamber states (\texttt{statoIter}) & -- & \textsf{C: Committee referral} \\
+\rowcolor{drop} before & 2013-09-05 & \ex{Assegnazione in Commissione (sede Referente)} & Chamber assignments (\texttt{assegnazione}) & I (Constitutional Affairs) & \textsf{C: Committee referral} \\
+\rowcolor{keep} after & 2013-09-05 & \ex{Assegnazione in Commissione (sede Referente)} & Chamber assignments (\texttt{assegnazione}) & I (Constitutional Affairs) & \textsf{C: Committee referral} \\
 \bottomrule
-\end{tabular}
+\end{tabularx}
 \end{table}
 
-\paragraph{Order of readings and of same-day events.} The Senate field that numbers the readings of an iter (\texttt{progressivoIter}) falls back to 1 for \NCleanSenateReadingOrder{} later readings, e.g.\ readings transmitted years after the first one; we therefore renumber the readings by presentation date. Timestamps are days, and events of the same law often share a date: \NTiesLawsPct\% of the laws have at least two events on the same day (\NTiesCasesPct\% of all cases, which are mostly short). In the example, on 1 April 2014 the Chamber records both the start and the end of the committee examination. Each event belongs to a reading, i.e.\ one passage of the bill in a chamber (1, 2, 3, \dots\ within the case). We order same-day events first by reading, so that an approval in one chamber comes before the reception in the other, and then, within a reading, by a stage rank (presentation $<$ referral $<$ examination $<$ report $<$ floor $<$ approval), the ``known ordering'' repair of \lec{8}{12}.
+\paragraph{Order of readings and of same-day events.} The Senate field that numbers the readings of an iter (\texttt{progressivoIter}) falls back to 1 for \NCleanSenateReadingOrder{} later readings, e.g.\ readings transmitted years after the first one; we therefore renumber the readings by presentation date. Timestamps are days, and events of the same law often share a date: \NTiesLawsPct\% of the laws have at least two events on the same day (\NTiesCasesPct\% of all cases, which are mostly short). In the example, on 1 April 2014 the Chamber records both the start and the end of the committee examination. Each event belongs to a reading, numbered 1, 2, 3, \dots\ within the case. We order same-day events first by reading, so that an approval in one chamber comes before the reception in the other, and then, within a reading, by a stage rank (presentation $<$ referral $<$ examination $<$ report $<$ floor $<$ approval), the ``known ordering'' repair of \lec{8}{12}.
 
 \paragraph{Promulgation and publication.} The Chamber closes an enacted bill with a state such as \emph{``Approvato definitivamente. Legge''}, whose date is not the date of the law. The real dates are in the description of the bill (last row of \Cref{tab:ex-sources}a). We replaced \NCleanLawStatusReplaced{} such states with two events, \textsf{Law promulgated} and \textsf{Published in Official Gazette}, dated from the description. One description had a promulgation date later than the Gazette date because of a typo in the year, which we repaired. \NLawsNoGazette{} laws have no law record in the data and end with the final approval.
 
@@ -249,7 +249,7 @@ The raw events (\NCleanEventsRaw{}) needed several repairs before mining. For ea
 
 \begin{table}[H]
 \centering\small
-\caption{The event log per legislature (main log; consultative opinions excluded). Government-initiative cases: the initiative of a bill is known only from the Chamber data, so it is unknown for the \NShareInitiativeUnknown\% of the cases presented in the Senate that never reached the Chamber; the count is therefore a lower bound. Decree-law conversion bills: a case is the bill that converts a decree, not the decree itself; when the Government withdraws the bill from one chamber and presents it again in the other, the same decree gives two cases (hence \NDlXviiiN{} bills in the XVIII against the 146 decrees of the official report). $^{*}$Enactment rate of the XIX (and hence of All): the legislature is still running and its \NNPending{} open bills are in the denominator, so the rate is not comparable with XVII and XVIII. Among the XIX cases already closed it is \NLawRateXixClosed\%, but this overestimates it, because fast cases (decree-laws, government bills) close first.}
+\caption{The event log per legislature (main log; consultative opinions excluded). Government-initiative cases: the initiative of a bill is known only from the Chamber bills, so it is unknown for the \NShareInitiativeUnknown\% of the cases presented in the Senate that never reached the Chamber; the count is therefore a lower bound. Decree-law conversion bills: a case is the bill that converts a decree, not the decree itself; when the Government withdraws the bill from one chamber and presents it again in the other, the same decree gives two cases (hence \NDlXviiiN{} bills in the XVIII against the 146 decrees of the official report). $^{*}$Enactment rate of the XIX (and hence of All): the legislature is still running and its \NNPending{} open bills are in the denominator, so the rate is not comparable with XVII and XVIII. Among the XIX cases already closed it is \NLawRateXixClosed\%, but this overestimates it, because fast cases (decree-laws, government bills) close first.}
 \label{tab:stats}
 \input{tables/log_stats.tex}
 \end{table}
@@ -260,6 +260,37 @@ The raw events (\NCleanEventsRaw{}) needed several repairs before mining. For ea
 \caption{(a) Dotted chart \lec{10}{11} of the enacted laws: each row is a law, each dot an event. A law is always enacted in the legislature in which it starts, so each legislature forms a separate block; in XVII and XVIII few laws start in the last months, while the XIX block is cut at the retrieval date. (b) Events per month: each legislature opens with a wave of new bills.}
 \label{fig:dotted}
 \end{figure}
+
+\paragraph{The final log on the example.} To conclude the preparation, \Cref{tab:ex-final} shows the 17 events of Law 56/2014 in the main log, in the format used by every analysis that follows. The whole main log has \NNEventsMain{} such events for \NNCases{} cases, with \NNActivitiesMain{} activities (\Cref{tab:stats}).
+
+\begin{table}[H]
+\centering\scriptsize
+\caption{The final main log for case \ex{L17\_iter38775} (Law 56/2014), main columns. Chamber \textsf{P} marks the two events of the law (President and Gazette), which follow the last reading (reading 3.9 and 3.95 only order them after it). Committee: \ex{C-I} is the I Committee of the Chamber, \ex{S-1} the 1st of the Senate (both Constitutional Affairs). The 12 consultative opinions of 3 January 2014 are not in the main log.}
+\label{tab:ex-final}
+\begin{tabular}{@{}rlllrll@{}}
+\toprule
+\# & Timestamp & Activity & Chamber & Reading & Committee / resource & Source \\
+\midrule
+1 & 2013-08-20 & \textsf{C: Bill presented} & C & 1 & -- & \texttt{camera/statoIter} \\
+2 & 2013-09-05 & \textsf{C: Committee referral} & C & 1 & C-I & \texttt{camera/assegnazione} \\
+3 & 2013-10-09 & \textsf{C: Committee examination} & C & 1 & -- & \texttt{camera/statoIter} \\
+4 & 2013-11-28 & \textsf{C: Committee report} & C & 1 & -- & \texttt{camera/statoIter} \\
+5 & 2013-12-02 & \textsf{C: Floor debate} & C & 1 & -- & \texttt{camera/statoIter} \\
+6 & 2013-12-21 & \textsf{C: Approved, sent to Senate} & C & 1 & -- & \texttt{camera/statoIter} \\
+7 & 2013-12-27 & \textsf{S: Received from Chamber} & S & 2 & -- & \texttt{senato/ddl} \\
+8 & 2014-01-03 & \textsf{S: Committee referral} & S & 2 & S-1 & \texttt{senato/assegnazioni} \\
+9 & 2014-03-26 & \textsf{S: Approved, sent to Chamber} & S & 2 & -- & \texttt{senato/statoDdl} \\
+10 & 2014-03-27 & \textsf{C: Received from Senate} & C & 3 & -- & \texttt{camera/statoIter} \\
+11 & 2014-03-27 & \textsf{C: Committee referral} & C & 3 & C-I & \texttt{camera/assegnazione} \\
+12 & 2014-04-01 & \textsf{C: Committee examination} & C & 3 & -- & \texttt{camera/statoIter} \\
+13 & 2014-04-01 & \textsf{C: Committee report} & C & 3 & -- & \texttt{camera/statoIter} \\
+14 & 2014-04-02 & \textsf{C: Floor debate} & C & 3 & -- & \texttt{camera/statoIter} \\
+15 & 2014-04-03 & \textsf{C: Final approval} & C & 3 & -- & \texttt{camera/statoIter} \\
+16 & 2014-04-07 & \textsf{Law promulgated} & P & 3.9 & President & \texttt{camera/atto.description} \\
+17 & 2014-04-07 & \textsf{Published in Official Gazette} & P & 3.95 & Official Gazette & \texttt{camera/atto.description} \\
+\bottomrule
+\end{tabular}
+\end{table}
 
 % =====================================================================
 \section{Problem description}\label{sec:problem}
@@ -287,7 +318,18 @@ R &= \circlearrowleft\!\big(\rightarrow(\textsf{Referral},\ \times(\tau,\textsf{
 \end{align*}
 where $R$ is a reading, $H$ a transmission, $L$ any number of further readings and $E$ the way a bill leaves the process without becoming law: an exclusive choice among the terminal activities recorded in the data (withdrawn, absorbed, rejected, decree-law lapsed, returned to the Government, split off, inadmissible, removed from the agenda) and a silent step $\tau$ for the bills that lapse at the end of the legislature, which leave no final event in the data. The model is deliberately more permissive than \Cref{fig:dejure}. Examination and floor are optional in every reading, because the Senate data record only the referral and the final state of a reading and a committee in deliberating seat skips the floor: a reading made of a referral followed directly by an approval therefore fits. A referral, instead, is required, as art.~72(1) demands. The model does not check which bills may use the deliberating seat, nor that the chambers alternate; rules R3 and R8 below do. The complete tree converts into a sound workflow net with \NDejurePlaces{} places and \NDejureTransitions{} transitions, of which \NDejureVisible{} are visible: the reading and the transmission are repeated in several places of the tree. With such duplicate labels and many silent transitions token replay is not reliable \lec{7}{39}, so we use alignments \lec{7}{52} for fitness and the aggregated deviations, and alignment-based precision \lec{7}{80}. A control-flow model cannot express deadlines, so we also check nine rules directly on the log \lec{7}{14}, including temporal rules, which belong to the time perspective of multi-perspective conformance \lec{11}{4}.
 
-\paragraph{Performance, shuttle and outcome.} Waiting times are measured between consecutive stages of a reading of the Chamber (medians in days); the Senate data do not have the intermediate stages. The event log has one row per event; to study the shuttle we also build a table with one row per reading, i.e.\ per passage of a bill in a chamber, with its start, end, duration and outcome. In the running example the 17 events become three readings (Chamber, 123 days; Senate, with amendments, 89 days; Chamber, final approval, 7 days). From this table we count the readings of each law, compare the length of first and second readings and measure the time between the chambers. For RQ6 we follow outcome-oriented predictive monitoring \lec{10}{13}: a classifier predicts whether a case will become law from information available at the first committee referral: initiative, bill type, ratification and delegation flags from the title, co-sponsors, timing in the legislature and delay of the referral. Bills never referred keep a placeholder delay of 999 days, which tells the model that no referral happened. The committee is not a feature: the Chamber data name it almost only for bills that were later examined, so it would reveal the future. We use a depth-limited decision tree, whose rules can be read, which is decision mining applied to the outcome \lec{9}{32}, and a logistic regression as comparison. We evaluate with 5-fold cross-validation on XVII--XVIII and with a temporal split (train XVII, test XVIII), which checks whether a model trained on one legislature still works on the next.
+\paragraph{Performance (RQ3).} We measure waiting times between consecutive stages of a reading (referral, examination, report, floor, approval) and report medians in days. We do this only for the Chamber, because the Senate data have no intermediate stages.
+
+\paragraph{The shuttle (RQ4).} The event log has one row per event. To study the shuttle we also build a table with one row per reading, with its start, end, duration and outcome. In the running example the 17 events become three readings: Chamber, 123 days; Senate, with amendments, 89 days; Chamber, final approval, 7 days. From this table we count the readings of each law, compare the length of first and second readings, and measure the time between the chambers.
+
+\paragraph{Which bills become law (RQ6).} We follow outcome-oriented predictive monitoring \lec{10}{13}: a classifier predicts whether a case will become law, using only what is known when the bill is first referred to a committee.
+\begin{itemize}[nosep]
+\item \emph{Features:} initiative, bill type, ratification and delegation flags from the title, co-sponsors, timing in the legislature, and the days between presentation and the first referral.
+\item \emph{Bills never referred:} for them the number of days to the referral does not exist. We keep these bills and give them the value 999, far above any real delay, so the model can tell them apart from bills that were referred.
+\item \emph{Left out on purpose:} the committee. The Chamber assignments name it almost only for bills that were later examined, so it would reveal the future.
+\item \emph{Models:} a depth-limited decision tree, whose rules can be read (decision mining applied to the outcome \lec{9}{32}), and a logistic regression as comparison.
+\item \emph{Evaluation:} 5-fold cross-validation on XVII--XVIII, and a temporal split (train on XVII, test on XVIII) to check that a model trained on one legislature still works on the next.
+\end{itemize}
 
 % =====================================================================
 \section{Results}\label{sec:results}
