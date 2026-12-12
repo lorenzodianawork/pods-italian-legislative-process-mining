@@ -107,26 +107,64 @@ pres.addSection({ title: "Domain, data and method (Lorenzo)" });
 s = pres.addSlide({ masterName: "CONTENT", sectionTitle: "Domain, data and method (Lorenzo)" });
 s.addText("One text, approved by both chambers", { placeholder: "title" });
 speaker(s, "Lorenzo");
-// first chamber row
-const y1 = 1.3, y2 = 2.3, sw = 1.45, gap = 0.28, x0 = 0.5;
-["Presented", "Committee", "Floor vote"].forEach((t, i) => step(s, x0 + i * (sw + gap), y1, sw, t, C.accent1));
-["Received", "Committee", "Floor vote"].forEach((t, i) => step(s, x0 + i * (sw + gap), y2, sw, t, C.accent2));
-for (let i = 0; i < 2; i++) { arrow(s, x0 + (i + 1) * sw + i * gap, y1 + 0.275, x0 + (i + 1) * (sw + gap), y1 + 0.275); arrow(s, x0 + (i + 1) * sw + i * gap, y2 + 0.275, x0 + (i + 1) * (sw + gap), y2 + 0.275); }
-const xEnd = x0 + 3 * sw + 2 * gap; // 5.41
-arrow(s, xEnd - sw / 2, y1 + 0.55, xEnd - sw / 2, y2 - 0.02, "6B7280");
-text(s, "approved", { x: xEnd - sw / 2 + 0.08, y: y1 + 0.58, w: 1.0, h: 0.2, fontSize: 10, color: C.accent6 });
-step(s, 6.0, y2, 1.15, "Final approval", C.accent3);
-step(s, 7.33, y2, 1.15, "Promulgation", C.accent3);
-step(s, 8.66, y2, 0.84, "Gazette", C.accent3);
-arrow(s, xEnd, y2 + 0.275, 6.0, y2 + 0.275); arrow(s, 7.15, y2 + 0.275, 7.33, y2 + 0.275); arrow(s, 8.48, y2 + 0.275, 8.66, y2 + 0.275);
-text(s, "same text", { x: xEnd + 0.02, y: y2 + 0.02, w: 0.6, h: 0.2, fontSize: 9, color: C.accent6 });
-// navetta loop
-s.addShape(pres.shapes.LINE, { x: x0 + 0.4, y: y2 + 0.55, w: 0.001, h: 0.35, line: { color: C.accent2, width: 1.5, dashType: "dash" } });
-s.addShape(pres.shapes.LINE, { x: x0 + 0.4, y: y2 + 0.9, w: xEnd - x0 - 1.1, h: 0.001, line: { color: C.accent2, width: 1.5, dashType: "dash" } });
-s.addShape(pres.shapes.LINE, { x: xEnd - 0.7, y: y2 + 0.55, w: 0.001, h: 0.35, flipV: true, line: { color: C.accent2, width: 1.5, dashType: "dash", endArrowType: "triangle" } });
-text(s, "amended → goes back to the other chamber (navetta)", { x: x0 + 0.55, y: y2 + 0.95, w: 4.2, h: 0.25, fontSize: 11, color: C.accent2, italic: true });
-text(s, "Chamber of Deputies or Senate: the first chamber (blue) can be either", { x: 0.5, y: 1.0, w: 6, h: 0.25, fontSize: 11, color: C.accent6 });
-text(s, "Decree-laws: adopted by the Government, must be converted within 60 days", { x: 6.0, y: y2 + 0.75, w: 3.5, h: 0.5, fontSize: 11, color: C.accent5, bold: true });
+// de jure diagram (simplified Figure 1 of the report): chamber A (blue), chamber B (red), law (green)
+function seg(x1, y1, x2, y2, col, dash, head) {
+  s.addShape(pres.shapes.LINE, {
+    x: Math.min(x1, x2), y: Math.min(y1, y2), w: Math.abs(x2 - x1) || 0.001, h: Math.abs(y2 - y1) || 0.001,
+    flipH: x2 < x1, flipV: y2 < y1,
+    line: Object.assign({ color: col || "6B7280", width: 1.5, dashType: dash || "solid" }, head ? { endArrowType: "triangle" } : {}),
+  });
+}
+function node(x, y, w, label, col) {
+  s.addText(label, {
+    x, y, w, h: 0.5, shape: pres.shapes.ROUNDED_RECTANGLE, rectRadius: 0.08, fill: { color: col }, color: C.background1,
+    fontSize: 9, bold: true, align: "center", valign: "middle", margin: 2, isTextBox: true, objectName: "step",
+  });
+}
+function xor(cx, cy) {
+  s.addText("\u00D7", {
+    x: cx - 0.16, y: cy - 0.16, w: 0.32, h: 0.32, shape: pres.shapes.DIAMOND, fill: { color: C.background1 },
+    line: { color: "6B7280", width: 1.25 }, color: C.text1, fontSize: 10, bold: true, align: "center", valign: "middle",
+    margin: 0, isTextBox: true, objectName: "choice",
+  });
+}
+const yA = 1.35, yB = 2.55, bw = 1.2, bg = 0.2, bx0 = 0.5;
+const bxs = [0, 1, 2, 3].map((i) => bx0 + i * (bw + bg));        // 0.5, 1.9, 3.3, 4.7
+const xdc = bxs[3] + bw + 0.15 + 0.16;                          // centre of the choice diamonds (6.21)
+text(s, [
+  { text: "Chamber A (blue): where the bill is presented, Chamber or Senate", options: { color: C.accent1, bold: true } },
+  { text: "   \u00B7   ", options: { color: C.accent6 } },
+  { text: "Chamber B (red): the other one", options: { color: C.accent2, bold: true } },
+], { x: 0.5, y: 0.98, w: 8.9, h: 0.25, fontSize: 10 });
+["Bill presented", "Committee referral", "Committee examination", "Floor debate and vote"].forEach((t, i) => node(bxs[i], yA, bw, t, C.accent1));
+["Received by the other chamber", "Committee referral", "Committee examination", "Floor debate and vote"].forEach((t, i) => node(bxs[i], yB, bw, t, C.accent2));
+for (let i = 0; i < 3; i++) { seg(bxs[i] + bw, yA + 0.25, bxs[i + 1], yA + 0.25, null, null, true); seg(bxs[i] + bw, yB + 0.25, bxs[i + 1], yB + 0.25, null, null, true); }
+seg(bxs[3] + bw, yA + 0.25, xdc - 0.16, yA + 0.25, null, null, true);
+seg(bxs[3] + bw, yB + 0.25, xdc - 0.16, yB + 0.25, null, null, true);
+xor(xdc, yA + 0.25); xor(xdc, yB + 0.25);
+// approved in A: sent to chamber B
+seg(xdc, yA + 0.41, xdc, 2.2, "6B7280"); seg(xdc, 2.2, bxs[0] + bw / 2, 2.2, "6B7280"); seg(bxs[0] + bw / 2, 2.2, bxs[0] + bw / 2, yB, "6B7280", null, true);
+text(s, "approved: sent to the other chamber", { x: 1.3, y: 1.95, w: 3.2, h: 0.2, fontSize: 9, color: C.accent6 });
+// B: same text -> law
+const gx = [6.65, 7.72, 8.79], gw = [0.95, 0.95, 0.71];
+["Final approval", "Promulgation", "Gazette"].forEach((t, i) => node(gx[i], yB, gw[i], t, C.accent3));
+seg(xdc + 0.16, yB + 0.25, gx[0], yB + 0.25, null, null, true);
+seg(gx[0] + gw[0], yB + 0.25, gx[1], yB + 0.25, null, null, true);
+seg(gx[1] + gw[1], yB + 0.25, gx[2], yB + 0.25, null, null, true);
+text(s, "same text", { x: 6.7, y: 3.1, w: 0.9, h: 0.2, fontSize: 9, color: C.accent6 });
+// B amended: shuttle back (the two chambers swap roles)
+seg(xdc, yB + 0.41, xdc, 3.4, C.accent2, "dash"); seg(xdc, 3.4, bxs[0] + bw / 2, 3.4, C.accent2, "dash");
+seg(bxs[0] + bw / 2, 3.4, bxs[0] + bw / 2, yB + 0.5, C.accent2, "dash", true);
+text(s, "amended: shuttle (navetta) back, the two chambers swap roles", { x: 1.3, y: 3.45, w: 4.5, h: 0.22, fontSize: 10, color: C.accent2, italic: true });
+// the bill may end in any reading
+s.addText("Withdrawn, absorbed, rejected or lapsed: allowed in any reading, not a deviation", {
+  x: 6.9, y: 1.9, w: 2.6, h: 0.5, shape: pres.shapes.ROUNDED_RECTANGLE, rectRadius: 0.08, fill: { color: C.background1 },
+  line: { color: "6B7280", width: 1, dashType: "dash" }, color: C.accent6, fontSize: 9, align: "center", valign: "middle", margin: 3,
+  isTextBox: true, objectName: "exits",
+});
+seg(xdc + 0.14, yA + 0.35, 6.9, 2.0, "6B7280", "dash", true);
+seg(xdc + 0.14, yB + 0.15, 6.9, 2.3, "6B7280", "dash", true);
+text(s, "Decree-laws (Government): converted within 60 days", { x: 6.9, y: 1.35, w: 2.6, h: 0.45, fontSize: 10, color: C.accent5, bold: true });
 // problem strip
 box(s, 0.5, 4.05, 9.0, 1.05, { fill: C.background2 });
 text(s, "Problem", { x: 0.7, y: 4.17, w: 1.6, h: 0.3, fontSize: 14, bold: true, color: C.text2 });
@@ -136,7 +174,7 @@ text(s, [
   { text: "real process (RQ1) · compliance with the Constitution (RQ2) · where time is lost (RQ3) · the shuttle (RQ4) · the 60-day deadline (RQ5) · which bills become law (RQ6)" },
 ], { x: 4.6, y: 4.17, w: 4.75, h: 0.85, fontSize: 11, color: C.text1 });
 s.addNotes(
-`[LORENZO - 0:50] In Italy a law needs the same text approved by both chambers. A bill is presented in one chamber, examined by a committee and voted by the floor, then it moves to the other chamber. If the second chamber changes the text, it goes back: this is the navetta. Then the law is promulgated and published. The Government can also adopt decree-laws, which must be converted within 60 days.
+`[LORENZO - 0:50] In Italy a law needs the same text approved by both chambers. A bill is presented in one chamber, examined by a committee and voted by the floor, then it moves to the other chamber. If the second chamber changes the text, it goes back: this is the navetta. Then the law is promulgated and published. A bill can also end in any reading, for example withdrawn or lapsed. The Government can also adopt decree-laws, which must be converted within 60 days.
 Official reports count laws stage by stage, but nobody follows a bill end to end, failed bills included. So we asked six questions, from what the real process looks like to how the 60-day deadline is used.`);
 
 // ============================================================ 3. data + case notion (Lorenzo)
