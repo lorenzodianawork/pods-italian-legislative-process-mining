@@ -96,7 +96,7 @@ Italy has a \emph{perfectly symmetric} bicameral Parliament: the Chamber of Depu
 \node[ca, right=of a2] (a3) {Committee\\examination};
 \node[ca, right=of a3] (a4) {Floor debate\\and vote};
 \node[xo, right=of a4] (ax) {$\times$};
-\node[se, below=10mm of a1] (b1) {Received by the\\other chamber};
+\node[se, below=13mm of a1] (b1) {Received by the\\other chamber};
 \node[se, right=of b1] (b2) {Committee\\referral};
 \node[se, right=of b2] (b3) {Committee\\examination};
 \node[se, right=of b3] (b4) {Floor debate\\and vote};
@@ -109,13 +109,14 @@ Italy has a \emph{perfectly symmetric} bicameral Parliament: the Chamber of Depu
 \draw[ar] (b1)--(b2); \draw[ar] (b2)--(b3); \draw[ar] (b3)--(b4); \draw[ar] (b4)--(bx);
 \draw[ar] (ax.south) -- ++(0,-3.5mm) -| node[pos=0.22, lab, below=0.3mm]{approved: transmitted to the other chamber} (b1.north);
 \draw[ar] (bx) -- node[lab, above=0.3mm]{same text} (f1);
-\draw[ar] (bx.south) -- ++(0,-3.2mm) -| node[pos=0.22, lab, below=0.3mm]{amended: shuttle back (the two chambers swap roles)} (b1.south);
+\draw[ar] (bx.south) |- node[pos=0.78, lab, below=0.3mm]{amended: shuttle back (the two chambers swap roles)} ([yshift=-2.5mm]b1.south) -- (b1.south);
 \draw[ar] (f1)--(f2); \draw[ar] (f2)--(f3);
 \draw[ar, dashed] (ax)--(ex);
 \draw[ar, dashed] (bx.north) -- ++(0,3mm) -| ([xshift=-6mm]ex.south);
 \draw[ar, dashed] (a2.north) to[bend left=12] node[lab, above]{deliberating seat: no floor vote (art.\ 72(3)), never for reserved bills (art.\ 72(4))} (ax.north);
+\draw[ar, dashed] (b2.north) to[bend left=15] node[lab, above]{deliberating seat (art.\ 72(3)--(4))} (bx.north west);
 \end{tikzpicture}
-\caption{The legislative process prescribed by the Constitution, simplified. Chamber A (blue) is the chamber where the bill is presented, the Chamber or the Senate; chamber B (red) is the other one. Any reading may also end the case (dashed): this is allowed, not a deviation. The deliberating seat is possible in every reading, not only in the first. Not drawn: decree-laws are presented the day they are published and must be converted within 60 days (art.~77); constitutional laws need two deliberations per chamber at least three months apart (art.~138). $^{*}$For constitutional laws promulgation waits for the three months in which a referendum can be requested (art.~138).}
+\caption{The legislative process prescribed by the Constitution, simplified. Chamber A (blue) is the chamber where the bill is presented, the Chamber or the Senate; chamber B (red) is the other one. Any reading may also end the case (dashed): this is allowed, not a deviation. In every reading, also in the other chamber and after a shuttle, a committee in deliberating seat can approve the bill without a floor vote (dashed arcs from the referral). Not drawn: decree-laws are presented the day they are published and must be converted within 60 days (art.~77); constitutional laws need two deliberations per chamber at least three months apart (art.~138). $^{*}$For constitutional laws promulgation waits for the three months in which a referendum can be requested (art.~138).}
 \label{fig:dejure}
 \end{figure}
 

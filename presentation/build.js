@@ -142,6 +142,13 @@ for (let i = 0; i < 3; i++) { seg(bxs[i] + bw, yA + 0.25, bxs[i + 1], yA + 0.25,
 seg(bxs[3] + bw, yA + 0.25, xdc - 0.16, yA + 0.25, null, null, true);
 seg(bxs[3] + bw, yB + 0.25, xdc - 0.16, yB + 0.25, null, null, true);
 xor(xdc, yA + 0.25); xor(xdc, yB + 0.25);
+// deliberating seat (art. 72(3)): in every reading the committee can approve without a floor vote
+[yA, yB].forEach((y) => {
+  const xr = bxs[1] + bw / 2;
+  seg(xr, y, xr, y - 0.07, C.accent6, "dash"); seg(xr, y - 0.07, xdc, y - 0.07, C.accent6, "dash");
+  seg(xdc, y - 0.07, xdc, y + 0.09, C.accent6, "dash", true);
+});
+text(s, "deliberating seat: the committee approves, no floor vote", { x: 2.55, y: 2.25, w: 3.6, h: 0.18, fontSize: 8, color: C.accent6, italic: true });
 // approved in A: sent to chamber B
 seg(xdc, yA + 0.41, xdc, 2.2, "6B7280"); seg(xdc, 2.2, bxs[0] + bw / 2, 2.2, "6B7280"); seg(bxs[0] + bw / 2, 2.2, bxs[0] + bw / 2, yB, "6B7280", null, true);
 text(s, "approved: sent to the other chamber", { x: 1.3, y: 1.95, w: 3.2, h: 0.2, fontSize: 9, color: C.accent6 });
@@ -174,7 +181,7 @@ text(s, [
   { text: "real process (RQ1) · compliance with the Constitution (RQ2) · where time is lost (RQ3) · the shuttle (RQ4) · the 60-day deadline (RQ5) · which bills become law (RQ6)" },
 ], { x: 4.6, y: 4.17, w: 4.75, h: 0.85, fontSize: 11, color: C.text1 });
 s.addNotes(
-`[LORENZO - 0:50] In Italy a law needs the same text approved by both chambers. A bill is presented in one chamber, examined by a committee and voted by the floor, then it moves to the other chamber. If the second chamber changes the text, it goes back: this is the navetta. Then the law is promulgated and published. A bill can also end in any reading, for example withdrawn or lapsed. The Government can also adopt decree-laws, which must be converted within 60 days.
+`[LORENZO - 0:50] In Italy a law needs the same text approved by both chambers. A bill is presented in one chamber, examined by a committee and voted by the floor, then it moves to the other chamber. In any reading the committee can also approve the bill directly, without the floor: this is the deliberating seat, not allowed for constitutional, electoral, budget and a few other bills. If the second chamber changes the text, it goes back: this is the navetta. Then the law is promulgated and published. A bill can also end in any reading, for example withdrawn or lapsed. The Government can also adopt decree-laws, which must be converted within 60 days.
 Official reports count laws stage by stage, but nobody follows a bill end to end, failed bills included. So we asked six questions, from what the real process looks like to how the 60-day deadline is used.`);
 
 // ============================================================ 3. two sources (Lorenzo)
