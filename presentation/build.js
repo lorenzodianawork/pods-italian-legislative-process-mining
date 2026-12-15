@@ -361,7 +361,7 @@ s.addImage({ path: IMG + "dfg-1.png", x: 0.75, y: 1.15, w: 3.85 * 0.917, h: 3.85
 text(s, "Process map of the laws (arcs ≥ 3% of the laws)", { x: 0.5, y: 5.08, w: 4.0, h: 0.25, fontSize: 9, color: C.accent6 });
 const miners = [
   ["Alpha", "unsound", "Fails already with the 5 most frequent variants: too much variability", C.accent4],
-  ["Inductive Miner", "fitness 1.00 · precision 0.19", "Fits every law by construction, but allows almost any order", C.accent1],
+  ["Inductive Miner", "fitness 1.00 · precision 0.19", "Fits every law by construction, but allows many implausible orders", C.accent1],
   ["Heuristics Miner", "fitness 0.97 · precision 0.79", "Best balance on the laws: sound, 83% of the laws fit exactly", C.accent3],
 ];
 miners.forEach((m, i) => {
