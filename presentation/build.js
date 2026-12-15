@@ -328,7 +328,7 @@ s = pres.addSlide({ masterName: "CONTENT", sectionTitle: "Domain, data and metho
 s.addText("One log, six questions", { placeholder: "title" });
 speaker(s, "Lorenzo");
 stat(s, 0.5, 1.05, 2.1, "18,337", "cases (iters), legislatures XVII-XIX, 2013-2026", C.text2);
-stat(s, 2.75, 1.05, 2.1, "55,857", "events in the main log, 35 activities", C.text2);
+stat(s, 2.75, 1.05, 2.1, "55,857", "events in the main log, 35 activities (46 Italian status labels translated and grouped)", C.text2);
 stat(s, 5.0, 1.05, 2.1, "94%", "of the cases never became law: we keep them", C.accent2);
 stat(s, 7.25, 1.05, 2.25, "316 vs 315", "laws in the XVIII vs the official report", C.accent3, 28);
 function rqCard(x, col, who, items) {
@@ -424,7 +424,7 @@ text(s, [
   { text: "Once a committee picks a bill, the procedure is fast: the committee agenda is the bottleneck." },
 ], { x: 0.7, y: 4.5, w: 8.6, h: 0.55, fontSize: 13, valign: "middle" });
 s.addNotes(
-`[MARIO - 0:50] On the left, the median waits in the Chamber. An enacted law waits six days for its referral and two weeks before the examination. A bill that does not become law waits months at every step, and 73% of those that are referred are never examined. The bottleneck is the committee agenda, not the procedure.
+`[MARIO - 0:50] On the left, the median waits across Chamber readings. An enacted law waits six days for its referral (pooling first and later readings; 20 days on first readings alone) and two weeks before examination. A bill that does not become law waits months at every step, and 73% of referred readings are never examined. The bottleneck is the committee agenda, not the procedure — and we see the same committee filtering in the Senate data too.
 On the right, who gets through: almost every bill is referred, then the curves split. In the end 74% of government bills become law, against 1.3% of parliamentary bills.`);
 
 // ============================================================ 10. shuttle + decree-laws (Mario)
@@ -433,7 +433,7 @@ s.addText("Rare shuttles, decree-laws on the last day", { placeholder: "title" }
 speaker(s, "Mario");
 stat(s, 0.5, 1.15, 3.6, "84.2%", "of the laws pass each chamber only once: the second chamber approves the text unchanged", C.accent1);
 box(s, 0.5, 2.6, 3.6, 2.5, { fill: C.background2 });
-text(s, "Median days per reading", { x: 0.7, y: 2.72, w: 3.2, h: 0.3, fontSize: 12, bold: true, color: C.text2 });
+text(s, "Median days per reading (XVII-XVIII)", { x: 0.7, y: 2.72, w: 3.2, h: 0.3, fontSize: 12, bold: true, color: C.text2 });
 const rd = [["Ordinary, Government", "195", "145"], ["Decree-law conversion", "40", "11"]];
 text(s, "1st reading", { x: 2.3, y: 3.05, w: 0.85, h: 0.25, fontSize: 10, color: C.accent1, bold: true, align: "center" });
 text(s, "2nd reading", { x: 3.15, y: 3.05, w: 0.85, h: 0.25, fontSize: 10, color: C.accent2, bold: true, align: "center" });
@@ -447,11 +447,11 @@ text(s, "One chamber writes, the other approves: changes little, but not always 
 s.addImage({ path: IMG + "day60.png", x: 4.45, y: 1.2, w: 5.05, h: 5.05 / 1.583, altText: "Days from presentation to publication of the 312 conversion laws" });
 text(s, [
   { text: "46.2% ", options: { bold: true, color: C.accent2, fontSize: 16 } },
-  { text: "of the 312 conversion laws are published on the 60th day, the last one allowed (82% in the last six days)." },
+  { text: "of the 312 conversion laws (XVII-XIX) are published on the 60th day, the last one allowed (82% in the last six days)." },
 ], { x: 4.55, y: 4.45, w: 4.95, h: 0.65, fontSize: 12 });
 s.addNotes(
-`[MARIO - 0:50] The navetta is famous but rare: 84% of the laws pass each chamber once, so the second chamber approves the text unchanged. It changes little, but it is not always fast: almost five months for ordinary government bills.
-Decree-laws show the opposite: almost half of the conversion laws are published exactly on the 60th day, and 82% in the last six days. With a week left, the second chamber cannot amend without risking the lapse of the decree. Deadlines, not the procedure, set the pace.`);
+`[MARIO - 0:50] The navetta is famous but rare: across XVII–XVIII, 84% of the laws pass each chamber once, so the second chamber approves the text unchanged. It changes little, but it is not always fast: almost five months for ordinary government bills.
+Decree-laws — measured across all three legislatures (XVII–XIX) since they close in 60 days — show the opposite: almost half of the 312 conversions are published on the 60th day, and 82% in the last six days. The second chamber takes 11 days in XVII–XVIII, dropping to 8 days across all three legislatures — barely a week left, so it cannot amend without risking the lapse of the decree. Deadlines, not the procedure, set the pace.`);
 
 // ============================================================ 11. prediction (Mario)
 s = pres.addSlide({ masterName: "CONTENT", sectionTitle: "Performance and outcomes (Mario)" });
@@ -464,7 +464,7 @@ stat(s, 6.85, 2.5, 2.65, "0.92", "ROC AUC of a logistic regression (cross-valida
 box(s, 6.85, 3.95, 2.65, 0.95, { fill: C.background2 });
 text(s, "No committee feature: in the data it is known almost only for examined bills, so it would leak the future.", { x: 7.0, y: 4.03, w: 2.4, h: 0.8, fontSize: 11, color: C.text1 });
 s.addNotes(
-`[MARIO - 0:45] Can we predict which bills become law? A decision tree on what is known at the first referral splits first on the initiative: 74% of government bills pass, against 1.3% of the others. Timing comes next: bills presented late in the legislature succeed less. A logistic regression reaches an AUC of 0.92, and 0.95 from one legislature to the next. We removed the committee as a feature, because in the data it is known almost only for examined bills.`);
+`[MARIO - 0:45] Can we predict which bills become law? A decision tree on early information at the first referral splits first on the initiative: 74% of government bills pass, against 1.3% of the others. Timing comes next: bills presented late in the legislature succeed less; among earlier government bills, longer titles (>20 words) act as a proxy for decree-law conversions and treaty ratifications. A logistic regression reaches an AUC of 0.92, and 0.95 from XVII to XVIII (the evaluated tree uses depth 4; depth 3 is shown for readability). We removed the committee because it leaks examination, and note that encoding never-referred bills with 999 requires a fixed time window in real-time use.`);
 
 // ============================================================ 12. conclusions (Mario)
 pres.addSection({ title: "Conclusions" });
@@ -482,14 +482,16 @@ take.forEach((t, i) => {
   text(s, t[0], { x: x + 0.2, y: 1.98, w: 2.5, h: 0.55, fontSize: 14, bold: true, color: C.background1 });
   text(s, t[1], { x: x + 0.2, y: 2.6, w: 2.5, h: 0.8, fontSize: 11, color: "CADCFC" });
 });
-text(s, "Lesson on data: the same bill has a different number in every reading. The case notion shaped every result.", { x: 0.5, y: 3.7, w: 9.0, h: 0.55, fontSize: 13, bold: true, color: C.background1 });
+text(s, "Lesson on data: the same bill has a different number in every reading. The case notion shaped every result.", { x: 0.5, y: 3.55, w: 9.0, h: 0.49, fontSize: 13, bold: true, color: C.background1 });
 text(s, [
+  { text: "Vs. state of the art: ", options: { bold: true, color: C.background1 } },
+  { text: "unlike ProLiFIC (laws only) and German state studies, we keep 94% failed bills, check constitutional rules, and quantify bicameral and 60-day dynamics.", options: { breakLine: true } },
   { text: "Future work: ", options: { bold: true, color: C.background1 } },
-  { text: "an object-centric log (iters, readings, committees, merged bills) to remove convergence and divergence; votes and amendments; what-if simulation of the decree-law deadline." },
-], { x: 0.5, y: 4.35, w: 9.0, h: 0.6, fontSize: 12, color: "CADCFC" });
-text(s, "Thank you · questions welcome", { x: 0.5, y: 5.05, w: 9.0, h: 0.3, fontSize: 11, color: "CADCFC", italic: true });
+  { text: "extend our OCEL 2.0 prototype with merged bills for object-centric discovery/conformance; add votes & amendments; what-if simulation of the 60-day deadline." },
+], { x: 0.5, y: 4.08, w: 9.0, h: 1.07, fontSize: 11.5, color: "CADCFC" });
+text(s, "Thank you · questions welcome", { x: 0.5, y: 5.2, w: 9.0, h: 0.3, fontSize: 11, color: "CADCFC", italic: true });
 s.addNotes(
-`[MARIO - 0:30] To conclude: the procedure is followed, and selection happens before any vote, in the committees, while deadlines set the pace. Our main lesson is about data: the case notion shaped every result. Next, an object-centric log would handle merged bills naturally. Thank you, we are happy to take questions.`);
+`[MARIO - 0:30] To conclude: the procedure is followed, selection happens before any vote in the committees, and deadlines set the pace. Compared with ProLiFIC (laws only) and German state-parliament studies, we keep the 94% failed bills, check constitutional rules, and quantify bicameral and 60-day dynamics. Beyond analysis, the pipeline can monitor the ongoing XIX legislature and highlights three open-data fixes for Parliament. Our main lesson is about data: the case notion shaped every result. Next, extending our OCEL 2.0 prototype with merged bills will handle convergence and divergence naturally. Thank you, we are happy to take questions.`);
 
 (async () => {
   await pres.writeFile({ fileName: __dirname + "/PODS_presentation.pptx" });
